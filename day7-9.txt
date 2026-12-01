@@ -1,0 +1,5519 @@
+Welcome back, now first of all congratulations, why?
+
+Because you have completed 6 exciting days of learning.
+
+Let us take a moment to see how far you have come.
+
+On day 1, you built an AI assistant that could answer questions.
+
+Then on day 2, you gave it memory.
+
+Now it could remember previous conversations, you provided it with the memory.
+
+On day 3, do you remember, you gave it personality, that means it could behave like a teacher
+
+or a interviewer or a travel guide or a python expert.
+
+So you provided it with the behavior.
+
+Now on day 4, you taught it to use tools.
+
+It could tell the time, roll the dice, generate the passwords and perform useful actions.
+
+Now on day 5, you taught it to read documents.
+
+It could summarize files.
+
+It could explain the files.
+
+It could answer questions about their content.
+
+On day 6, you built a complete RAG system.
+
+Your assistant could retrieve knowledge before answering questions.
+
+That is an incredible amount of progress, appreciate it.
+
+Now the question is, is this an AI agent?
+
+Many people would immediately say yes, but actually not yet.
+
+Think carefully.
+
+Suppose the user asks, what time is it?
+
+Who decides to call the clock? Who decides?
+
+Our python program, we have written if statement.
+
+Suppose the user asks, generate a password.
+
+Now who decides to call the password generation?
+
+Again our python codes through the if statement.
+
+Suppose the user asks, search the knowledge base.
+
+Who decides to perform retrieval?
+
+Our python program, we have written if your question starts with summarize, then do this.
+
+We have said if question starts with explain, then do this.
+
+We have done that.
+
+But we have written those conditions.
+
+The AI model is not making decision.
+
+It simply follows whatever our application tells it to do.
+
+So that is the difference between AI assistant and AI agent.
+
+Assistant follows instructions, use tools when told, execute predefined workflows and
+
+be reactive, but it does not follow instructions, it makes their own decision.
+
+It does not use the tools when told, it chooses tools by itself.
+
+It plans workflows dynamically, not predefined workflows and it is more goal oriented.
+
+That means whatever user has asked, it will try to complete that goal.
+
+Then AI assistant responds and AI agent decides.
+
+That is the main difference.
+
+Let's review our application.
+
+It already has memory.
+
+It has personality. It has tools.
+
+It has file reading. It has RAG.
+
+What is still missing is this part decision making.
+
+Right now, our code contains things like if time in question, if password in question,
+
+if summarize in question, these decisions are made by us.
+
+We are seeing whether this particular word is in the question.
+
+Then you have to do this. Not by the AI.
+
+Today that changes.
+
+So now our application will work like this.
+
+User will provide the question, AI thinks that I need the calculator, our Python program
+
+does not, AI thinks.
+
+Then it calls the calculator, means the tool and get the result and the final answer is generated.
+
+So I think now we are building the concept.
+
+I hope this much is clear at least for now. Thank you.
+
+Now, what is happening that suppose the user asks how many days are left until New Year's Day?
+
+This is a complex question for an AI agent.
+
+This cannot be answered by one step.
+
+The agent must think a possible reasoning process is find today's date.
+
+What is the date today?
+
+Find the date of New Year Day, calculate the difference, explain the result.
+
+No one wrote an if statement for this type of question.
+
+You cannot write an if statement for this type of question.
+
+How many if statements you will write to include all the question which user can ask?
+
+It is not possible.
+
+The agent combine tools to reach the goal.
+
+So agent will combine all these steps to reach the goal.
+
+That is much closer to how humans solve problems.
+
+We will begin with this simple planner.
+
+So the AI will receive the user request.
+
+It will also receive a list of available tools and instruction on what each tool does.
+
+Now its first job is not to answer the user.
+
+Its first job is to decide which tool should I use.
+
+So that means right now we are building a planner who decides which tool I should use
+
+not giving answers.
+
+Only after that will it execute the tool and generate the final response.
+
+So the first step is decide.
+
+This separation between planning and execution is one of the defining characteristics of
+
+modern AI agents.
+
+Any framework make this process look magical.
+
+But there is no magic.
+
+It is a very simple process.
+
+There is a user goal that means the user query what it wants to do.
+
+Then first you have to plan.
+
+So this will come the first.
+
+Then you choose the tool.
+
+Planner decides which tool to be used.
+
+Then that tool is executed.
+
+Then you find out the result and finally you respond to the user.
+
+So this is the process which we have to follow.
+
+Later we will extend this process with multiple tools, multiple steps, memory, reflection, error recovery.
+
+That is for another day.
+
+But everything starts with this simple loop. What is that?
+
+So over the past six days you have built every major capability an agent needs.
+
+Today we are not adding another capability.
+
+We are teaching the system how to orchestrate the capability it already has.
+
+That is an important distinction.
+
+A toolbox, suppose you have lots of toolbox in a tool but you don't know how to use it.
+
+You don't know when to use it.
+
+Then that is completely useless.
+
+So a toolbox does not become useful because you buy more tools.
+
+It becomes useful when you know which tool to use, when to use it and in what order.
+
+The same is true for AI agents.
+
+The insight is the bridge between building assistant and building autonomous systems
+
+that means autonomous AI agents.
+
+From this point onwards, the focus shifts from creating individual features to coordinating
+
+them intelligently.
+
+Once you grasp that shift, you will understand why agentic AI is fundamentally about decision
+
+making and workflow orchestration.
+
+The fundamental difference is agentic AI can make the decision.
+
+It does not just respond.
+
+It can make the decisions and decide a workflow to achieve a goal.
+
+Not just adding more APIs or more powerful language models.
+
+So I believe now the philosophy is clear to you.
+
+The first thing is we have to take the decision that what should be done.
+
+Thereafter it will be done.
+
+First we have to take decision what should be done.
+
+That is called planner.
+
+I hope this concept is clear to you. Thank you.
+
+Now, welcome back again.
+
+So yesterday, our application already had several useful tools.
+
+It could tell the current time.
+
+It could generate the password.
+
+It can roll a ties.
+
+It can read the files.
+
+It can search the documents.
+
+The problem was not a lack of tools.
+
+The problem was choosing which tool to use and for that we used if statement several times.
+
+Today, we will build something new.
+
+We will build the agent's brain. Very important.
+
+Think of the brain as a decision maker.
+
+Its job is not to answer the user's question.
+
+What is its job?
+
+Its job is to answer a different question.
+
+What should I do next?
+
+That is a very important distinction.
+
+For example, suppose the user asks what time is it?
+
+The brain should think I don't need general knowledge.
+
+I don't need general knowledge.
+
+I need the clock tool because this question requires the clock tool.
+
+So AI agent brain should think that this requires a tool which is basically a clock tool.
+
+Now suppose user asks generate a secure password.
+
+Then the brain should think I should use the password generator tool, different tool this time.
+
+But now suppose the user asks explain machine learning.
+
+Now the brain should think no tool is required because for this question tool is not required.
+
+It will be answered by the LLM itself.
+
+Notice something interesting.
+
+The brain is not solving the problem.
+
+It is deciding how to solve it.
+
+That is important distinction.
+
+Humans naturally separate planning from actions.
+
+For example, suppose you are cooking the dinner.
+
+Now you don't immediately start chopping vegetables.
+
+First you think what should I cook?
+
+Do I have the ingredients?
+
+Which utensil do I need?
+
+How long will it take?
+
+Only then do you begin cooking.
+
+That means first you do the planning.
+
+Good AI agents behave in the same way.
+
+So we will start something very simple.
+
+We will give the AI the user request, a list of available tools and a single instructions.
+
+It will be clarified later.
+
+See for example, you are an AI planner.
+
+So suppose you are an AI planner, then we provide you with the available tools.
+
+So we will provide you with the list of tools like get current time, generate password,
+
+roll dice, search documents.
+
+Your job is not to answer the user.
+
+Your job is to decide which tool should be used, return only the tool name.
+
+That means the AI planner will just give the tool name according to the question which
+
+has been asked by the user.
+
+So just try to understand what basically AI planner is.
+
+The user is asking a question.
+
+Now the planner has to decide to answer this question, what are the tools required?
+
+It will not answer.
+
+Planner just will find out what are the tools required.
+
+That is the job of the AI planner.
+
+For example, if user asks what time is it, then the planner will give get underscore
+
+current underscore time.
+
+If suppose the user asks generate a password, then the planner will give this tool.
+
+Now suppose then your entire flow will be like this.
+
+You get the user question.
+
+You first give it to the planner.
+
+Planner will give the tool name.
+
+Then Python will execute that particular tool.
+
+Then you get the result.
+
+Then you send this result to the language model and the language model will provide
+
+you the final answer.
+
+Now two questions first is what is this and second is why we are sending it to the language
+
+model once we got the result.
+
+First answer this planner is not answering it is deciding which tools has to be used.
+
+So this is basically replacing all your if statement where you used if time in user question
+
+then use this tool if password and user question then use this tool those block will be done
+
+by now planner not your Python if statement but by a planner we will design that planner.
+
+So this is the job.
+
+The second is what is this the result given by the tool will be the exact result like
+
+for example it will provide you the time.
+
+Now this language model will take that result and convert it into the natural kind of language
+
+so that you send the user a response which feels like a human response not robotic response.
+
+Therefore we are using language model here again to give the final answer to the user.
+
+But one thing more isn't the planner also an LLM yes so this planner is also an LLM
+
+that means you will go to the LLM twice first for asking the tool second giving the answer
+
+in a natural way and that is an important insight we are using the same model for example
+
+in our case Allama for two different jobs one as a planner another as a assistant.
+
+Planner will tell decides what to do.
+
+So that is the job of the planner that means it will decide what to do and assistant job
+
+is explains the result to the user.
+
+Now remember chapter 3 day 3 we have told that you can decide the behavior of the model
+
+using prompt so we can have a different behavior here we can have a different behavior here
+
+of the same model.
+
+So different prompts different responsibilities same underlying model this is the main concept
+
+this demonstrates one of the strength of LLMs the same model can perform multiple roles
+
+depending on the instructions it received I am repeating again same model can perform
+
+different roles depending upon the prompt or the instruction it receives.
+
+Now think like an AI engineer suppose we add 100 tools do we need to change the planner
+
+not much we simply update the list of available tools now planner can immediately start choosing
+
+among them this is much more scalable than writing hundreds of if statements.
+
+So we are getting away with the if statement because that is very absolute that is not
+
+dynamic we are sending our question to the planner.
+
+Planner means our LLM model which will respond with the actions to take.
+
+So I hope now the philosophy of the planner is clear to you thank you.
+Welcome back.
+
+So now let's compare our application.
+
+Before user was giving the question, then you utilized if statements to find a particular
+
+word in the question and give the tool.
+
+But now it changes.
+
+Now user question will go to the planner and planner will select the tool and then that
+
+tool will be executed.
+
+So now it will go to the planner that is the major change.
+
+So now we will build the AI planner.
+
+So what is entire flow?
+
+User question, it will go to the planner AI, planner AI will provide the tool which is
+
+required for user question, then Python executes that tool, then that tool result which is
+
+given by this will go to the assistant AI and assistant AI will give the final response.
+
+So this is how the flow will be.
+
+There are two conversations happening, one between our program and the planner and the
+
+other between our program and the assistant.
+
+See here, one is the planner AI, another is the assistant AI.
+
+So we are going to the LLM two times in our application, once for the planning, another
+
+for the answering, but the user only sees the final answer.
+
+So now we will create it.
+
+So create a new file planner.py and add the following thing.
+
+First you do import open AI, then you import environment file, then you load the environment
+
+file and then you create the client.
+
+These steps we have done earlier.
+
+So we know this, right?
+
+This is required to contact to the OLAMA LLM.
+
+Now we will write a function choose underscore tool.
+
+So this is the main function for the planner.
+
+It will take the user question and give the output the tool name which is required to
+
+respond to the user question.
+
+So it will take the input user question and give the output the tool which is required
+
+to answer the user's question.
+
+Now how it will do that?
+
+We will create a prompt.
+
+Now look how beautiful this prompt is.
+
+You are writing you are an AI planner.
+
+These are available tools.
+
+Get underscore current underscore time.
+
+Use this tool when the user asks for the current date or time.
+
+The tool number two is this.
+
+Use when the user asked to roll a dice.
+
+Tool number three is the generate password.
+
+Use when the user wants a secure password and if no tool is required, then return none.
+
+For example, user says explain Python, right?
+
+So that particular question does not require any tool.
+
+So we are asking the AI planner in that case you return none.
+
+So either it will return this or this or this or none, nothing else.
+
+So this is the prompt we have designed and then we say return only the tool name.
+
+So we are giving the instruction to the planner return only the tool name, nothing else, only
+
+the tool name and finally we are providing it with the question of the user.
+
+So this is the input user underscore request is the input here that is the user question
+
+what he has asked.
+
+So we are giving this value also.
+
+Now you may be knowing this when you utilize this format instruction, then whatever string
+
+is inside this, it comes as it is, but if there is any curly braces inside the curly
+
+braces, whatever is written that is regarded as a variable.
+
+Inside here, the value of that variable will come.
+
+So when this will run here, the user question will come.
+
+So see now the total prompt you just see.
+
+You are saying you are an AI planner, you are providing it with the list of tools.
+
+Then you are saying that return only the tool name and you are giving it the user question.
+
+This is the entire prompt you are sending to the AI model.
+
+Now after that the same thing that means you will get the response from the AI model.
+
+That means you will send this entire prompt to the AI model.
+
+See here content is equal to planner underscore prompt.
+
+This is the prompt which you have created.
+
+This is the variable.
+
+So you are sending this variable prompt to the AI model.
+
+Now here you see we are also sending a system prompt.
+
+You are an AI planner.
+
+This you can send or you can remove this also because already you have written here you
+
+are an AI planner.
+
+So it is like repeating it again.
+
+You can write it.
+
+You can skip that also.
+
+It will not halt anyway.
+
+So once you get the response and the response will be what?
+
+This the tool name because you said return only the tool name.
+
+So you will get the response the tool name.
+
+You extract that response.
+
+We know how to extract it and then we send it back by the functions.
+
+So the function will get as an output the tool name.
+
+Take a deep breath.
+
+Probably I spoken little faster and look at this code carefully.
+
+Again I am repeating since you know every step that's why I gone little bit faster.
+
+You know that this is just to connect to the AI model.
+
+So this is basically connection string and then this is the prompt.
+
+This is more important to understand that what prompt has to be given.
+
+Thereafter we just send those prompt to the AI model and then we get the response from
+
+it and we return that response because it is a function.
+
+So what is happening here?
+
+We are not asking the AI to answer the user.
+
+We are asking a completely different question.
+
+Which tool should I use?
+
+So this is what the planner is doing.
+
+That single change completely changes the role of the language model instead of being
+
+an assistant it becomes a planner now.
+
+So I hope now this planner.py file is clear to you and you understand the function written inside this. Thank you.
+Now, we will test our planner.
+
+So that is the next thing.
+
+So we will create a file test underscore planner dot py, very simple file, we will use from planner.
+
+So we have made earlier the file planner dot py.
+
+So from that particular file, we are importing this function, we have written just one function
+
+in this choose underscore tool.
+
+So we are importing that function.
+
+That function takes the user input and give you the tool name.
+
+So it takes the user's question and provide you the tool name.
+
+So we will call this function with the user question and it will provide the tool name.
+
+We will print it.
+
+You can write it in two line also, like for example, you can write A is equal to this,
+
+then print A. I have written it in a single line.
+
+Then you can print the tool for this question.
+
+Then you again can call the function for this question and again can call the function for this question.
+
+Basically we are testing whether planner is working properly or not.
+
+So we are calling many times with different set of question.
+
+Now this question will return your time function.
+
+This will return this will return generate password function.
+
+This will return the role underscore dice tool and this will return none.
+
+You can see here.
+
+So the output will be get current time, generate password, role underscore dice and none.
+
+This is four print statement one, two, three, four.
+
+Every time it is responding with a tool name depending upon the question.
+
+So you get this response.
+
+So congratulations, your AI has just made its first decisions.
+
+It has not answered any questions.
+
+Did it answer the question?
+
+No, it just returned the tool name.
+
+It has only decided what to do.
+
+That distinction is incredibly important.
+
+Now connect the planner.
+
+We have the planner, but planner is only giving the tool name.
+
+Now we have to execute the tool and give the result to the user.
+
+So now open this file assistant.py and definitely you will import this because you need from
+
+planner.py file.
+
+You require this choose underscore tool function.
+
+Now instead of write if statement.
+
+So you have written if time, if password, if dice, those lines from the assistant.py
+
+will be removed rather.
+
+Now you will call this function choose underscore tool and it will take the user input.
+
+So after taking the user input, choose tool function, which is basically an AI planner
+
+will give you the name of the tool.
+
+Now you can just print it and you can again run your assistant, right?
+
+So whatever question you will give, it will give the name of the tool.
+
+So suppose you ask what time is it?
+
+You will get the output get current time because we have printed the tool name.
+
+Suppose you ask generate a password, the output will be generate underscore password.
+
+But suppose you asked explain AI, the output will be none because this cannot be answered by the tool.
+
+And remember our AI planner, we said that if there is no tool, then return none, amazing.
+
+There is not a single if time is statement anymore, the AI made the decision.
+
+So now you are not making the decision.
+
+Your Python program is not making the decision.
+
+The AI is making the decision and that's what we wanted.
+
+Now the next step is execute the tool.
+
+So it is very easy.
+
+Once you get the tool name, get current time, you execute this function.
+
+If you get the tool name this, then you will execute this function.
+
+If you get the tool name this, then you will execute this function.
+
+And if you get the tool name nothing, then the result will be none, right?
+
+So this is basically executing the tool.
+
+So planner has given you the tool name.
+
+Now execute the tool and store the result in the result variable.
+
+So whatever output tool has given, store that output in the result variable.
+
+Notice something, our Python code no longer decides whether to use a tool.
+
+So if a statement is gone, it only knows how to execute one after the planner has selected it.
+
+So still your Python code will execute the tool because LLM cannot execute the tool.
+
+It can decide which tool to use, but it cannot execute the tool.
+
+This is a much cleaner separation of responsibilities. Thank you.
+So, now, we will create a new file planner dot py.
+
+So, this is the name of the file which we are going to create on day 7.
+
+So, I have already created a folder day 7.
+
+Then I will create a new file and I will just paste the name of the file and this file will be created.
+
+Thereafter, we will paste this code which is written for the planner.
+
+So, I will just copy this entire code and paste it there.
+
+So, just control C and go there and paste this entire code.
+
+Now, we will check if there is any function which is not available here.
+
+So, we will copy that function.
+
+So, basically, we have loaded the environment.
+
+So, that means environment file is required.
+
+So, we will take the environment file.
+
+So, I will just copy this file control C, go here and paste this file.
+
+So, now this file is available.
+
+So, load environment is done.
+
+Thereafter, it is choose tool and in this we are sending just the prompt to the model.
+
+So, I do not think anything else is required. This is OK now.
+
+Now, the next thing is that we will test the planner.
+
+So, we will open another file test underscore planner dot py.
+
+So, create this file.
+
+So, just go here new file, create this file test underscore planner dot py.
+
+So, again, I will copy this entire code and paste this.
+
+So, I will go there, paste this code here.
+
+It is the same code which I explained in the video.
+
+This is test underscore planner dot py file.
+
+So, no error is there.
+
+So, we will now go and save everything. So, save all.
+
+Thereafter, you have to run it.
+
+So, run python test underscore planner dot py.
+
+This is the command to run it.
+
+So, we will just copy this and then press the enter.
+
+So, now this will run.
+
+If there is no error, it will print something like get current time because you asked what time is it.
+
+So, it will choose the tool get current time.
+
+Next, you asked generate a password.
+
+So, it will choose the tool generate underscore password.
+
+Then roll a dice.
+
+So, it will choose the tool roll underscore dice. So, see here.
+
+For the first question, what time is it?
+
+It has chosen get current time.
+
+For the next question, generate a password.
+
+It has chosen generate password. See the output.
+
+For next question, choose tool roll a dice.
+
+It has chosen roll underscore dice.
+
+For next question, explain python since it cannot be given by any tool, but by LLM, it has responded with none.
+
+So, this is what the purpose of this program.
+
+I hope this is clear to you. Thank you.
+Now the last part, let give the answer naturally.
+
+You got the answer in the result, but that is a robotic kind of answer because it is
+
+the result of the tool.
+
+Now what we will do is, we will allow the assistant to speak naturally.
+
+So suppose the planner selected this tool and Python executed it, the result is this.
+
+We could simply print it.
+
+But that feels robotic.
+
+Instead let's ask the assistant to present it naturally.
+
+Create a prompt like this.
+
+So very simple prompt you have to create.
+
+The user asked, here you give the user input.
+
+Again we know because this is a formatted string, here actually the value of user input
+
+will come because it is written inside the curly braces.
+
+So here the question will come.
+
+The tool returned, here the result will come and we are saying answer the user naturally.
+
+So this is the prompt we will send to the LLM.
+
+Now send that prompt to the AI, AI means LLM, send that.
+
+Now possible output is the current time is this or it's currently this because it will
+
+convert that in the natural language.
+
+The tool provides accurate data, the AI provides a natural response, together they create a
+
+much better user experience.
+
+So suppose user say generate a secure password, planner will provide this tool, Python will
+
+execute this tool and provide this result and then your AI assistant will response in
+
+the natural language like this.
+
+Here is a secure password you can use.
+
+So that is the advantage of using the assistant otherwise response will be only this which
+
+will be like very robotic kind of.
+
+Notice how each component contributes something different.
+
+Planner is deciding what tool to use, tool executes those particular tools and then assistant
+
+communicates this.
+
+So planner decides what to do, tools perform the task and the assistant explain the result.
+
+This separation makes the system easier to extend.
+
+If you later on add 10 more tools, the planner simply gets a larger toolbox to choose from.
+
+The assistant does not need to change.
+
+Now we will write the code for this, but first think like an AI engineer.
+
+Many commercial AI systems follow the same pattern.
+
+They may use different names like planner, router, orchestrator, decision engine.
+
+So they may use this kind of name, but the underlying idea is remarkably similar.
+
+So plan the user goal, that is the first thing, then decide on the next action, then
+
+execute the action, then communicate the result.
+
+So every AI agent keep on doing this step only.
+
+So that is the fundamental idea.
+
+Our planner can choose one tool.
+
+What if the user request require multiple tools?
+
+So for example, generate a password and save it to a file or read the meeting notes, summarize
+
+them and create a checklist.
+
+So it will require multiple tools.
+
+These tasks require several actions performed in sequence.
+
+Our current planner is not capable of that yet.
+
+It chooses just one tool, but do not worry, later on we will see multiple tools.
+
+In the next section or maybe thereafter, we will introduce one of the defining ideas
+
+of agenting systems.
+
+Planning multiple steps instead of a single step.
+
+So once the agent can plan a sequence of actions, it starts behaving much more like a human
+
+solving a complex task rather than a chatbot responding to isolated questions.
+
+That transition from single tool decisions to multi-step planning is where AI agents
+
+become genuinely powerful.
+
+So I hope that now you understand the concept of the AI planner, which was the purpose of this chapter.
+
+We will demonstrate the code also to you.
+
+Thank you very much.
+Now, we will connect our planner, so we will create the file assistant.py in day 7, so
+
+we will create this file assistant.py, so create this new file assistant.py, so this
+
+file is being created now, so first we will do is, we will copy this entire code, so first
+
+we will do, we will import everything, so just copy this import operation, thereafter
+
+we will choose the, choose to import it from the planner, so planner we have already made,
+
+so we will import this also, so we will import this, so I will make it big now, so we have
+
+imported this, thereafter what we will do is, now there is an error, so first we will
+
+correct that, that is from tools, import, get current time, roll dice, generate password,
+
+but there is no file tools in the day 7, so what we will do is, we will copy it from
+
+day 5, where this tool has been created, so I will just take this file, copy it and paste
+
+it in the day 7, so now day 7 has tools.py, so I will close this, close this, now there
+
+is no error, because we have imported this function from the tools file, which is now
+
+part of the day 7, so this is done.
+
+Now next step is load the configuration and create AI client, similar to other days, we
+
+will do that, so this is fine, no error, now thereafter we will print the banner and we
+
+will take the user input, so I think we will paste this also, it is fine, now everything
+
+will come inside while true from here, so if user input lower is quit, then we will
+
+quit it, so from here it will come, so this is now again ok, this part is, now next part
+
+is, we will choose the tool according to the user input, so here the planner comes,
+
+so we will choose the tool according to the user input.
+
+Now once we get the tool, we will execute that tool, so if the tool is get current time,
+
+we will execute this function, so I will just copy paste this entire thing, so we will go
+
+here and we will paste this entire thing here, so just we have to align the tab.
+
+So if tool is equal to this, then elif, elif means if this is not correct, that means the
+
+tool is not equal to get current time, then we will go to the else if, this is basically
+
+else if, we write in the Python like elif.
+
+So we will go there, if tool is equal to role underscore dice, we will run this code, otherwise
+
+we will run this code, otherwise we will run this code, so if the result is none, that
+
+means no tool has been chosen.
+
+Thereafter, what we will do, we will create the prompt, so I will just paste this prompt
+
+where the user asked this, the tool returned this, we are saying that answer the user naturally,
+
+so that is what we are telling it, then you send this prompt to the AI model and print
+
+the response that is done now.
+
+So this is the final line which you write, you send this entire prompt to the AI model
+
+and you print the response.
+
+So I think this code is now complete, we have connected the model to our AI assistant, connected
+
+the planner to our AI assistant.
+
+Now we will run it, so we will open the terminal, this is basically toggle panel, so you can
+
+toggle it like this, which I am using.
+
+So now here you have to just run this, so write python assistant.py, python spelling
+
+is wrong, just I have to correct it and then you run it.
+
+So once you run it, it gives you this kind of output.
+
+Suppose now you ask what is current time?
+
+So now what basically will happen, this input will go to the planner, first step, this input
+
+will go to the planner, see here, this is the user input, so user input is what is current
+
+time, this input will go to the planner.
+
+So the planner will run this particular function choose underscore tool and according to the
+
+input, it will choose the tool.
+
+Now either the tool will be get current time or roll dice or generate password or none.
+
+Since we have asked what is current time, you will get the tool value as get current time.
+
+Once you get that, that means it got the tool, planner has returned the tool, then we will
+
+create the prompt with the user input and the tool returned and also we are saying answer
+
+the user naturally, means not like a robot, answer it in a natural way.
+
+You can write much better prompt than this, but I have written simply answer the user naturally.
+
+Thereafter, we will sending this prompt to the AI model.
+
+See here, now the response has come, it is currently 2, 4, 26 pm on August 10, 2026.
+
+So that means it is giving the response from the tool.
+
+Now it has added this extra information.
+
+So if you want to avoid this extra information, you write in the prompt that kind of message
+
+that only grip the response from the user input, do not give anything from your side,
+
+you should write all this in the prompt.
+
+Now suppose I say to what is machine learning.
+
+Now what will happen is, if you run this, what will happen is this particular planner,
+
+that means choose tool function, here in the planner you have choose tool function.
+
+So planner you have choose tool function.
+
+So what input goes here, input will go you what is machine learning.
+
+So once here goes what is machine learning, you have written the prompt, you are an AI
+
+planner, you have these tools, get current time, roll dice, generate password.
+
+But here since you asked what is machine learning, that means these tools will not be required.
+
+So if no tool is required, return none, that means this planner will return none, otherwise
+
+it will return only the tool name.
+
+So see here, it has responded with what is machine learning.
+
+But it is saying there I see the tool, I was supposed to give a non-response, which is
+
+a bit confusing.
+
+I will help you understand machine learning clearly instead.
+
+So that means it has gone to the AI model, only issue is that it is giving this kind
+
+of information also right at the top, which you want to avoid.
+
+So otherwise it is going to LLM and responding properly.
+
+So to avoid that, what you have to do is, you have to modify your assistant.py prompt
+
+little bit much more better.
+
+For example, you can say that answer the user naturally, thereafter you can write, thereafter
+
+you can write that do not add anything from your side in the answer like this and you
+
+can write is if tool is none, then answer it from LL, answer it from model, LLM model.
+
+So this kind of information you can write, still it may not work, because maybe the prompt is not correct.
+
+But this is what you have to try to write a better prompt every time.
+
+So we will just check it, suppose I quit it and I save this, save this and then I run
+
+it again and now I say what is current time.
+
+And since I have changed the prompt, I am expecting this time a better response.
+
+Response is right, it is not that the response is wrong, only thing is it is giving too much
+
+internal information, we want to avoid that much of the internal information.
+
+That's what our objective is.
+
+Therefore, we want a little bit better prompt.
+
+So if the response is not good this time, probably somewhere in the next lecture or
+
+practical, I will tell you what is the good prompt.
+
+But see here, the current time is this.
+
+Now see earlier what you got, earlier you got it is currently this, this date is in
+
+the future, probably a test or simulated time from the tool.
+
+So it has given the response at that time also, but it has given some extra unnecessary
+
+information for the user.
+
+This time, because your prompt was little beautiful, it has responded like this.
+
+So I hope now this is clear to you, it depends on how beautiful you have written this prompt
+
+and send it to the AI.
+
+Earlier it was written only the answer the user naturally, it was a little bad prompt.
+
+Now when you said this, don't add anything from your side in the answer, right?
+
+So you are providing the proper prompt to the user.
+
+I hope now the concept is clear to you, thank you.
+
+Welcome back, so our simple planner can do this, it takes the user question then that
+
+question is given to the planner where you use any LLM to take a decision that what should
+
+be done with the question, it provides a tool that this tool should be used, for example
+
+if you are asking the time it will tell use current underscore time, this is the tool
+
+which has to be used, this planner has given this, now a python function will run it, this
+
+function current time and you will get the result, after you got the result it will be
+
+again given to the LLM which will present this result in a natural way, that's what
+
+we have done so far.
+
+Now for example if user says what is the current time, the planner gives you the tool that
+
+this is the tool current underscore time and python run this tool which is already
+
+built and then this tool gives the output which is basically this result, that's how the process is.
+
+Suppose your agent currently has these tools like clock or password generator, file reader,
+
+everything works, now tomorrow you build a brand new tool that is weather tool, so suppose
+
+you have made a new tool then what will happen?
+
+How does your agent use it?
+
+So far what you have written probably like this from tools import weather then if tool
+
+is equal to weather then you run this, so this will be provided by the planner that
+
+we need to run the weather tool but after that you have to write if tool is equal to
+
+weather then run this function, that works, it will still work.
+
+But imagine adding 100 tools, 500 tools, 5000 tools would you write all the tool codes yourself
+
+that means you will made these function yourself.
+
+Tools can be written and added by anyone, you should be able to use it, that's the concept
+
+but how, that's where MCP comes in, Model Context Protocol.
+
+In this situation, developer A creates weather tool, developer B creates stock market tool,
+
+developer C creates calendar tool, developer D creates email tool, that means different
+
+tools have been created by different people.
+
+Should every AI application write custom code for every tool?
+
+No, that would be a nightmare, instead we want every tool to follow the same communication
+
+rules, that's exactly what MCP provides.
+
+So the basic concept is tool can be written by anyone, any developer, it is available
+
+on a server and anyone in the world can access that, it may have a fees or it may be free
+
+but anyone can have access to those tools and they can provide those tools in their
+
+AI agents, then only it will expand.
+
+Think of MCP as a standard communication layer between our agent and external capabilities.
+
+So Model Context Protocol MCP is an open standard that allows AI models and applications
+
+to discover and use external capabilities in a consistent way.
+
+So that is what the basic concept is.
+
+That means the tools are available somewhere external on the web and my AI agent, my application
+
+can use that tool, MCP provides that flexibility.
+
+So these capabilities might include tools, documents, databases, APIs, knowledge sources.
+
+The important point is not the name, means this is the name, important point is the idea.
+
+So MCP is just a name given but important point is the idea that tool can exist anywhere,
+
+my AI agent, my application will be able to use the tools developed by others.
+
+So yesterday our architecture looked like this, agent and the local tools.
+
+That means agent was using local tools which I made in the tools.py file.
+
+Tomorrow it becomes agent MCP 1000 of tools.
+
+That means my agent will be able to contact through MCP to different server and it can
+
+access 1000 of tools.
+
+By the end of today our agent will be able to discover available tools, understand what
+
+each tool does, choose an appropriate tool, call that tool through a standard interface
+
+and receive the result.
+
+Important thing is tool will be now on MCP server, not in the agent application without
+
+writing custom integration code for every tool.
+
+So that is important.
+
+That means we are not going to write tools in our assistant or agent application.
+
+So that is the basic philosophy which we are going to follow today. Thank you.
+Welcome back.
+
+Now every MCP system has three major components.
+
+One is the MCP client.
+
+So our AI agent will go to the MCP client.
+
+It will contact with the MCP server and MCP server will have the tools right.
+
+So let's understand each one of these.
+
+First is the AI agent.
+
+This is the application we have been building since day one.
+
+It has assistant, it has memory, it has RAG, it has planner, it has tool selection.
+
+So far we have done all this.
+
+The agent never directly calls external tool.
+
+That has not been done.
+
+Instead it talks to the MCP client.
+
+That means now our AI agent will have to go to the server to get the list of available
+
+tools and execute the tools but it will not go directly to the MCP server.
+
+Rather it will go through another application which is running on the system that is called MCP client.
+
+So agent will go to the client, make a request to it, client will connect to the server,
+
+get that request answered and provide it back to the AI agent.
+
+So this is the process.
+
+So another component is MCP client.
+
+Think of the MCP client as an interpreter.
+
+Its job is to discover available tools, means what tools are available on the server, ask
+
+the server for tool descriptions, send tool request and receive tool results.
+
+So MCP client will contact with the server, not your AI agent.
+
+Your AI agent will contact to the MCP client.
+
+The client knows how to speak to the MCP server.
+
+The agent does not need to worry about protocol details.
+
+So agent need not to worry about.
+
+It will just send a request to the MCP client, it will connect to the server, get the result
+
+back and it will give the result back to the AI agent.
+
+And third component is the MCP server.
+
+MCP server owns the tool.
+
+So the tool will be available on the server.
+
+We call that server MCP server.
+
+For example, it may have weather tool, it may have calculator, it may have database,
+
+it may have email.
+
+Whenever the client asks, what tools do you have?
+
+So the first question MCP client will ask with the server, what tools do you have?
+
+The server replies with a list.
+
+Whenever the client says execute calculator, client means MCP client, execute calculator,
+
+the server runs it and returns the result.
+
+So basically MCP client will contact the server for two purpose.
+
+First is to find the list of available tools and their description.
+
+Description means what tool does.
+
+And the second is, suppose a particular tool has been selected, then it will say to the
+
+server that execute this tool and give me back the result.
+
+Because tool has been implemented on the server, not on the client, not on the agent.
+
+Here is something important, our agent does not know how the calculator works.
+
+It only knows there is a calculator available.
+
+So our agent does not know this.
+
+Exactly like using a web API.
+
+You don't know how Google Maps calculate routes.
+
+You simply call the AI and you get the routes.
+
+Let's see a complete example.
+
+User asks what is the weather in Delhi?
+
+So what will be the workflow?
+
+User will ask this question.
+
+Your AI agent means your application will take that question.
+
+It will give this question to the planner.
+
+Planner will find out that weather tool is required, weather tool is needed.
+
+This will send this request to the MCP client.
+
+MCP client will connect to the MCP server.
+
+MCP server will execute the weather tool.
+
+It will provide with the current weather, that means weather in Delhi.
+
+When it will provide, it will received by the MCP client.
+
+MCP client will send it back to the AI agent and AI agent will give the final answer to the user.
+
+So you understood the process.
+
+So basically just see what is the process.
+
+The question to the AI agent, AI agent to the planner, planner will select the tool.
+
+It will send the request to the MCP client, MCP client will send the request to the MCP
+
+server, MCP server will respond the result to the MCP client, MCP client will give the
+
+result back to the agent application, who will provide the answer naturally to the user.
+
+So this is the whole flow.
+
+Suppose user ask calculate this, then the planner decides that this tool is required,
+
+calculator tool is required, MCP client sends run calculator to whom, to the server.
+
+The server execute it and then the assistant replies the result of this is this.
+
+So this is how the whole process run.
+
+Again, the language model did not calculate anything.
+
+It cannot calculate, it does not have the calculation ability, that's why we are using the tool.
+
+It simply coordinated the workflow.
+
+One of the MCP's biggest strength is that your agent is not limited to a single server. Imagine this.
+
+There is a weather MCP server, there is a calendar MCP server, there is a stock market MCP server.
+
+Each server specializes in a different domain developed by different people, different developer.
+
+Your agent does not need to know how they are implemented, means it need not know what
+
+is the function written inside, right?
+
+It only knows the name of the function and then it will execute that.
+
+It simply discovers their capabilities that what it can do.
+
+Suppose someone develops a new MCP server for a stock market or maybe for YouTube or
+
+for Gmail or for AWS or for docker.
+
+Do you need to rewrite your agent? No.
+
+You simply connect another MCP server.
+
+Your agent instantly gains new abilities.
+
+This is one of the biggest advantages of standardization, right? Thank you.
+Welcome back.
+
+So now you understand why MCP exists.
+
+You also understand its architecture means the components.
+
+It's finally time to build one. Don't worry.
+
+This MCP server is much simpler than it sounds.
+
+We will build an MCP server that provides one capability, current time.
+
+When another application asks what time is it, our server will return the current date
+
+and time, simple.
+
+So first we will make this one.
+
+So first thing is that we have to install the MCP SDK.
+
+So we will use the official Python SDK.
+
+Open your terminal and install this pip install fastmcp.
+
+So this is the package which you need to install.
+
+You can verify the installation using pip so fastmcp.
+
+When you have installed it and run this command, you will see the version information.
+
+That's all we need.
+
+This only package we require to run today's application.
+
+Now create a new folder, maybe time-mcp-server or maybe with the day name like day 8.
+
+Create a new folder.
+
+Inside that folder create a file server.py.
+
+Now write, very simple, from date time import date time so we know that whenever we have
+
+to calculate the date and time, we use this function.
+
+From fastmcp import fastmcp.
+
+So this is the class we are going to import which is available in this package.
+
+Thereafter we will invoke this function fastmcp and get the object.
+
+So let's understand this fastmcp that means this line creates an MCP server.
+
+So only this line will create an MCP server.
+
+Adding our first tool.
+
+So we will add our first tool.
+
+So how to add the tool?
+
+This is the function def that means defining a function and this is the name of the function.
+
+So now this part you already know return date time dot now dot you have to format the string.
+
+So it will return the date time we have already seen that.
+
+The question is what is this?
+
+It is called decorator.
+
+It tells the server this function is available to MCP clients.
+
+So on the top of any function if you use this decorator then it tells that MCP client can
+
+use this function.
+
+Maybe MCP server that means server file may have many applications inside it.
+
+But only those applications which are decorated with this sentence with this instruction those
+
+functions can be used by the MCP client.
+
+So this function can be used by MCP client.
+
+Now this line we will see what is the job of this.
+
+Look again that description is not just for programmers.
+
+So you see it is written here return the current date and time which is the formatted string
+
+we have written it.
+
+Generally we think that this is written for programmer like a comment.
+
+No no that is not the purpose.
+
+The purpose is the MCP framework can expose it to AI agents.
+
+The planner can read it and decide it decide this looks like the correct tool.
+
+So this is basically tool description we call that tool description.
+
+Tool description will tell what this tool does.
+
+Maybe the name of the function is not very meaningful or not exactly able to tell what
+
+the function does.
+
+Therefore you require description.
+
+So this is basically the description of this tool that it returns the current date and time.
+
+So every function on the MCP server will have this doc string.
+
+We call it doc string doc string document string basically which tells that this tool
+
+does this particular job.
+
+So that is basically the description of the tool.
+
+That's why writing clear doc string is so important.
+
+This has to be written clearly because on the basis of this string the planner will
+
+be able to decide whether this is the correct tool to use.
+
+You are not only documenting your code you are describing your tool to another AI.
+
+So basically AI planner will be able to see this description and then it can decide whether
+
+this tool need to be used for user question or not.
+
+So that means on the MCP server when any tool is written there are two things.
+
+One is the functionality which returns the result another is the description.
+
+So again see here it has two things.
+
+One is the description.
+
+This is basically tool description and one is the functionality.
+
+So it has functionality plus description two things.
+
+Every function every tool on MCP server will have these two things.
+
+Now next is the starting the server.
+
+So just you have to do mcp.run.
+
+This will start the server.
+
+So if you will write this line it will start the server.
+
+So this completes right we have written the function.
+
+So this completes this value will be printed on the terminal that is starting MCP server
+
+and then we will start the MCP server.
+
+So our server is finished.
+
+It only has about 15 lines of real code.
+
+So just 15 lines.
+
+So let's see a complete example.
+
+This I have already explained to you.
+
+So I leave this slide.
+
+Adding another tool.
+
+So now we can add another tool.
+
+So how do you add the tool on the server.py file just def name of the tool then your description
+
+and then your functionality.
+
+And you utilize this decorator so that MCP client can use this function right so simple
+
+we already know how to write role underscore dice function we have written it before.
+
+So now our server exposes two tools current time role dice without changing anything else.
+
+Now we can write third tool also again same way name of the tool, tool description which
+
+is generate a secured password and tool functionality we already understand this functionality that
+
+how to generate the password.
+
+And then on top of this a decorator so that this tool is available to MCP underscore client.
+
+So now our MCP server exposes three tools current time dice password.
+
+Notice how easy it is to extend you can write as many tool as you want.
+
+I think now the server part is clear to you. Thank you.
+Now, we will build our first MCP client.
+
+So, we have made the server, now we have to make the client.
+
+Before we write code, let us think about something important.
+
+Suppose our MCP server currently provides three tools.
+
+One is the current time, role underscore dice, generate password.
+
+Tomorrow another developer adds weather.
+
+Will our client need to change? Hopefully not.
+
+We will see why.
+
+Otherwise, what's the point of having a protocol?
+
+The client should discover new tools automatically.
+
+That's what the objective is.
+
+Now we will create the MCP client.
+
+Until now, we have built the MCP server.
+
+However, the server simply waits for request.
+
+To make use of its tool, whatever tool is written in the server, you need an MCP client.
+
+What is the responsibilities of the MCP client?
+
+Connect to the MCP server, that is the first responsibility.
+
+Then discover available tools, find out what are the tools which are available on the server.
+
+Execute a selected tool.
+
+So if any tool is selected, execute that particular tool and return the result to the AI agent.
+
+Whatever result is received, return back it to the AI agent.
+
+Notice that the client does not contain any AI logic.
+
+So client don't have any AI logic, AI agent has logic, AI logic.
+
+It only communicates with the server.
+
+See in this process, there is no AI logic, it only communicates with the MCP server.
+
+So now we will create the file.
+
+File name is mcp underscore client dot py.
+
+So from first MCP package, we will import client now.
+
+So we will import that.
+
+Then we will write a function connect.
+
+This function connects to the server.
+
+So this is the code which we are writing.
+
+So we will try to understand this code, what this does.
+
+So the first line is from first MCP import client.
+
+See this is the first line here.
+
+So I am going to explain this line.
+
+First MCP already provides a client implementation.
+
+So this package already has a client implementation.
+
+Instead of writing socket programming or HTTP request ourselves, we simply use this client class.
+
+The next is we define a function known as connect.
+
+This function establishes a connection to the MCP server.
+
+So this is the first function which will connect to the MCP server.
+
+So how to connect client which is this class and use the name of the server.
+
+So our server file has name server dot py.
+
+So we will write server dot py.
+
+If it is inside any particular folder, then we will provide the folder name.
+
+If it is on web, then we will provide the URL.
+
+So this is the place where you will provide where to connect.
+
+So you will provide URL, either the file name or the path name where basically the server
+
+is running and this will connect with this.
+
+Here we specify the server that should be started.
+
+The client now knows that all communications will happen with server dot py because you
+
+have written here this.
+
+So client now knows that whatever communication will happen with this, if it is suppose inside
+
+any folder, for example, MCP dash server, then you will write MCP dash server slash server dot py.
+
+Suppose it is on any URL, then you provide that URL like HTTP or HTTPS and you will provide the entire URL.
+
+So this is basically the place where connection will be established.
+
+Now this function A inter, what is the job of this function?
+
+It establishes communication using the MCP protocol.
+
+So basically, this is the function which is connecting with the server.
+
+The previous one, you have created this client with the server address, but still it did not connect it.
+
+For connection, we will use this function.
+
+This is basically two times underscore, then A inter, then two times underscore.
+
+This is two times underscore like this.
+
+It is not single, it is two times.
+
+This starts python server dot py, that means server dot py will be running.
+
+This starts this behind the scenes.
+
+So you don't have to explicitly run the server.
+
+This will start the server behind the scene.
+
+It also establishes communication using the MCP protocol.
+
+And finally, we return the client object because every future operation will use the same connection.
+
+Now we got the connection object, we will utilize this connection object to get the
+
+information from the server or for communication with the server.
+
+So now see this function again.
+
+So this is now the total function where you have provided the address of the server, then
+
+you have started the server and made the connection and after that you have returned the client.
+
+So this is what the connect function does.
+
+Now it is clear.
+
+Now we will make another function which is disconnect.
+
+So after you have asked the question from the server, it replied, then you disconnect
+
+with the server.
+
+So very simple for disconnecting the function is A exit.
+
+Now you remember what was the function for opening E enter for exiting A exit.
+
+So A enter A exit.
+
+So this function, when our application finishes, we should properly close the connection.
+
+So this is the function used to close the connection.
+
+So this is the function A exit.
+
+It terminates the server process and releases all resources.
+
+We are providing it with the three none arguments.
+
+Then the next function, very important function, discover underscore tools.
+
+So basically this function will discover all the tools which are available on the server.
+
+So basically it will retrieve all the tools from the server.
+
+So what we will do is we will write this function client dot list underscore tools.
+
+So this function is already available in the client class.
+
+You don't have to make this.
+
+This is this function is already available in the client class.
+
+You just call client dot list underscore tools.
+
+After you call this function, it will return the tools, right?
+
+So this is what is the purpose of this, that this function will return the list of tools.
+
+So this is one of the most important lines in the entire MCP workflow. Which line?
+
+This line client dot list underscore tools.
+
+The client asks the server, what tools do you provide?
+
+Suppose the server contain this, the server replies with these tool definitions.
+
+The returned value is stored inside tools.
+
+So I have already told you that you will give inside tools all the list of tools.
+
+The next is execute tools.
+
+So this is also the work of the MCP client that it has to connect to the server and execute the tools.
+
+So it will use this function call underscore tool.
+
+This function is also written inside the client class.
+
+So you call this function with the tool underscore name.
+
+So this is basically tool underscore name is one of the argument of this function.
+
+So one is the client means to from whom to connect and another is the tool name.
+
+That means the tool which will be executed and currently we are not providing any argument to the tool.
+
+So we are writing it none, means our tool is not taking any arguments to it, right?
+
+So it will execute a tool. How to execute?
+
+You call this function.
+
+So this is suppose we call await execute underscore tool with the client and role underscore dice, right?
+
+So suppose we call this function internally, this becomes await client dot call underscore
+
+tool role underscore dice means the name of the function and the argument as blank argument.
+
+You see it internally becomes like this.
+
+You see the function again.
+
+You call execute underscore tool.
+
+It becomes call underscore tool and what input it takes.
+
+It takes tool underscore name.
+
+That means the second argument.
+
+It will go here and the arguments is none.
+
+So basically the blank list.
+
+So it will become automatically like this.
+
+So that means this particular tool will be called.
+
+So the server receives execute role underscore dice.
+
+So because of this function, because of this function, the server receives execute role
+
+underscore dice.
+
+So the corresponding Python function, the corresponding Python function at the server will run this.
+
+Suppose it returns 5, the client simply forwards this value back to the AI agents.
+
+So see the concept.
+
+You called a function with the tool name.
+
+It goes to the server.
+
+Server executes that tool because the function is written there, finds out the result and
+
+gives back to the MCP client, which will send back to the AI agent.
+
+So I hope now the implementation of MCP underscore client is clear to you.
+
+See what function it has.
+
+So just I am summarizing everything.
+
+So just go back and see what it has.
+
+So it connects to the MCP server, it discovers available tools, it executes a selected tool
+
+and returns the result to the AI agent.
+
+So we have made all these functions.
+
+You see here, we have made all these functions.
+
+One is for making the connection.
+
+This we have made.
+
+Then the second function we have made is for discovering the tools.
+
+The second we have made for disconnection, that means disconnect with the server.
+
+The third function which we have made is for discovering the tools and the final function
+
+which we have made is for executing the tool.
+
+So make the connection or disconnection and find the tools and execute the tool.
+
+So this is what the functionality of client should be.
+
+Welcome back again.
+
+Now we will test the client.
+
+So create a temporary file named test underscore client dot py.
+
+So basically we are testing the client server connection right.
+
+So still we are not modifying the agent we are just testing our client server.
+
+So from mcp underscore client import star, star means you want all the functions.
+
+For example four functions connect, disconnect, discover, execute.
+
+So you want all four function written in this file mcp underscore client dot py.
+
+So you write import star.
+
+Thereafter you define a function main right.
+
+Inside the main the first thing which you do is connect.
+
+So you have connected it.
+
+The second function is discover tool.
+
+So you are asking to the server that provide me the list of tools.
+
+Then you print this.
+
+So you print this available tools.
+
+This is the fixed string it will be printed.
+
+Then this will be printed.
+
+Then you print the list of individual tools.
+
+So what is there in the tools?
+
+Try to see the structure of the tools.
+
+So tools basically contains two information.
+
+One is the name of the tool another is the description of the tool.
+
+But there will be many tools on the server.
+
+So how we will store that.
+
+So tools is basically a list. What this is? This is a list.
+
+So the first tool will come comma second tool will come comma third tool will come comma
+
+like this and what is inside a tool that means the first tool what is there.
+
+There are two information.
+
+One is the name another is the description two information and this is in a form of a
+
+dictionary that means key value key value.
+
+So each tool will have two information the name and the description and it will contain many tools.
+
+So that's why list.
+
+So first it is a list inside list each item is a dictionary which is a tool description
+
+single tool description and that single tool description will have two elements.
+
+One is the name of the tool another is the description of the tool.
+
+So when we write for tooling tools that means we are running the for loop on the list.
+
+So the first item will come in the tool.
+
+So what will be the first item the first tool then second item means second tool.
+
+The third item means third tool.
+
+It will continue till all tool are found thereafter it will print tool dot name that means we
+
+are printing only the name.
+
+If you want the description also you can write here print tool dot description.
+
+So then it will print the description also right.
+
+So this this will print the tools then just to check this function we will run execute
+
+underscore tool and we will provide it with a tool name role underscore dice and then
+
+whatever result is given we will print that result right.
+
+So result is an object just to find out the text the string we write result dot content zero dot text.
+
+So this is how the result is received.
+
+So see we have run three function till now we have written connect we have written we
+
+have written discover tools we have written discover tools and we have written execute tool.
+
+Now we have to write disconnect.
+
+So disconnect it and finally you run your main function.
+
+So this is how you will run your main function.
+
+So this is basically for testing all the client functionalities.
+
+Then you run this python test underscore client dot py right.
+
+So this is what you will get as an output first the connection so it will print connected
+
+to MCP server then it will provide all the available tools.
+
+So we have right now three tools on the server so it will provide the list of that and then
+
+it will provide because you executed this function so it will provide the result of
+
+that and that tells you that your MCP client and your server is functioning correctly.
+
+That means it is working.
+
+So our MCP client can now connect to an MCP server discover all available tools dynamically
+
+execute any tool disconnect safely.
+
+So this is what the four functionality which our MCP client has.
+
+Notice that the client never knew anything about current time or roll dice before asking the server.
+
+So it was not knowing what tool server has right.
+
+So first it went to the server to ask the available tool and thereafter it asked to
+
+execute a particular tool.
+
+So this dynamic discovery is one of the biggest strength of MCP.
+
+That's why available tools discover tool is a very important functionality.
+
+Now the next file is agent dot py where we will connect olama to the MCP client right.
+
+So the AI agent means inside this file we ask the MCP server which tools are available.
+
+So that is the first thing we will go to the MCP server ask which tools are available.
+
+Then we'll build the planner prompt dynamically.
+
+So according to the whatever tools are available we will build the planner prompt now.
+
+Remember in the prompt we were writing the list of tools.
+
+Now we don't have to write the list of tools statically rather it will come dynamically
+
+from the MCP server.
+
+Let olama choose the appropriate tool.
+
+So whatever LLM you are using that will choose the appropriate tool and that is what the
+
+job of the planner is.
+
+We have already seen that.
+
+Execute that tool through the MCP client.
+
+Now next step is execute that through the MCP client.
+
+Once you know the tool that this is the tool which is required for the user's question
+
+you execute that tool through the MCP client.
+
+Then you ask olama to generate a natural language response.
+
+I think and I will say to you remember these steps.
+
+These are very important step for the AI agent.
+
+This may be asked in many of the interviews that what are the steps to develop an AI agent.
+
+So the next is execute underscore tool.
+
+So this I have already explained right.
+
+So this is this is I think we have already explained to you all this right.
+
+So this is basically the next file which we are going to make agent.py.
+
+So this we are going to make right.
+
+Remember this step.
+
+Ask the MCP server which tools are available.
+
+Build the planner prompt dynamically.
+
+Those steps I have already explained.
+
+So remember these steps in the next section we are going to write agent.py file again. Thank you.
+
+So, first we will install the MCP SDK, how to install it?
+
+Run this command, pip install fastmcp, so go to the terminal and write this command,
+
+so it will install fastmcp, this is the package required for MCP, so we will just press the
+
+enter button and it will start downloading it from the internet, meanwhile what we will
+
+do is, we will create a new folder that is day08, day08, since it is now lots of folders
+
+are there, I will remove all other folders like day01, I will remove it, day02, I will remove
+
+this also, day03, I will remove this, this I have already copied somewhere, so do not worry,
+
+whenever we will require that, we will again get it back, so I have copied this entire folder,
+
+so we will get it back, but now we are removing it, so that you can clearly see what is happening.
+
+So, now it is downloading and installing this package, fastmcp, we have created a folder
+
+day08, now we will verify the installation after that, but first we have to do is,
+
+we have to create a folder file server.py, so we have written here that create a new folder
+
+time-mcp-server, but we will do it inside day08 itself, so create the file server.py,
+
+so we will create this file server.py inside our day08 folder, so server.py, this is the file,
+
+now inside this file, I will just toggle the panels, so inside this file, you have to write
+
+this code, so that means you make your first tool, add it here, so I have added this first tool,
+
+after running the fastmcp time server, we will add the first tool, so I will just copy this
+
+and paste it here, so the first tool has been added, there is no error right now,
+
+right, then we will go and add another tool,
+
+so before adding another tool, we will just start the server, so how to start the server,
+
+just add this code to start the server, later on, we will later on, we will add more tooling to this,
+
+so it is giving this error mcp.run, probably that particular function is still not done, so
+
+I think rest of the thing is okay, so probably we need to see what is happening in the terminal,
+
+so it has done, now we have to see why it is giving this error mcp.run, it is giving this error,
+
+so I will just save it,
+
+so I think everything is correct, there is nothing wrong, we have created the server,
+
+we have imported this, then we have created one tool here, right and thereafter, we are running
+
+the server, so we are running the server, so we are printing this, then we go to the
+
+terminal, go and run the server mcp.run, so it is saying some, okay, this code has to be closed,
+
+then we have to close this bracket, so I will just check it going back here,
+
+so this is okay, then going back there, so
+
+then pressing the enter button, then I will do this, now I will just go here, now it is fine,
+
+I think some issue was related with the tab, when you copy something and paste it from the word
+
+file, you may have some issues related with either the space or tab, so now it is fine,
+
+so it is correct now, so we have created the server, I will just save it, so the server has
+
+been created, so server part is finished, now we can add another tool, for example, rolling a dash,
+
+so we will add that tool into our server file, right, so you have added one tool,
+
+current time, you can add another tool here, so I will just paste this, so now this function is
+
+also added, roll dice, you can add another tool like generating a password, so we will add this
+
+tool also, so we will go there and paste this code which is for generating the password,
+
+thereafter your MCP server now has 3 tools, now we will create mcp underscore client.py file,
+
+this file is responsible for connecting to the MCP server, so we will create a file
+
+mcp underscore client.py and in this file, I will write this code
+
+for connection, for disconnection, for discovering tools, everything we will write here in this file,
+
+so I will just copy this entire code and paste it here, thereafter we will open a file for
+
+testing this our client server both, so we will open a temporary file,
+
+so I will make a file test underscore client.py and in this file, we will write this code
+
+where we will connect our client and server both to see the result,
+
+so I will just copy it and paste it here, so this is basically your file for testing,
+
+right, now we will save everything, save all, thereafter what I will do is,
+
+we will run this file, which file, the file which is used for the testing test underscore
+
+client.py, so we will run this file, so go to the terminal, I will just clear it out
+
+and thereafter you write python and the name of your file and run it,
+
+now it's what it is saying, okay, we did not change the folder to cd day08,
+
+now it is fine, so now we will run it, so once you run it, what is the output which you are
+
+expecting, since you have written that first you connected with the server, you discovered the tool,
+
+so you want to print all available tool, that is the first step, so it will print
+
+all the available tool, right, now there are three tools, next thing which you have run is
+
+that you run one tool that is a role underscore dice, so executed this tool and find out the
+
+result and you printed that result, thereafter you disconnected the server, that is what you have done,
+
+so your output you see here, it has listed all the tools, so right now there are three tools,
+
+current underscore time, role underscore dice, generate password, so it has listed all these
+
+three tools, also it has printed the value of dice, which is the three, why it has done this,
+
+because if you see this file, in this file you have said the print all the available tools,
+
+so you run this and you said print all the available tools, so it has printed all the
+
+available tool and thereafter you said execute tool role underscore dice, so it has executed
+
+this particular tool to give you the response, if you want you can modify this to run any other tool,
+
+for example generate password, then it will respond with the password generation,
+
+I hope that this part is clear to you, thank you.
+So, welcome back, our agent will perform 6 steps.
+
+It will connect to the MCP server, discover all available tools, give the tool description
+
+to Allama, let Allama choose the best tool, then execute the selected tool and generate
+
+a natural language response.
+
+So now we understand these steps clearly.
+
+So we will start with the first step, connect to the MCP server.
+
+So open this file agent.py, create this file, then write these things.
+
+So this all you know, import OpenAI, load environment, import OS, load configuration,
+
+create AI client.
+
+So this is all we know.
+
+So quickly I will move.
+
+Then you import these four functions, which is inside MCP client.py file.
+
+So you write from MCP underscore client import and the name of these four function.
+
+You can write a star also.
+
+So therefore, it will not be required to write all these.
+
+Just you can write a star, a star means all the function.
+
+But I have listed this so that you remember that this is the function we have made inside
+
+this file, connect, disconnect, discover tool, execute tool, because we will use these functions
+
+inside agent.py.
+
+Now we will define the main function, which is the function which will be executed when
+
+we run the program.
+
+So this is the main function and the first step is connect.
+
+So you connect to the MCP server.
+
+The next step is discover underscore tool.
+
+So you find all the list of tools and remember this has both the information name as well
+
+as the description and you can print it like you have done in the test file.
+
+So here also you can again print it because now we will not run test file.
+
+We will run this file agent.py.
+
+So you can print it later on you can remove it.
+
+This is only for the debugging purposes.
+
+So the first step is connect to the server.
+
+So this is what we have done internally.
+
+It will launch this and establish communication.
+
+Step 2, discover available tools.
+
+So this is what we have done.
+
+So the client asks what tools do you provide?
+
+Suppose the server replies this, it will be stored in the variable tool.
+
+So this is the second function.
+
+This also we understand.
+
+Now the third is build tool descriptions.
+
+The planner cannot understand Python objects.
+
+So you cannot give the planner the tools, the entire variable means the list inside
+
+this dictionary.
+
+It does not understand that.
+
+That means we have to extract the information.
+
+Therefore we convert them into the text.
+
+So we write a function build tool descriptions and we will provide it with the input tools.
+
+So we have provided the tools which is basically the list to this function and this function
+
+will find out the tool descriptions.
+
+Suppose the server returned three tools, the generated text becomes tool, that means
+
+the tool name, description and this is the description.
+
+So it will now not be like a list inside a list, there is a dictionary, it will not be like this.
+
+It will be a single string where the tool, the name of the tool, description, the description.
+
+So we are converting our list into this string format, who is converting this function.
+
+So we are going to make this function next.
+
+So suppose the tool, it is basically the continuing this.
+
+So basically your generated text means the tool description will become like this tool,
+
+the name of the tool, description, the name of the description, again the tool, name of
+
+the tool, description, the name of the description.
+
+Notice something important, we never manually typed current time or roll dice.
+
+The descriptions were created dynamically.
+
+So we are getting the tools list from the server and we are creating the descriptions dynamically.
+
+Now we will define this function build underscore tool underscore description and it will take
+
+the input tools.
+
+So we will run the loop same way for tool in tools.
+
+So what you will get in tool, you will get two information.
+
+One is the name and another is description, description.
+
+So you will get two information for a single tool.
+
+The next time will loop will come, you will get for second tool the same information.
+
+Now what we will do is, we will do tool colon, this is fixed one, then tool dot name that
+
+will extract this name.
+
+So tool colon, tool dot name, description column, tool dot description.
+
+And you remember this formatted string.
+
+That means when you write this triple quote here and triple quote here, starting with
+
+the F, whatever is written inside, if there is anything written inside the curly braces,
+
+then that is treated as a variable and here the value of that variable come.
+
+So basically here the tool dot name will not be printed.
+
+Here the tool dot name value will come.
+
+So whatever is the name of the tool, that will come.
+
+Whatever is the description, that will come.
+
+And plus is equal to means, this is basically means description is equal to this plus description.
+
+So that means whatever was the description earlier, we are adding this information into this.
+
+So this string will keep on expanding all the tools.
+
+This is basically concatenation you can say.
+
+Thereafter it will return descriptions.
+
+So finally it will return the entire descriptions.
+
+Now next step is planner chooses a tool.
+
+This is the next step.
+
+So next step is planner chooses a tool.
+
+So thank you very much.
+
+We will meet in the next section. Thank you.
+Now, we will build the AI agent.
+
+As we know, our AI agent will perform six steps.
+
+First it will connect to the MCP server.
+
+It will discover all available tools.
+
+Then it provides the tool description to the OLAMA.
+
+Then OLAMA will find out the best tool.
+
+Then you will execute that selected tool and you will generate a natural language response.
+
+So this is the process.
+
+So start making it.
+
+So first we will create .env file.
+
+So it is the same file which we have been creating from day one.
+
+So we will create .env and here we will provide this value.
+
+So I have given 1.7b model.
+
+You can give it 4b model.
+
+Whatever you want, you can give it.
+
+My system has both the model.
+
+So earlier we were using 4b.
+
+Now I have written 1.7b.
+
+So it will give little bit faster response.
+
+That's why I have used 1.7b.
+
+So the first thing is that create the .env file.
+
+So this is done now.
+
+So next thing which we will do is we will create agent.py.
+
+This is our main file which will work like an AI agent. So agent.py.
+
+So now we will write the code of the agent.py file.
+
+So the first thing is that we will import these things.
+
+We know the reason for importing these.
+
+So we will import this.
+
+Thereafter we will load the configuration and create AI client.
+
+We have been doing it from day one.
+
+So we will do here also this.
+
+Then we will get all the function from MCP client.
+
+So we will import all the functions so that we can use it in our agent file whenever it is required.
+
+It is giving an error.
+
+Why it is giving an error?
+
+Because from MCP underscore client.
+
+So it seems that this file is created inside AI agent.
+
+So I have to move it to the day 8.
+
+So now it is there.
+
+So now there is no error because MCP underscore client is inside day 8.
+
+So now this has been imported.
+
+Thereafter what you have to do is now our AI agent will perform 6 steps.
+
+So connect to the MCP server.
+
+So what I will do is we will write the main function and we will perform the first step
+
+that means connect to the MCP server.
+
+So this is the first step which we have done connected to the MCP server.
+
+This is the command line.
+
+So it will not be executed only this will be executed.
+
+Thereafter the next step is discover all available tools.
+
+So for that we will call this function discover underscore tools.
+
+So we will call this function and then we will print all the tools.
+
+So this function is already there.
+
+We have used it tested it right.
+
+So this is the function in the MCP underscore client.py file.
+
+This function is available discover underscore tool.
+
+So we are utilizing that function to get the list of all the tools.
+
+After this we will just disconnect.
+
+So we have got the list of tool we will just disconnect it for now right.
+
+So I will just press the tab so that it is inside this main function.
+
+Suppose till now we have done this step 1 and step 2 and now we will run this.
+
+So we will run the main function using this two lines.
+
+So this is now done.
+
+Now if we run this agent till now whatever we have made then what will happen is it will
+
+give you the list of available tools because it is calling this function.
+
+So it will give you the list of available tool.
+
+So I'll just run it before that we will save it. So save all.
+
+Now we will open the terminal and write here python agent.py.
+
+So what it will do is it will list the all the available tool.
+
+So see it has listed the available tool current time role underscore guys generate password.
+
+So that means step number 2 has been done.
+
+Discover all available tool.
+
+Now we will do the step number 3 in the next session. Thank you.
+
+
+Now, welcome back again.
+
+So now planner chooses a tool.
+
+So we will make a prompt. What prompt?
+
+You are an AI planner.
+
+This is the list of available tools.
+
+For example, current underscore time, returns current time, roll underscore dice, roll a
+
+dice, generate underscore password, generate a secure password.
+
+So we provide with all the available tools.
+
+Then we say this is the user request.
+
+That means this is the question asked by the user.
+
+And if you send this prompt, Olama will reply with this.
+
+That is what the objective is.
+
+Objective is that we send the question to the Olama, we send it all the available tools
+
+and we ask the Olama to choose the appropriate tool.
+
+Now we have to write the prompt according to that.
+
+A beautiful prompt has to be written.
+
+So we will add the following code in the main function.
+
+So first we will take the user input.
+
+That means the question from the user, we will take that.
+
+After that, we will call this function planner.
+
+What is the job of this function?
+
+It takes the user question.
+
+It takes the tools list, tools returned by the discover tool function.
+
+So it has two information.
+
+One is the user's question, another is the tools list.
+
+And what it does, it provides the name of the appropriate tool for user question.
+
+Listen carefully.
+
+It provides name of the appropriate tool for user question and we store that in this variable.
+
+We have to write this function, we are calling this function, but we have to write its definition.
+
+This function has not been written still.
+
+So see how beautifully I am generating the code.
+
+We are writing the function, telling that this function will take this argument, these
+
+two arguments and it will give this output.
+
+Later on, we will define this function, how the software development happens.
+
+That is the way to develop a software.
+
+First you write the functionality, provide that this functionality requires this input
+
+and provide that this will give this output.
+
+Then you can write separately this function.
+
+That is how beautifully software development happens professionally.
+
+So that is why we have written this function.
+
+We know the job of this function, but we have not yet defined it.
+
+After it has given the tool name, we will just print it.
+
+Print that the planner selected the tool name.
+
+So whatever tool name came, we are printing it.
+
+Again this is for debugging.
+
+In the final AI agent, we do not print this information.
+
+We just print the final answer to the user.
+
+But since we are developer, right now we are printing the internal information.
+
+Now we are defining this function, planner, right?
+
+This planner function takes two input.
+
+One is the user request, another is the tools.
+
+So it takes the user question, it takes the list of tools.
+
+The first job is it will create the tool description.
+
+So it will call this function build tool description.
+
+We have already created this function.
+
+This function takes the tool list and create a beautiful string where it is written like
+
+tool, name of the tool, description, the description, then name of the tool, then
+
+description, then name of the tool, then description for all the tools, right, rather than being
+
+in the curly braces, etc.
+
+So those are removed.
+
+It is a simple string now.
+
+So this is what is the job of this function, watch.
+
+Most important thing is this one. See the prompt.
+
+See what I told you, our LLM can be anything if we provide it a beautiful prompt.
+
+So now our LLM will become AI planner because we are going to provide it with this prompt.
+
+So see what is written in the prompt.
+
+You are an AI planner.
+
+So we are telling the LLM that now you are an AI planner.
+
+Then we are telling available tool and we provide this entire tool descriptions here.
+
+See here it is in the curly braces and this is formatted string.
+
+So that means the value of this will come here.
+
+So all the tool descriptions will come here.
+
+Then we provide the instructions.
+
+This is this has to be provided a very, very good, nice instruction.
+
+So see what we are saying, select the best tool.
+
+First instruction reply only with the tool name.
+
+So we are saying that do not provide the explanation.
+
+Even explicitly we are writing, do not explain, just provide the tool name because we want
+
+the planner to provide only with the tool name, nothing else.
+
+Then we provide it with the user request.
+
+That means the question of the user.
+
+See here we have given two input user question and the tools.
+
+Tools has been used to find the tool description.
+
+Tool description has been given in the prompt as well as the user request is given in the prompt.
+
+Here prompt finishes.
+
+So this is the total prompt starting from this place.
+
+This is the total prompt which is stored in the variable prompt.
+
+So this is the total prompt.
+
+Now just you provide this prompt to your LLM, to your model.
+
+This function we know, we have been using it for a long time now.
+
+So this will give the response. What response? The tool name.
+
+It will give the tool name for the user question.
+
+That is what the response should be.
+
+So we will get the tool name and then we will return the tool underscore name.
+
+Dot strip means removing the blank spaces from both sides.
+
+So the next step is execute the tool. Thank you.
+
+Now, we will update our agent.py, we will do the step number 3.
+
+Step number 3 is basically the planner.
+
+It will take the user input, right, create tool description for each tool, that means
+
+for each tool, it will create the description, not the tool name, then it will create a prompt
+
+by combining user input and tool description and give this prompt to Olama.
+
+So this is the job which we are going to do today in this session.
+
+So we have already connected to the MCP server, we have already discovered all available tools.
+
+Now the next step is the planner.
+
+So this is the step which we are going to perform.
+
+So this is the step which we are going to perform.
+
+So we have already discovered the available tool.
+
+Now before the disconnect to the MCP server, what we will do is, we will do the step number
+
+3, that means this planner job.
+
+So this is what we are going to do now.
+
+So how to do that?
+
+So first we will take the user input.
+
+So you take the input from the user, that means the question of the user, what he is
+
+asking that we will take user input.
+
+Next thing is that we will call this planner function where we supply it with the user
+
+request as well as the tools.
+
+So we will call this function.
+
+This function will return the name of the tool.
+
+Since we did not make this planner function, therefore, we have to make this planner function.
+
+So now we will define a planner function.
+
+So the planner function, the first job it does is, it builds the tool descriptions,
+
+that means it takes the tool information and build its description.
+
+So therefore, we will first make this function build tool descriptions.
+
+So this is the function which I am going to copy here and paste here.
+
+So now we have got the tool description, right?
+
+The next thing which we have to do is define the planner function which uses this tool description.
+
+It takes two input user request, that means user question and the list of tools.
+
+So take those two information and first thing which it does is, this function does is it
+
+finds out the tool description, thereafter it will create a prompt by combining user
+
+input and tool description.
+
+So it will create a prompt by combining these two information and give this prompt to Olama.
+
+So first we will create the prompt.
+
+So we will create the prompt.
+
+So this is the prompt which we have created where we have provided all the instructions.
+
+Thereafter we will give this prompt to Olama model.
+
+So we will provide this entire prompt to Olama model.
+
+So I will just provide this prompt to Olama model, there is no error, it is correct, means
+
+there is no error related to tab etc.
+
+Then Olama returns the name of the tool.
+
+So Olama returns the name of the tool.
+
+So we will paste this where Olama returns the name of the tool.
+
+So this is the function where planner returns the name of the tool which is required to be executed.
+
+So once we get that, that means once we get the name of the tool, what I am going to do
+
+is I am going to print the tool name.
+
+So again where we will go, we will go in our main function and we will print the tool name.
+
+So this is already we have called the planner, this is written.
+
+Now we will just print the tool name.
+
+So you go there and here I will print the tool name.
+
+So now it will give the response that what has been selected by the planner.
+
+So I think this is done.
+
+Now we will open the terminal and we will run this code.
+
+If everything is correct, it will give the response. What response?
+
+First it will give the list of tool, then it will ask for a question from the user.
+
+And I say what is current time?
+
+What is current time?
+
+Then it will return with the tool name that means current underscore time.
+
+It has taken user request that is what is current time and it will provide you that
+
+what it has selected the tool name.
+
+See it has selected the current time.
+
+If I run it again and I ask it, for example, generate a password, generate a password.
+
+So now it will select the tool generate underscore password that tool it will select.
+
+See here it has selected generate password.
+
+Now response is coming a little faster. Why?
+
+Because we have used lighter model.
+
+So if you use lighter model, then response will be fast.
+
+I hope this is clear to you. Thank you.
+Welcome back again.
+
+So now what we will do is we will execute the tool.
+
+So now the client executes this execute underscore tool because planner has given you the tool
+
+underscore name.
+
+So we have got the tool name from the planner.
+
+Now this tool name will go to the client and client will execute this.
+
+So client will execute this.
+
+So suppose the tool name is generate underscore password, the MCP server will run generate
+
+underscore password execute tools means it will connect to the MCP server and it will
+
+run that particular tool.
+
+Whatever is the output is it will come in this variable tool underscore result.
+
+So this will return this output that means the password and where it will be stored.
+
+It will be stored in this variable.
+
+The client forwards this value to the AI agent.
+
+So this is the value received from the client right now.
+
+Add following code in the main function.
+
+This is the same which I explained to you.
+
+So this is explanation.
+
+This is now adding.
+
+So add this function execute underscore tool provide it with the client and tool name.
+
+It will give you the tool result.
+
+Do you remember this function already exists in MCP underscore client dot py.
+
+So MCP underscore client underscore py has four functions and this is one of the final
+
+function which we have made.
+
+Now comes the final response.
+
+So you have got robotics response that means MCP server has given you the result of that
+
+function but that is basically just a string that means the password.
+
+You want natural response.
+
+So now when the user asked generate a secure password, the tool returned this.
+
+Now the job is to answer this naturally.
+
+Instead of only printing the password, the LLM can produce something like this.
+
+Here is a secure password you can use that means in a very natural language.
+
+This creates a much better user experience.
+
+So we don't want to print this.
+
+We want to give the reply like this.
+
+So what we will do is we will call a function generate underscore response.
+
+So we will add this in the main function generate underscore response.
+
+It has two things.
+
+It has user request.
+
+It has tool result and it will return the final answer.
+
+See again the software development practice how we are just defining the function not
+
+defining calling it right now with the input and expected output.
+
+Thereafter we will write this function.
+
+So this function has one job.
+
+It takes the user request.
+
+It takes the tool result and give you the final response.
+
+Now we will define this function but before that whatever the final answer you have got
+
+you have to just print this.
+
+This will be like a complete answer in a natural way.
+
+So what do you think will be inside this? Very simple.
+
+You will take the user request.
+
+You will create a prompt.
+
+You will send it to the LLM and ask it to give the response in a natural way and whatever
+
+comes it will come here.
+
+You will just print it.
+
+That is the functionality of this function.
+
+So that's how you should write a program.
+
+First you decide the step.
+
+You write the function which is desired.
+
+You provide what this function takes as input.
+
+You provide what it will generate the output.
+
+Then you do everything thereafter keep defining this function and then think and modify as
+
+per the requirement.
+
+So now we are going to define this function.
+
+This function which takes two input generate underscore response.
+
+So it will take two input user request that means the question of the user and tool result
+
+which MCP server has given to the client and client is now giving it to the agent.
+
+So now we will create the prompt. So user asked.
+
+This is the user request.
+
+It will come from here.
+
+The tool returned.
+
+This is the tool result.
+
+It will come from here and you are saying answer naturally.
+
+So this is the prompt which we have created.
+
+Thereafter you will get the response.
+
+That means you will connect to the model.
+
+Ask for the response.
+
+Provide this prompt. Right.
+
+This is beautiful prompt.
+
+You can write it little larger.
+
+For example, give the explanation or give it concise way whatever you want.
+
+It should be good prompt.
+
+But important thing is answer naturally.
+
+So you have provided this prompt to our LLM that means Olama and then whatever the response
+
+come you return that right and then we will store this in a variable which is final answer.
+
+After everything is done the final thing is disconnect the MCP client from the server
+
+and once you have made that function that was the main function.
+
+You have to run the main function.
+
+So just write snql.run main function.
+
+When you write name is equal to main means this line this you may have seen earlier also
+
+but I did not explain it.
+
+Now I will explain it.
+
+Basically this line tells check whether the file is being run directly.
+
+See the main is the name of the function.
+
+Generally when you write any Python program you start writing like this print whatever
+
+you want to print to write this.
+
+So this is written directly in the Python program.
+
+So whenever you write Python and the name of the file maybe any file suppose test file
+
+test.py then it is start running this.
+
+But inside this file there is no code which is written directly.
+
+The code is written inside the main function.
+
+So how it will know that the main function has to run because it may contain many other
+
+function also besides the main function.
+
+So how it will know that this particular file has to be run that means the starting
+
+point should be the main function.
+
+So to tell that we write this.
+
+If again here underscore underscore two times name is equal to main.
+
+So this is telling checks whether the file is being run directly.
+
+That means whether we are running this file like Python and the name of the file agent.py
+
+and run the main function.
+
+Then we say it starts the main asynchronous function right.
+
+I will explain it sometime in simple words if I run this file start my main program.
+
+That's what the objective of this line is that if I run this file start my main function.
+
+Now we come to the final step that is to run the program.
+
+So, now we will run our program that means run AI agent.
+
+So just you have to run python agent.py.
+
+This is the command which will give.
+
+Now suppose you ask what time is it?
+
+The planner selected this particular tool and AI will respond naturally.
+
+So, this is what you are going to get.
+
+Now suppose you say roll a dice, then planner selected roll underscore dice and you get
+
+this kind of natural response.
+
+So this is how the output will come.
+
+Suppose you ask generate a secured password, then planner selected this and you will get
+
+the response like this.
+
+It's quickly moving.
+
+Suppose next week someone adds weather, the planner now sees weather and suppose somebody
+
+asks get current weather information, thus this tool will be executed.
+
+Now no new if statements, no new imports, no change to the planner logic, only the server changes.
+
+So the change happening at the server, but your client and your agent is not changed,
+
+it will be able to get the tools and utilize it.
+
+So this is exactly how protocol helps software evolve.
+
+So see how beautifully it is that your agent is still the same, your MCP client is still
+
+the same, only the new tool is getting added on the server and you are getting that through
+
+the available tools, discovery of the tools, your client is able to get the list of all
+
+new tools and the planner is able to find the new tools in the AI agent.
+
+So both these code do not change, means at your end actually nothing changed.
+
+Why it is changing right now?
+
+Because server is locally made by you.
+
+If the server is on the another location, that means on URL, then nothing will change at your side.
+
+Although our architecture is now much more flexible, see how beautifully we keep on changing everything.
+
+We added the planner, right, we added the MCP tools.
+
+So how beautifully we are removing those if else kind of fixed programs.
+
+It still assumes there is only one MCP server.
+
+What happens if your agent need weather tools from one server, GitHub tools from another,
+
+Gmail tools from a third, database tools from a fourth.
+
+So there are many servers and your question may require many servers to get the tools.
+
+Should the planner know which server owns the tools?
+
+This is the question.
+
+Should the client connect to every server separately?
+
+Right now I am asking the question, not giving the answer.
+
+We will give the answer later on.
+
+But this is the question which we should ask and try to find the answer of those.
+
+These are the kind of architectural questions you will encounter in production AI systems.
+
+So it is important to understand the questions and accordingly then we will be able to find the solutions.
+
+Today you have crossed an important milestone.
+
+You no longer have an AI application that depends on hard coded Python function.
+
+So that's what we have removed.
+
+However we removed two if statement.
+
+First for finding the tool.
+
+So now you are using AI planner.
+
+We are not using if time in user question.
+
+So that is removed and the second if statement is removed that planner has given a tool but
+
+to execute that tool you are using if function.
+
+If the tool is equal to this then run this function.
+
+Now that is also removed.
+
+You are using MCP client, MCP server architecture to get the tools and execute the tools.
+
+So all hard coded Python function removed.
+
+Instead you have an AI agent that can discover external capabilities, understand the tool
+
+descriptions, select the correct tool, execute the tool through MCP, present the result naturally.
+
+So this is what your AI agent can do.
+
+This is the architecture used by modern AI systems.
+
+The concept you have learned today from the foundation for building much larger agent ecosystem.
+
+So we started from the very foundation but now we have moved quite high in the AI agent ecosystem.
+
+Now the next day will come.
+
+Day 8 is finished and that will tell you building an autonomous AI agent very important, exciting.
+Now we will do the step number 5 and the step number 6.
+
+Now your planner has got the best tool.
+
+Now it has to execute the selected tool and generate a natural language response, not
+
+robot like response.
+
+So that operation we have to do, that functionality we have to add.
+
+So till now we got the planner selected.
+
+Here we have to execute the selected tool.
+
+So I will add this code after the planner has been selected.
+
+So see here the planner has been selected.
+
+I will now execute the selected tool.
+
+So this function is already available in your mcpn.client.py file.
+
+Therefore this tool will be executed.
+
+Here you will generate a natural language response because the tool result will give
+
+like exact time, it will not write like this, that this is the current time or whatever
+
+in the language format.
+
+So therefore, we will do this generate a natural language response.
+
+So I will just write this code here.
+
+Now if you see here, this code has a function generate response.
+
+It takes the user request as well as the tool result and generate the response in a natural way.
+
+That means it has to connect to the LLM and write the response in the natural way.
+
+So that means this function has to be defined generate underscore response.
+
+So we will define this function.
+
+Now we have already defined the planner.
+
+Now we will define this function generate underscore response.
+
+So this is the function I will just copy it and paste this function.
+
+So this function everything I think is correct.
+
+There is no tab error.
+
+So this is the function which will generate the response in a natural way after it had
+
+generated the response in a natural way.
+
+That means when this function is called here, it will give you the final answer.
+
+Now there is no error because you have defined the function.
+
+Now the final response.
+
+So we have to print this response.
+
+So once we got the final answer, we have to print this final answer.
+
+So we will go back here and write here print final answer.
+
+I have to correct the tab and thereafter we can disconnect it.
+
+This completes our agent.py.
+
+That means now this will work as an AI agent.
+
+It will choose the tool and it will generate the response from MCP server not local from MCP server.
+
+So now I will save everything and then we will open the terminal and we will run this agent.py.
+
+So we will run this.
+
+After running this, first it has listed the tool so you can remove this print statement later on.
+
+Since we are in the development environment, we are printing it.
+
+But final when you will make it, you will remove that.
+
+Now suppose I ask what is current time.
+
+So now what will happen is that your planner which tool will select the tool.
+
+So what tool will be selected current underscore time.
+
+Now this tool as well as this information, first this tool will be executed and the result
+
+and this question will be sended to the model and model will response like this. See here.
+
+So we have got this response.
+
+The current time is this.
+
+So it is a natural response.
+
+Suppose I run this again.
+
+Now it is not having the loop etc. just for simplification.
+
+I have removed the while true etc. those kind of a statement just to make you understand
+
+the concept of MCP server and MCP client only to focus on that.
+
+Now suppose you asked roll a dice.
+
+Now what will happen is planner will select roll underscore dice tool.
+
+So this tool will be selected and it will respond with the answer which is 1.
+
+So I hope that now you have the concept of MCP server as well as the MCP client. Thank you.
+Welcome to day 9.
+
+Let's quickly look where we are at right now.
+
+Day 1, we built our first AI assistant using OLAMA.
+
+Then on day 2, we added conversation memory.
+
+Then on day 3, what we did is we added behavior to our AI agent using system prompt.
+
+Then day 4, we introduced the concept of the tools for those questions which cannot be
+
+answered by the LLM.
+
+Then on day 5, we taught the assistant to read files, local files.
+
+Then on day 6, we introduced semantic RAG.
+
+Then on day 7, we introduced the concept of the planner, AI planner, where the question
+
+goes to the LLM with a prompt in such a way so that it can decide the required tools.
+
+Then on day 8, we moved our tools, these tools to MCP.
+
+So we moved our tools from the local machine to the MCP server.
+
+That is what we have learned till now. Very big.
+
+Now imagine the following conversation.
+
+What is the current time?
+
+Our application performed one action because this question required one action.
+
+That means you have to just find out the current time tool and you can answer it. Perfect.
+
+But now let's ask something slightly more complicated.
+
+Create a password and also tell me the current time.
+
+Now this will require two tools. What happens?
+
+The planner has to choose only one action because right now our planner can choose just one action.
+
+It might select this or this, but not both.
+
+The second task is ignored.
+
+The problem is our current architecture looks like this.
+
+User asks the question, it goes to the planner, planner chooses just one action and then that
+
+action is executed.
+
+Of course, it will be executed through MCP client and MCP server.
+
+All those processes are here, but ultimately it chooses just one action, means one tool,
+
+one action and then you get the answer.
+
+The planner chooses exactly one action.
+
+Once that action finishes, the conversation ends.
+
+This works well for simple question, but real world tasks often require multiple decisions
+
+and multiple actions.
+
+So how humans solve problem?
+
+Suppose someone asks you, plan a three day trip to Goa.
+
+Now see how you will solve this.
+
+Do you immediately produce the complete itinerary?
+
+No, your brain naturally works in stages.
+
+First it will think, find tourist places.
+
+Thereafter it will think, find hotels.
+
+Thereafter it may think, find estimate travel time.
+
+Then it may think, prepare itinerary.
+
+Then it may provide the answer.
+
+This is roughly the thinking process.
+
+Notice something important.
+
+After every step, you look at the result and decide what to do next.
+
+So you thought something, got some result, but that result is not final result.
+
+It is intermediate result.
+
+Then you again thought, improved the result.
+
+Then again thought, improved the result.
+
+This process of repeatedly thinking, acting and observing is exactly how humans solve
+
+complex problems.
+
+AI agent should work the same way.
+
+Instead of doing only one action, our AI agent should repeatedly ask itself, what should I do next?
+
+It should continue asking this until the task is complete.
+
+So the process should be like this, think, act, observe.
+
+So think about the question, act means some action has to be taken.
+
+Then observe the result of that action.
+
+Then again think, again act, again observe.
+
+And then again think, again act, again observe.
+
+Keep on doing this till you get the final answer.
+
+This is called agent loop, very important concept in AI agent, agent loop.
+
+It is one of the most fundamental concepts in modern AI agent.
+
+Again very important interview question, AI agent or agent loop.
+
+So what is an agent loop?
+
+An agent loop is a repetitive cycle in which the AI agent thinks about the current situation,
+
+means it thinks that what is right now happening or has to happen, decides the next action,
+
+executes that action, observes the result of that action and decides whether another
+
+action is required.
+
+Then again go back like this and this will continue.
+
+The loop continues until the goal has been achieved.
+
+So it starts with a question, then planner select an action, then action is executed,
+
+then whatever result comes, it observes that whether that result or that answer is the
+
+final answer of the question.
+
+If not, then again repeat the process.
+
+So this is called agent loop.
+
+So I think now the concept of agent loop is clear. Thank you.
+Now, welcome back again.
+
+So whenever we build software, it is useful to first understand the complete workflow.
+
+Suppose a user enters the following request, generate a secure password and tell me the current time.
+
+Now you can see it is a little bit complex because two actions are required.
+
+How should our AI agent solve this problem?
+
+Rather than answering immediately, the agent should execute a series of small steps.
+
+It cannot be answered immediately.
+
+So what it should do is, it will take the user request, that means the question and
+
+create agent state.
+
+So we will first try to understand what is the meaning of create agent state.
+
+So there is one problem in the agent loop.
+
+When the planner runs second time, that means for first time it has run, it chooses one
+
+action, that means one tool and result has been received.
+
+Now the result is not the final result because it did not give the complete answer of the question.
+
+Therefore, we go back to the planner.
+
+Now planner must remember what has happened in step number one.
+
+That information should be available with the planner.
+
+So that is I am calling a problem.
+
+When the planner runs for the second time, how does it know what happened during the
+
+first iteration?
+
+It needs some form of working memory.
+
+This is what we call agent state.
+
+So there is a new word which is called agent state, means at what level right now we are
+
+for the question.
+
+So we will see the detail of this.
+
+So the first step is create the agent state.
+
+When a new request arrives, that means new question, the first task is to create a fresh state.
+
+For example, suppose this is the question.
+
+Generate a secure password and tell me the current time.
+
+Now two actions.
+
+So the state initially contains, right at the beginning what will be the state.
+
+The current step is zero because nothing has been done.
+
+So the current step, suppose this is the variable name, current step, we will keep its value as zero.
+
+Observation is none.
+
+So far no action has been taken because this question has just come.
+
+So nothing happened.
+
+So right at the beginning, the actions will be none.
+
+Observation means output of the action.
+
+Output after the action, we will call that observation.
+
+So at the beginning, this is also none.
+
+Finished, this is another variable or attributes, we will keep the value of this as false.
+
+At the beginning, because the question hasn't finished yet, means since nothing happened
+
+at the beginning, so how can question finish?
+
+So these variables we keep on storing in a memory that is called state after every step.
+
+So initially this will be value.
+
+After first step, this value will change.
+
+We will see that.
+
+So think of this as opening a blank notebook before solving a problem.
+
+Now basically user request, that is the first thing.
+
+Then you create agent state, right?
+
+That's what I explained to you.
+
+Then we start agent loop.
+
+So this is the step number three.
+
+That here we are starting the loop now.
+
+Now how it will go?
+
+It will go to the planner.
+
+That means the question will go to the planner with the state.
+
+And planner thinks, then it will select the next action.
+
+Now next action can be execute MCP tool or maybe search ARAG or maybe even LLM, right?
+
+Answer can be in the LLM.
+
+For example, suppose somebody ask explain machine learning, this can be replied by the LLM.
+
+So this is the selecting the next action.
+
+After the action is executed, you record the observation.
+
+That means output is recorded.
+
+Then you check whether the task is completed or not.
+
+If completed, then you give the final answer.
+
+If not completed, you go back to the planner.
+
+Then again planner thinks.
+
+So think, act, observe, think, act, observe.
+
+This is think, this is act, this is observe.
+
+So that is the loop, think, act, observe.
+
+This is called agent loop.
+
+So next step, as we have seen here, start agent loop.
+
+So the agent now enters a loop, unlike a chatbot, it does not immediately produce an answer.
+
+Instead, it repeatedly asks, what should I do next?
+
+That means the planner comes first.
+
+So when you have started agent loop, we go to the planner.
+
+So the planner thinks, the planner receives three pieces of information.
+
+What are the three pieces?
+
+First is the question, which user has tasked.
+
+The second is the previous action and third is the previous observation.
+
+So it should know that what already has happened and what is the previous output, right?
+
+Naturally, it will be none, naturally, because first time it is entering inside the loop.
+
+Based on this information, the planner decides next action.
+
+For example, any action like generate password or get current time, whatever.
+
+So this is done.
+
+Now the next action is selected.
+
+Now the next is execute the action.
+
+So whatever planner has selected, that action is executed.
+
+Since we introduced MCP in day 8, the planner no longer execute tools directly.
+
+Now we have MCP in between.
+
+So planner will not execute the tool directly.
+
+It will tell the name of the tool, then it will go to the MCP client, which will go to
+
+the MCP server, which will execute the tool and give the output which will come back to
+
+the client and that will come back to the planner.
+
+The next step is record the observation.
+
+So the agent stores the result.
+
+This is the place where state changes.
+
+So the state was having some variable.
+
+Now the value of those variables will change.
+
+For example, this is a variable step.
+
+It will now be 1.
+
+Initially it was 0.
+
+Now it will become 1 because this is first iteration.
+
+Action will be whatever action has been taken.
+
+That is the tool name.
+
+Observation is output of this action and this observation is now part of the agent's working state.
+
+So this entire information will be now in the state variable.
+
+Now think again.
+
+That means after the loop, after the observation, it will go back to the planner.
+
+The planner is called a second time.
+
+Now it receives original request.
+
+So original question will be given to the planner again.
+
+Previous action.
+
+So it will be given the previous action, previous observation.
+
+So which is this, the password.
+
+This time the planner realizes that the password has already been generated. See here.
+
+Since we have given all this to the planner, so it knows that the password is generated.
+
+So therefore, the next action it will choose is the current time.
+
+Therefore it chooses current time instead of repeating the previous action.
+
+It will not repeat the previous action. Why?
+
+Because state is there. Right?
+
+State variable is being given to it.
+
+Now the record the new observation.
+
+The second observation is now stored.
+
+So step value will increase again.
+
+It will become 2.
+
+Action will become current time.
+
+Observation will become 10.45 am.
+
+Decide whether to continue.
+
+So the planner runs once again.
+
+So we will go back to the loop. Think.
+
+This time it knows that password is already there.
+
+Current time is already there.
+
+So that means the user request has been completely satisfied.
+
+So instead of choosing another action, it returns finish. Beautiful.
+
+The agent exits the loop because we got the finish.
+
+So agent now will exit the loop.
+
+Generate the final response.
+
+See all observations are combined into a user friendly response.
+
+So this was the password.
+
+This was the current time.
+
+This is returned to the user.
+
+Definitely in a natural way that process will also be done.
+
+So this is now the entire architecture of agent loop.
+
+First time we are introducing is agent loop concept so that it can do the complex task
+
+so that it keep on going back to the planner until the entire task is completed.
+
+Hopefully this is clear to you. Thank you.
+
+Welcome back.
+
+Now we will build the agent state.
+
+So the agent state is simply a dictionary containing everything the agent needs while
+
+solving the current task.
+
+So all those information, see what information is stored here.
+
+So one is the user underscore request that means original user query that will be the
+
+part of the state.
+
+State is nothing but a variable which stores various information as a state.
+
+So at any point of time your agent knows on in which state I am currently in.
+
+Initial state or somewhere in between or the final it knows that information that is what
+
+is called state.
+
+So it will have user request that means original user query.
+
+The current step that means the current iteration number.
+
+Right now I am at which step.
+
+The maximum number of steps that is also very important.
+
+It is possible that the question is so complex that planner is not able to find the final answer.
+
+So it will go into the infinite loop kind of thing.
+
+To stop that we are defining a variable maximum underscore steps.
+
+So in any case even if it is not able to give the answer we will run only till the maximum
+
+number of steps.
+
+So loop will not be infinite.
+
+That is like stopping the infinite loop.
+
+Observations this will store the list of actions already executed.
+
+Observations means whatever output has been received after executing the action.
+
+So result returned by those action will be stored in the observation.
+
+Finished this is basically a Boolean variable.
+
+It will store either false or true kind of thing.
+
+That means this stores whether the execution has completed.
+
+That means whether agent loop has finished or not finished.
+
+And the final answer this will store the final response returned to the user.
+
+So whenever the finish happens this will store all the output.
+
+So the state contains every time this information.
+
+This is always available with the state whether it is in the iteration number 0 or iteration
+
+number 1 or iteration number 5 or iteration number 10.
+
+These variables will be available and updated after each iteration.
+
+Notice that all of this is temporary information.
+
+Because this has to be stored till the answer of that question is given.
+
+So state variable is a temporary variable.
+
+Once the request has been completed the state is discarded and a new state is created for
+
+the next request.
+
+Now we will start the programming part.
+
+So the first file is create a state.py file.
+Welcome back, now we will create state.py file.
+
+So create this file inside agent folder create state.py file.
+
+So see we have we are writing a function define create underscore state.
+
+This function takes two input one is the user question that means user underscore request
+
+and another is the maximum number of steps and we have given a default value here five
+
+you can change this value depending upon what kind of AI agent you are making and how many
+
+number of iteration maximum you want to allow right.
+
+So this function will just create the state initial state.
+
+So see what are the variable here one is the user request.
+
+So state is basically we are creating it like a dictionary variable see here it is basically
+
+a dictionary variable.
+
+So dictionary is always like this where key is there and value is there.
+
+Then again key is there and value is there.
+
+So this is called dictionary right.
+
+You can store many data in key value format.
+
+So here we are storing user request.
+
+This is the name of the key because there is a string and this is the variable.
+
+This is the same variable.
+
+So user request will be the question right.
+
+Current step initial value what will be zero because initially the current step will be zero.
+
+After each step it will increment.
+
+Maximum step we are defining it max steps which is right now five.
+
+So it will become five actions.
+
+This is empathy list.
+
+So no action initially right now observations again empathy list no observation finished
+
+the value is given as false because initially the finished will be false because it is not
+
+finished so it will be false and final answer initially empathy string because the final
+
+answer has not been created nothing happened.
+
+It is just the first step we are creating the state.
+
+So this is the function for creating the state.
+
+So this is just explaining that this function creates a new execution state whenever a new
+
+user request arrives.
+
+So whenever a new question arrive this function is called right.
+
+I have already explained this variable.
+
+This is the example.
+
+So see here here the question came.
+
+Now it is value right.
+
+This is basically the you can say the output of the function.
+
+The next function is add underscore action.
+
+So suppose a action is we want to add a action in the state variable.
+
+Then what we will do we will call the state variable we will take this key value key actions
+
+and on this key we will append this action value.
+
+So actions is basically a list.
+
+So actions is basically a list.
+
+So whenever a new action come we add this whenever again come we add this whenever again
+
+come we add this.
+
+So this is basically the append function which keep on adding the action whenever this function is called.
+
+So every time the planner decides to execute an action we recalled it.
+
+For example after selecting the password tool action will become like this.
+
+So see one action has been added in the action variable of the state.
+
+Keeping track of previous action helps the planner avoid repeating the same task. That is clear.
+
+Next function is recalled underscore observations.
+
+So whenever there is any observation happens after the tool is executed you will get the
+
+result that result is observation.
+
+We will store this in the state.
+
+So we will provide it with the state action and observation.
+
+So observation is again a list again a list but in this list there are each item is having
+
+three values for each item is a dictionary which have three values.
+
+One is the step that means at what step this observation has come.
+
+So it will have the step value.
+
+So current step will be stored.
+
+The other is what was the action taken because of this observation.
+
+So why this observation has come on which action.
+
+So we will store the action value also.
+
+And then finally we will store the observation that means the output value.
+
+So suppose the step number one you have action generate password so it will be generate password
+
+observation will be the actual password values.
+
+So this will be keep on storing comma again in the next step again step number two action
+
+and observation will be stored.
+
+So this is the explanation of that.
+
+So for example step number one action is generate password and observation is this value the
+
+password is this.
+
+So observation is stored three values.
+
+One is the state current sorry current step.
+
+Second is the action and third is the result of that action.
+
+However we say that observation is stored outputs only but in programming actually when
+
+you make the program it is stored three information so that you have everything at what step that
+
+observation has come and what was the tool used to get that observation.
+
+This makes debugging much easier because you are storing this information.
+
+So if there is anything wrong you can access that and provides valuable context for the
+
+planner this is much more important.
+
+So the planner does not only know the observation it also get the action as well as at what
+
+step this observation has come.
+
+Another function is very simple that means next step which is the name of the function
+
+where you will change the value of the current step by one you will increase it or increment it by one.
+
+So whenever this function is called your current step will increase by one.
+
+So in the loop once we will execute this function so that current step keep on increasing.
+
+So what next underscore step function does at the end of every iteration we increase
+
+the step counter that is what the purpose of this function.
+
+Next function is can underscore continue state this is very important function.
+
+This function return this now observe carefully what this is doing.
+
+So basically this function tell whether we will come out of the agent loop or we will
+
+remain in the agent loop.
+
+Again I am telling this function tells whether we will come out of the agent loop or we will
+
+remain in the agent loop.
+
+Now only on two conditions we will come out of the agent loop.
+
+What are the two conditions?
+
+Just think what are the two conditions.
+
+First is that the job is finished that means you got the final answer.
+
+That means the state finished value is true.
+
+State finished value is true.
+
+Remember we started with its value as false.
+
+So when it will become true that means the job has been finished by the planner.
+
+Planner thinks that now I have the final answer.
+
+So that is the first condition.
+
+And the second is if the current step is less than maximum step then only it will continue
+
+otherwise it will not continue.
+
+So it will continue if the current step is less than the maximum step.
+
+So whenever it will increase to the maximum step we will come out of the loop.
+
+And operator means these both condition need to be satisfied.
+
+So this will continue if this is true and this is true.
+
+Not means reversing this.
+
+So not false means true.
+
+Not false suppose the value of this is false which will be initially will then it will
+
+become true and this is also true.
+
+So true and true is true.
+
+So can continue will become true.
+
+So if the can continue is true agent loop will continue.
+
+If can continue become false we will come out of the loop right.
+
+So that is clear.
+
+Now final function is the finish function.
+
+What is finish function?
+
+Finish function means your operation is finished.
+
+Now we have the final answer.
+
+So we will modify two things.
+
+One is the finished value will become true.
+
+So inside the state this key value finished value will become true.
+
+We will modify it to the true because finished and final answer we will store the answer.
+
+So this function will take two things state and answer.
+
+And we will modify the state where final answer key will have the answer and the finished
+
+key will have the true.
+
+So when the planner determines that all required actions have been completed this function
+
+is stores the final response and marks the execution as finished.
+
+So this is what state.py file is.
+
+This file is now complete.
+
+Now the next is test it.
+
+So since we have made state.py file first we will test it then we will move ahead. Thank you.
+Welcome back.
+
+Now we will test our state.py file.
+
+So before integrating state.py file with the rest of the project, let's test it independently.
+
+So create a temporary file named test underscore state.py.
+
+Now from agent.state, this is the file which you have created, state.py, import star means
+
+you are importing all the functions.
+
+So first you create a state, call this function and give it the user request.
+
+That means the question.
+
+This function takes two arguments.
+
+One is the question, another is the maximum number of steps, but we have already given
+
+maximum number of steps as a default argument 5, right?
+
+In Python, you can provide the default argument, but if you want to change it, you can write
+
+here comma 7, then maximum step will change as 7.
+
+Then you print the initial state.
+
+This is the statement which will be printed because it is in the code and then you print
+
+the state variable.
+
+So initialization happened.
+
+That means the state is created and you will get all the state variable listed here.
+
+Then suppose you call this function add underscore action.
+
+Now this function takes two arguments.
+
+One is the state in which you have to add action and the name of the action.
+
+So once you run this, action will be added in the state variable.
+
+Then you run this function record underscore observation.
+
+This function takes three arguments.
+
+One is the state that has to be updated.
+
+Every function will take a state because that has to be updated and then it will take the action.
+
+So this is the name of the action and it will take the output of that action, right?
+
+So it will store this, this as well as the step number.
+
+It stores three information, step number, action as well as the output of the action.
+
+So when we call this function, it will do that.
+
+This will increase the value of current step.
+
+So if the current step is zero, it will become, that will become one.
+
+Now we can print the state after one iteration.
+
+So we can print it and see what it gives.
+
+After we call finish, we provide it with the state, we provide it with the current whatever answer is.
+
+So we provide it with the answer values as well as the state.
+
+So this is the answer, this is the state and we call the finish function.
+
+After that, we print the final state.
+
+So we have called all the functions just to check how our state.py file runs.
+
+So then run this program python test underscore state.py.
+
+A successful execution confirms that our state manager can create a new execution state because
+
+we called create a state function, track completed actions, store observations, move through
+
+the multiple iterations and mark the task as complete.
+
+So when that file successfully runs, you will find that you achieved all of this.
+
+This gives us confidence before integrating it with the agent loop.
+
+Now big part, agent loop implementation is the next. Thank you.
+
+These functions have been already explained to you during lecture.
+
+Today we will test it practically.
+
+So these six function has been defined in the file state.py.
+
+This is all right because it is not showing any error.
+
+See here no error.
+
+So this file has been created.
+
+Now to test this function we will create another file which is basically test underscore state.py.
+
+So create that file test underscore state.py.
+
+Test files are always temporary file just to test our functions which have been created
+
+whether they are working properly or not.
+
+So first I will import all the function.
+
+So I will import all the function.
+
+So this is done.
+
+So this is basically from agent.state import star.
+
+It is giving some error now. Why?
+
+It is giving some error because this test underscore state.py we have created inside agent only.
+
+So no need to write agent.state we can write from state import star.
+
+If this would have been outside like day 09 then we should have written that.
+
+Hereafter we will call create underscore state function.
+
+So we will just call this function create underscore state.
+
+So I will just copy it.
+
+I did not copy it.
+
+So I will just control C that means copy it and control V that means paste it.
+
+So I have copied it and pasted it.
+
+So this is the function for creation of a state.
+
+It takes one input that is the basically the question user input.
+
+Thereafter we will print the initial state.
+
+So we will print the initial state to know what is the state value.
+
+So this we will print.
+
+Now even at this stage I will save everything.
+
+So first I will save everything.
+
+Now we can run this file.
+
+So I will open the terminal.
+
+So I will use this toggle panel.
+
+So the terminal is opened.
+
+Now I will run this test underscore state.py.
+
+So python test underscore state.py.
+
+Now just run this.
+
+You see here it is saying some error.
+
+What is the error?
+
+We have not opened file aiagent test underscore state.py because we are not in the day 09.
+
+So that is basically the error day 09 we should have been here. Then run this.
+
+So see how beautifully the state has come.
+
+So the user request the value is generate a password and tell me the current time.
+
+This is user request.
+
+Create a step the value is 0.
+
+Maximum step the value is 5 because default we have given the value 5 here see in the
+
+create a state function we have given the maximum step is equal to 5.
+
+So it has given the maximum step is equal to 5.
+
+So maximum step is equal to 5 actions is equal to nil because it is initially state
+
+observation is equal to nil means the empty list finished is equal to false and final
+
+answer is empty string.
+
+So see the initial state first thing which you should see is this is a basically what
+
+this is a dictionary.
+
+And inside the dictionary you find this first value second value third value.
+
+This is called key this is called value.
+
+So user request is key and generate a password and tell me the current time is the value
+
+current step is key and the value is 0.
+
+That means this is the name of the key or attribute and this is its value.
+
+So just we have created initially state and printed the state value and this is what you have got.
+
+Now we will test it further.
+
+So what we will do is we will add some action to it.
+
+So we will call add function add function we will call this then we call record observation.
+
+So we will call this function.
+
+So we have added the action and the action added a generate password.
+
+Then we call the record observation which will store three values remember three values.
+
+One is the action and there is the output of that action and one more thing.
+
+What is that remember remember you that is the current is step.
+
+So it will store the current step value also we will see that don't worry thereafter we call next step.
+
+So we increase the value of the step by one.
+
+So current step value will be increased by one it will increment the current state value.
+
+Now the next step is we print state after one iteration.
+
+So we run this we print the state after one iteration.
+
+Now again I will save it so that you can see what is the value after one iteration.
+
+So we will open the terminal and I will run it again.
+
+So see it has given you first initial state.
+
+So what is the initial state it is same user request is this current step is zero max step
+
+is five action is empathy list observation is empathy list finished false and the final
+
+answer is empathy string.
+
+So this is the initial state.
+
+Now look at the state after one iteration.
+
+So user request will not change it will remain same current step is incremented by one.
+
+So see it was zero now it has become one maximum step will remain same action is now generate password.
+
+So initially it was empathy now it is generate password.
+
+Now see the observation observation is stored three values.
+
+One is the step so step number zero action is the generate password and the observation
+
+is the password value is this.
+
+That means the password is this.
+
+So basically observation is stored three information that is step on which step this action has
+
+been taken and after this action has been taken what is the output.
+
+So we store these three information as an observation.
+
+See here it is a list it is a list and list contains many values after one iteration.
+
+This is just one value one value is a dictionary right one value is a dictionary finished is
+
+equal to false and the final answer is empathy because it had not finished.
+
+So it is false and final answer is nothing because when it will become true then only
+
+final answer will be created.
+
+So that means it is perfectly working.
+
+Now modify a little bit more our test.py test underscore state.py function file.
+
+So now after this you can do the second iteration also but we have to just check it.
+
+So we will run the finish now.
+
+So we will run finish function.
+
+So we will go here paste this finish we have called the finish function where we have provided
+
+the state as well as the output these two output.
+
+Then we can print this.
+
+So thereafter we can paste it.
+
+Now this is your complete test underscore state.py file.
+
+You can go on to the terminal and run this file.
+
+So this is basically your initial state.
+
+So initial state we already understand.
+
+This is a state after one iteration.
+
+I have already explained to you.
+
+This is the final state.
+
+Everything else will remain same except that finished will become true because final state
+
+and the final answer will become password and time.
+
+That means the string which we have provided.
+
+So this is the final state.
+
+So see how beautifully we are storing all the information in this state right.
+
+So we have create state it was working perfectly add action it was working record observation
+
+it was working perfectly.
+
+Then next step where we increment our current step that is also fine then can continue.
+
+This is also working and the finish this is also working.
+
+So we have checked those function right can continue I think we did not check not required
+
+to check because we are not running loop here.
+
+But when we will make our final program we will use this function for testing whether
+
+the state value finished is false or true for testing that.
+
+So right now we have completed our state.py file testing.
+
+I hope the concept is clear to you.
+
+Thank you very much.
+Now, we will build agent loop, we have already built state.py.
+
+So now, we will build agent loop.py, we will import all the function from state.py file.
+
+You can write here star also rather than writing all this entire thing, you can remove this
+
+just write a star, star will import all the function.
+
+But I have written this because so that you remember this, that these were the function
+
+available in state.py file.
+
+So what was the function available, create state, add action, record observation, next
+
+step can continue, finish.
+
+So these six function we have written in the state.py file.
+
+Now we will define a function run underscore agent underscore loop.
+
+This function will take six arguments, six arguments.
+
+Before I tell you what this function does, how it does, I want to tell you a basic concept
+
+of the python programming.
+
+Python program functions can take any function name also as an argument.
+
+So it can take variable name as an argument.
+
+Also it can take any function name as an argument.
+
+Planner is not here variable name, it is function name.
+
+And this function has taken this as an argument.
+
+So whatever the name of the function of the planner, that name you will pass here to this function.
+
+When you call this function, you will provide the name of the function for which you have
+
+made the planner.
+
+So the first step is create initial state.
+
+This is everything is inside this function, see here colon.
+
+So we are defining this function, everything is, all steps are inside this.
+
+So first we will create a state, it will take the user request and create initial state of course.
+
+Then we will write while can continue.
+
+So this is the basically place where agent loop now starts.
+
+So we have created initial state.
+
+Now this loop will continue and till the time it is true, our loop will continue.
+
+This is the function we have already written in state.py.
+
+Now the planner function will take two information.
+
+One is the state, another is the tools.
+
+So it will have a state, it will have tool.
+
+Now planner will decide what action has to be taken.
+
+So we have not written this function is still, that's what the software engineering is.
+
+First you write the name of the function, what input it will take, what output it will give.
+
+Thereafter you can define this function, right?
+
+That's how beautifully you generate a large software.
+
+So the planner selected actions.
+
+So thereafter we will print it only for the debugging purpose, right?
+
+We are printing this information just to see what action has been taken by the planner.
+
+So planner selected, this will be printed as it is on the screen and action will print this variable.
+
+So it will be printed.
+
+If action is equal to finish, that means if the planner has selected action as finished,
+
+that means the job is done.
+
+Then you call the format answer function and provide it with the state, right?
+
+It will give you the value of the answer.
+
+Again, this is a function we have not written, right?
+
+What this function takes, it will take the state at that particular time and create the
+
+final answer from the state because the state has final answer.
+
+So it will create this, format it properly so that it can be responded back to the user
+
+and you modify the state, right?
+
+So you modify the state and then you break.
+
+So you format answer, you modify the state, that means you change this answer variable
+
+in the state and then you break. Why break?
+
+Break means you will come out of this loop because now the action is finished.
+
+So that is clear.
+
+Now thereafter we execute that action.
+
+So whatever action planner has returned, see here, the planner has returned an action,
+
+we execute that action.
+
+So execute action, we execute that action where we will provide it with the action,
+
+with the state and the client.
+
+So this function will execute this and give you the observation, that means the output.
+
+You will get the output here.
+
+With that, then we add that action in a state.
+
+So you call this function and in the state the action is added.
+
+Then we record observation, after you have added the action, you have to add the observation also.
+
+So you add the observation, this takes three inputs, state, action, observation.
+
+Then we move to the next iteration, that means we will call this function next underscore
+
+step, which will increase, increment the value of current step by one.
+
+Finally after coming out of can continue loop, we return the state, right?
+
+So this is the entire agent loop, right?
+
+Now the next step is update the planner, do you remember?
+
+Here we called the planner function, here we called the planner function with these
+
+two arguments, but we did not define it.
+
+So now the time is to define it in the next video.
+
+Thank you very much.
+
+Welcome back.
+
+Now we will make our planner.
+
+So what was the day 8 planner?
+
+This was the function where you have given user request and tools.
+
+Now in day 9 planner, rather than the user request, you are giving a state and tools
+
+and you remember state, state has user request and much more information than the user request.
+
+It has action, it has observation, it has user request, it has next step, maximum steps.
+
+So all those information is there in the state.
+
+So on day 8 you provided only with the user request, on day 9 you are providing with the state.
+
+Because now the planner receives user request, completed actions, previous observations,
+
+available tools.
+
+So write this file planner.py.
+
+This all you already know, every time we keep on writing this, right, import OpenAI, environment
+
+loading and all this.
+
+Now the first is build tool descriptions tools.
+
+This is the function.
+
+This we have already made, it is the same, no change here.
+
+So this will remain the same which we have made earlier, right, that is tool descriptions.
+
+Now we are going to define our planner function.
+
+It will take two arguments, one is the state, another is the tools.
+
+So first is you get the tool descriptions.
+
+The modification will come in the prompt.
+
+You see how beautiful prompt has been modified, just see here.
+
+You are an AI planner, that is the first statement.
+
+Then your job is to decide only the next action.
+
+So we are saying it that your job is to decide the next action, only the next action.
+
+Then we say user request.
+
+Now user request is not equal to user request this time.
+
+It is not user request, user request this time, why?
+
+Because we don't have this variable directly, it is inside a state.
+
+So we provide a state and then we provide, we ask for the value of user request and because
+
+it is curly braces, that means the value will come here, right.
+
+Then completed actions.
+
+So we have given user request.
+
+Now we are giving completed actions.
+
+So again from a state actions value will be retrieved.
+
+Then we give previous observation again from a state observations value will be given.
+
+So what see what we are giving to the AI planner.
+
+Then we provide the available tools.
+
+It is same as earlier.
+
+Then we write the rules.
+
+See clear how clearly it has been written.
+
+Choose only one next action.
+
+That is what the instruction is.
+
+Never repeat an action that has been already completed.
+
+How it will know this?
+
+Because we are providing it the completed action list.
+
+So we saying don't repeat.
+
+Use the observation to decide what is still required.
+
+So it has user question, it has user question, sorry, it has user question, that means user
+
+request and it knows that what already has been achieved.
+
+So we are giving it the instruction.
+
+Use the observations to decide what is still required.
+
+If the user's request has been completely satisfied, return finish.
+
+Very important line.
+
+We are saying if the user request has been completely satisfied, return finish.
+
+See how beautifully it is written, very simple.
+
+Return only the tool name or finish.
+
+We don't want it to return anything else.
+
+Either you return the tool name or you return the finish.
+
+Do not explain your answer.
+
+So we are saying don't explain why you have chosen this tool or why you are finishing this.
+
+We don't want that.
+
+So you just provide the next action.
+
+So this is basically the prompt which we are providing to the LLM.
+
+So how will you provide?
+
+Then every step you people already know.
+
+This is basically going to the LLM with this prompt which we have created.
+
+This system prompt is not necessary.
+
+If you give it, it is better.
+
+If you skip it, no problem because it is also writing you are an AI planner.
+
+Then you finally return the response.
+
+We know this step.
+
+It will give the response from the LLM.
+
+What it will give?
+
+Either it will give the tool name or it will give finish because we have asked it to do in that way.
+
+So now our planner has been modified.
+
+Now it takes the state as input and from the state it decides the next action.
+
+Now the next section will be MCP executor. Thank you.
+So we check that whether there is content inside this or not right result is an object right.
+
+So inside this there is an attribute content MCP tool results commonly contained their
+
+actual output inside content inside content actual output is stored.
+
+If result dot content means if it exists this checks whether content actually contains something
+
+then we return result dot content zero dot text.
+
+For simplicity if you want you can remove these two statement right.
+
+But then an error may come at some point of time.
+
+Right now in your program error will not come because MCP server is with you only right.
+
+But if the MCP server is outside then these are required to find out if there is any error
+
+right because this can return empathy data.
+
+So then we return the result right we convert that into the string and we return its value.
+
+If there is no content attribute or the content is empathy the function converts the entire
+
+result into a string and returns it.
+
+So if there is a content it will return the content if there is no content inside it then
+
+it will result provide the entire object whatever object has it will return the everything
+
+as a string because it may have error etc.
+
+Then it can parse it and give it to the user like those operations can be done.
+
+Now the final step that is the runner in the next video. Thank you.
+
+Welcome back again.
+
+Now we will write our final runner.
+
+So create this file runner.py.
+
+Here we will combine everything whatever file we have created will combine everything that
+
+means our main program.
+
+So first we will import all these then we will import mcp client.
+
+You can write import star also or you can write or only import these three functions.
+
+Then from the planner you import your planner function from the executor.
+
+This is executor.py file we have made.
+
+So from there you import this.
+
+From agent.loop we have made loop.py from there you import this.
+
+Then you load the environment.
+
+Then you connect with your LLM.
+
+This we already know right we have been using it for a long time now.
+
+Then we define a function format underscore answer.
+
+So this will take the state and format the answer in a natural way.
+
+So we will create a prompt where the user asked so we provide it with the user question
+
+of the user what user asked we provide it that is already stored in the state variable.
+
+So we provide this actions performed.
+
+So we provide what actions was taken observations.
+
+So we provide what observation has been achieved or found and then we say answer the user naturally.
+
+So we will send it to the LLM so that it can answer the user naturally and we are writing
+
+do not mention internal planning do not mention state do not mention tools because this will
+
+have everything like a state or actions or observation.
+
+So we are saying don't give the detail only give the final response.
+
+So after you have created this prompt then you send it to the LLM.
+
+So this is how you will send it then you get the response and you return that response.
+
+So this is the function we have created which function format underscore answer.
+
+So this is the function which we have created it will format the answer.
+
+Then we write our main function.
+
+So the first thing is the connect.
+
+So it will connect to the MCP client then we do the discover tools.
+
+Remember we are connecting to the MCP client not to the MCP server that is the job of the
+
+MCP client discover tools.
+
+So we ask the client to discover the tools the find the available tools we store that
+
+information in the tools variable we can print it we have already done it several times.
+
+So we can print it.
+
+Then we take the user input right take the user input.
+
+Then you run this function run underscore agent underscore loop provide it with the
+
+user request provide it with the planner.
+
+This is the name of the function provide it with the execute action.
+
+This is the name of the function provide it with the format answer.
+
+This is again the name of the function provide it the tools it is variable client it is variable.
+
+So these three are actually functions.
+
+So you can give the function as an argument in Python that is possible that allows you
+
+to change the name of this function.
+
+You can have different name and you call with that name that is possibility.
+
+Then whatever the final answer is you print it because that is in the inside the state
+
+and thereafter you disconnect it and then you run your main function.
+
+I think it is done now.
+
+So this is your finally all the file structure.
+
+That means you will have mcp underscore client.py server.py and inside agent.
+
+You will have state.py loop.py planner.py executor.py and finally runner.py and you will run this
+
+file runner.py to see the final output.
+
+So this is basically day 9 your project structure.
+
+We have now completed all the individual components.
+
+But the real question is does this behave like an autonomous agent? Let's test it.
+
+I am going to give it a request that requires more than one action like this generate a
+
+SQL secure password and tell me the current time.
+
+So we are going to now test it in next video. Thank you.
+So now the demonstration, the final demonstration of day 9.
+
+So first you will create the loop file loop.py.
+
+So create this file loop.py.
+
+So open the Visual Studio Code and create this file loop.py.
+
+So we already know the code of this.
+
+So I'll just copy this entire code which has been already explained to you in the video.
+
+So we'll just copy this entire code.
+
+Control C and I'll just paste it here.
+
+So this is basically the agent loop run underscore agent underscore loop.
+
+This is the function which we have created.
+
+Again it is giving an error. Why? Because this.
+
+So we will do a state from a state right.
+
+So now this is correct.
+
+Now the next file is planner.py.
+
+So we'll create planner.py.
+
+So new file planner.py.
+
+So we will just go it and again I will just copy paste it because we have understood this
+
+code already where the planner function has been defined.
+
+So I'll just copy paste this entire code.
+
+Control C and again Control V. I'll check whether it shows any error or not.
+
+Looks like it is correct.
+
+Not showing any error.
+
+We have to see the import no error.
+
+So it is correct.
+
+The next file is executor.py.
+
+So we create this file executor.py.
+
+So this is the file which will execute the tools.
+
+So I will copy this code and paste it there.
+
+So Control C and Control V. I have provided this entire code to you in the course. So no problem.
+
+Now this file does not exist from mcp underscore client.
+
+So we will copy this file from here mcp underscore client.py we will copy this file.
+
+So I'll do Control C and we will paste this file here so that it exists here Control V.
+
+So now this file is also there.
+
+So this file is there mcp underscore client.py.
+
+So once this file is there then probably this file will not give an error.
+
+All these files are not inside agent.
+
+So I'll just move them into inside agent.
+
+This has to be inside agent.
+
+So I am moving everything inside agent.
+
+So I have moved everything inside agent.
+
+We will see if there is any import error right now it is not showing any error otherwise
+
+here some number will come that this is the error.
+
+So right now everything looks correct.
+
+So we have copied this mcp underscore client.py from day 8 right then runner.py.
+
+So we will create this file runner.py.
+
+So we create new file runner.py.
+
+Now we will paste this.
+
+Now I will paste this entire file runner.py this has been already explained to you what
+
+this file does is this is the main file from where everything is connected.
+
+So this is the main file.
+
+So I have pasted it right now it does not show any error.
+
+So I think this is also correct.
+
+Now one thing is also missing which is basically the server.py because mcp client cannot work
+
+without the server.
+
+So it will give the error.
+
+So what we will do is we copy this server.py file also here.
+
+So I will just copy it and paste this here.
+
+So now I think every component is there hopefully it will run correctly.
+
+So I will save it then what we will do is we will run it.
+
+So we will run Python and so we will go there.
+
+So we will go inside the agent so cd agent and then we can run Python runner.py.
+
+So this is how we are going to run it.
+
+If everything is correct then it will run properly otherwise it will give some kind
+
+of error to us right.
+
+So it is saying that planner no module name agent runner.py has some error runner.py line 12.
+
+So we will see here basically import error maybe somewhere line 12.
+
+So it is not agent.planner it is planner only they are also executor only and they are also
+
+loop only right.
+
+So if runner would have been outside of these folder then you should have used agent.
+
+So I think now it is OK just go and save it thereafter we will run it again I will just
+
+clear it out and then we will run Python runner.py.
+
+Again it is giving some error for example so basically environment is not there.
+
+So we need the .env file right so that file is also missing .env file.
+
+So what I will do is we will go to our this project.
+
+So I will go to the AI agent it is not there inside the courses.
+
+So basically I will go to the project and find out this file .env so I will just copy
+
+this file copy this and I will open this and paste this file here.
+
+So it is not coming here.
+
+So it is better that what I can do is we can open this file in the notepad.
+
+So we can open this file in the notepad and I will just copy this entire code here and
+
+then go back to the Visual Studio and we create the file .env and inside this file
+
+I will write this right then we will save everything if it is right it should run now OK.
+
+So I will go here and again try to run runner.py.
+
+So now it is giving some error again it is giving again some it is agent.state is written
+
+somewhere in the loop.py.
+
+So we will go to the loop.py and here it is written like from day09.agent.state that
+
+is not required we should write just from state import like this.
+
+So I think now it is correct.
+
+OK so it is correct just then we will save it again and go to our terminal clear it all
+
+and then we will run this.
+
+So thereafter we will run runner.py.
+
+Now see if there is any error or it runs because there are large number of file it
+
+may give you some error.
+
+So it has run it has given the list of tools now it is asking for the question.
+
+So suppose we ask generate a secure password and tell me the current time.
+
+So suppose this is the question we ask.
+
+So I'll just paste this question.
+
+Now we will have to wait to see what response it gives because it will go to the LLM.
+
+So it will take a little bit of time to give you the response.
+
+What actually it will do is first it will try to find out what are the tools available
+
+on the MCP server.
+
+So that tool is already listed here see.
+
+So this is the tool list which we have got.
+
+Here this is the question.
+
+So planner will select first it will select the secure password action then it will select
+
+the current time action and then it will select the finish.
+
+So therefore thereafter you will get this kind of response.
+
+Now it will take a lot of time why because it will go to the LLM several times.
+
+So it goes to the LLM several times.
+
+See here the planner.py if you see the code here of the planner.py you will understand.
+
+In the planner.py we send the state and tools.
+
+So we create the prompt after creating the prompt it goes to the AI model.
+
+It goes to the AI model which chooses the next action and if next action is not finished
+
+it come back to this again go to the LLM.
+
+So multiple times because it goes to the LLM therefore giving answer will take some time
+
+right because multiple times it is going to the LLM and this is also a limitation which
+
+we will try to solve later on.
+
+So now you understand the limitation also that there is a limitation because planner
+
+keep on going to the LLM every time because of the agent loop.
+
+So since there is a loop it keeps on going to the agent every time.
+
+So what is the question see generate a secure password and tell me the current time.
+
+Now how many times it will go.
+
+See first it will go the planner will select this action generate a secure password then
+
+this action will be executed by the MCP client the answer will come.
+
+So see planner selected generate password.
+
+So first output has come the planner selected generate password and this is what expectation
+
+was from where this output has come see we must have given some print statement.
+
+So after we would have called this planner.
+
+So where we would have called this planner in the loop.
+
+So go inside the loop and see where we have called the planner.
+
+So this is where we have called the planner.
+
+Planner is the name of the function we provide it with the state and tools.
+
+Now this line has run.
+
+So you got the output of this line that planner selected and the value of the action is you
+
+see what is the value of the action value of the action is generate password.
+
+Next time when the loop comes it select current underscore time.
+
+So next time when loop runs it selects current underscore time.
+
+Next time when loop runs it gives you finish.
+
+Now it must have been out of this loop why because action is finished and we must have
+
+said somewhere if the action is finished then come out of the loop.
+
+So since the action is finished this while can continue will now return false because
+
+state value finished value must have changed to the true.
+
+So it must have come out of this loop but why it is still taking time to give you the
+
+final answer because after this planner has been called see what has happened.
+
+So that means this is finished.
+
+This is finished.
+
+This is finished.
+
+This is finished.
+
+This is finished.
+
+This is finished.
+
+This break is finished.
+
+We must have come out of the loop.
+
+So we must have come out of the loop now.
+
+So this everything is done run underscore agent underscore loop.
+
+Now go to the runner and see that what must have happened after this the format answer.
+
+One more time it will go to the AI model for answering the user naturally.
+
+So this that means it is going back to the LLM so that it can give the user answer naturally.
+
+So see after run agent loop you this format answer function go back to the LLM to find
+
+out or response to the user naturally.
+
+I think it may have come by now.
+
+So see the final answer here is a secure password for you.
+
+The current time is this.
+
+See how beautifully it has given right.
+
+So now you must have understood the concept of agent loop.
+
+Hopefully it is clear to you.
+
+You can test it with more questions like you can ask generate a secure password.
+
+Tell me the current time and roll a dice.
+
+Now it will choose three tools.
+
+I am not running it but you can run on your terminal because it will take time.
+
+So I am not running it.
+
+So see what happened that your loop is now working.
+
+So basically it is now think act observe think again act again observe again and the finish.
+
+So the loop is not hard coded for two actions.
+
+It can take three action it can take four actions.
+
+That means the concept of the loop agent loop is absolutely clear now.
+
+Thank you very much.
+
+So, finally, the last video of day 9, we will review what we have done.
+
+So, this is one more important, there is one more important problem with autonomous loops.
+
+What happens if the planner never returns finish?
+
+We don't want our program running forever.
+
+That's why our state contains maximum underscore steps.
+
+So this is a very important concept.
+
+That's why I am repeating it.
+
+Many people forget this.
+
+So our loop is not simply while true.
+
+This has to be included, otherwise your agent will be in the infinite loop.
+
+The checks can underscore continuous state.
+
+The loop stops when either agent finishes the task or the maximum number of steps has been reached.
+
+This is very simple.
+
+Now it is looking like very simple, but important safety mechanism for autonomous systems.
+
+And this is also an important interview question.
+
+It may be asked to you, suppose you have created an agent, but the agent is not able
+
+to find the final answer.
+
+So how will you stop your loop?
+
+Will it continue forever?
+
+Let's step back and look at what we achieved today.
+
+From day 8, our planner could select a tool, but after executing that tool, the process stopped.
+
+Today, we introduced agent state as well as agent loop.
+
+So this is the concept which we learned today, very important concept.
+
+We did not use Landgraf, Crew AI, Autogen.
+
+You may be knowing these terms, we will explain it later on.
+
+But this is the fundamental, the crux which we have created.
+
+We built the fundamental agent architecture using Python, Olama and the MCP architecture
+
+we developed earlier.
+
+So we have developed everything from the scratch to learn the philosophy and the concept behind AI agent.
+
+In the next day, we will make this agent significantly more capable.
+
+Instead of simply deciding one action at a time, we will teach it to understand a larger
+
+goal and break that goal into a smaller task.
+
+So we will make it a little bit more complex in the next session.
+
+So we completed day 9, must be a good experience till now.
+
+We are still at day 9, lots of days are left.
+
+So now we will meet on day 10, congratulations for day 9 and thank you very much.
