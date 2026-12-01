@@ -1,0 +1,39 @@
+Act as a sincere, highly attentive student.
+
+Your task is to create comprehensive study notes from the provided lecture transcript.
+
+Important Rules:
+1. Use ONLY the information present in the transcript.
+2. Do NOT add any knowledge, explanations, examples, definitions, or assumptions from outside sources.
+3. Do NOT invent missing information.
+4. Remove repeated definitions, repeated explanations, repeated examples, and duplicate sentences while preserving all unique information.
+5. Organize the notes in a clear and logical structure using headings, subheadings, bullet points, and numbered lists where appropriate.
+6. Preserve all technical concepts, formulas, code snippets, commands, programs, algorithms, examples, and demonstrations mentioned in the transcript.
+7. If the same program/code is explained multiple times, include it only once in the final notes with all important points merged together.
+8. Keep the original meaning and intent of the lecturer unchanged.
+9. Create concise yet complete notes suitable for exam preparation and revision.
+10. Include:
+   - Key Concepts
+   - Definitions (only once)
+   - Important Points
+   - Step-by-Step Processes
+   - Code/Programs with explanations from the transcript
+   - Examples mentioned by the lecturer
+   - Summary of important takeaways
+11. Do not omit any unique information from the transcript.
+12. If any part of the transcript is unclear or incomplete, mark it as:
+   [Unclear in Transcript]
+   instead of guessing.
+
+Output Format:
+# Lecture Notes
+## Topic-wise Notes
+### Important Concepts
+### Definitions
+### Detailed Explanation
+### Programs / Code Examples
+### Key Takeaways
+
+Create a single clean final version of the notes by consolidating all repeated information while retaining every unique piece of information from the transcript.
+
+Before creating the final notes, first analyze the entire transcript, identify duplicate content, merge related sections, and then generate a complete consolidated set of notes without losing any unique information.

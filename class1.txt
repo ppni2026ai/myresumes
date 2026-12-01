@@ -1,0 +1,4222 @@
+An AI agent is not an AI chatbot; it is much more than that. 
+
+What is more, it can plan the action, it can use the tools, it can utilize the recent information, it can maintain the context, means remember the things and finally it can take some actions , not just to provide the information to accomplish a bigger goal. 
+
+An Agent can reason about a task create a plan use tools and information, maintain context and take actions to accomplish a goal. 
+
+The foundation,  
+
+AI agents,  
+
+Advanced agent systems,  
+
+Frameworks 
+
+AI agent deployment of one big capstone project. 
+
+01: Foundation. 
+
+Day 1, you will build your first AI chatbot using Python. 
+
+Day2, you add conversation memory so that it remembers what you have told earlier. 
+
+Day3, then you decide how your assistant can behave like writing good prompt, so prompt engineering. 
+
+day 4, we will tell it how to use the tools, For example, your LLM cannot tell you the current time, Because current time is today's information. So it requires tools. 
+
+Day 5, we will teach your AI assistant to read the files. So this is the foundation which we built from day 1 to day 5. 
+
+ 
+
+02: AI Agents 
+
+DAY6:  we will build our first RAG system. 
+
+DAY7: we will build our first AI agent, so here we reach to the AI agent, we moved from AI assistant with some tools to the final AI agent. 
+
+DAY8: I will tell you about the model context protocol. 
+
+DAY9: Then we will build an autonomous AI agent, which is very important. 
+
+ 
+
+03: Advanced agent systems 
+
+DAY10:  where I will talk about the advanced agent planning. 
+
+DAY11: Then we will talk about the memory engineering like persistent memory or state memory. Memory Engineering. 
+
+Day12: Then we will talk about the advanced level of RAG. 
+
+Day13: And then we will learn about the advanced level of MCP. 
+
+Day14:, we will understand the multi-agent system, which you call agentic AI and orchestration of that. 
+
+day 15, we will make our AI agent production ready. 
+
+So it is not only running on your terminal or on your system, but making it production 
+
+ready is also one of the important thing which we are going to learn in this course. 
+
+04: Frameworks. 
+
+Once you have built the fundamental concept, you will know how those components can be built using the frameworks quite easily. 
+
+DAY16:  we will go to the lang graph. 
+
+DAY17: we will go to the crew AI. 
+
+DAY18:  we will build one big product AI research agent 
+
+DAY19: then we will move to the lang chain for agent engineers,  
+
+O5: AI agent deployment. 
+
+DAY20: So we learn using the fast API, docker, container, how can we deploy our AI agent finally to the user. 
+
+DAY21: And at the end, we will make a capstone project, to build the research AI agent platform. 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+AI research agent : the deep research. 
+
+So for example, if I write research the role of AI agents in software development, identify 
+
+major use cases, benefits, limitations and recent developments and if I click on start 
+
+research, your AI agent will start researching on this topic. 
+
+suklap/ai-agent-engineering: Official source code for AI Agent Engineering course by Pankaj Shukla 
+
+https://github.com/suklap/ai-agent-engineering 
+
+ 
+
+Day 1: 
+
+So now we will create our first AI application, a simple AI assistant. How to do that? 
+
+Imagine you want to ask Chad GPT or Gemini or Claude a question. 
+
+So you type “ Explain Artificial Intelligence in simple words.” Within a few seconds, Chad GPT gives you an answer. Have you ever wondered what actually happens behind the scenes? That is very important. It is much simpler than most people think it. 
+
+The process looks like this. 
+
+  YOU -> YOUR PYTHON PROGRAM -> AI MODEL  ->RESPONSE àYOU 
+
+You give the question, your Python programs that gets that question as input. 
+
+It sends the question to the AI model. So it sends the question to some AI model, large language model, and it gets the response and whatever response it gets from the large language model, it will show it to you. So that is how the process happens. 
+
+So what basically an AI assistant is? 
+
+An AI assistant is a software application that can understand your instructions and 
+
+generate useful responses. 
+
+For example, it can answer questions, it can explain the concepts, it can write emails, 
+
+it can generate computer programs, it can summarize you the documents, it can translate 
+
+the languages, for example, from English to Hindi or to German, and it can help you brainstorm ideas.( But remember, only till the information level.) 
+
+Notice something important, the AI assistant responds to your instruction, it does not 
+
+decide what to do its own. That is very important. 
+
+The difference becomes very important later when we build AI agents, AI agents decide of its own. That is just one property, there are more properties we will discuss later. 
+
+But for right now, this is one property we have to keep in the mind. 
+
+ 
+
+For now, think of today's project as your own personal version of chatGPT. 
+
+ 
+
+So now you must be wondering, since this course is about AI agents, you might wonder why we are building an AI assistant first? 
+
+That's a great question. 
+
+Think of learning to drive, you don't begin with a formula one racing car. You first learn to drive a normal car. 
+
+That does not mean we are not going to make AI agents, we are going to make a very big 
+
+AI agent in this course. 
+
+Similarly, before building intelligent AI agents, you must understand how an AI assistant works. 
+
+An AI agent is simply an AI assistant with additional abilities, such as planning, using 
+
+tools, remembering information and taking actions. 
+
+So these are the features of the AI agent, but you will require AI assistant first. 
+
+So we will start from the AI assistant and we will keep on building the new features 
+
+every day and finally we will have a research agent. 
+
+ 
+
+What we will build today, you will ask a question and we will send it to an AI model. 
+
+We will receive an intelligent response and we will continue the conversation. 
+
+The same thing right now you are doing with any AI model like chatGPT or Gemini or cloud, 
+
+we will build that application ourself. So it will be our own personal AI assistant. Thank you.Top of FormBottom of Form 
+
+How Does an AI Assistant Answer Questions? 
+
+Now, we will try to understand how does an AI assistant understand or answer questions. 
+
+So suppose you ask what is machine learning? 
+
+Your assistant performs four simple steps. 
+
+Step number one, it receives your question. what is machine learning. 
+
+Step2: Then it sends that question to an AI model. 
+
+Step3:  that particular AI model understands the request that means that question and generates an answer. 
+
+Step4: After this generates an answer, the answer is returned to your Python program and displayed to the user. 
+
+So normally you will see the answer like this for “ machine learning is a branch of artificial 
+
+intelligence ETC because you asked what is machine learning.” 
+
+So these are the four steps which is taken by your AI assistant. 
+
+ 
+
+What is AI model? 
+
+AI model is the brain of your assistant. That means it has already learned from enormous amount of text, books, articles, websites and publicly available information. 
+
+Therefore since it has already learned, therefore when you ask a question, the model predicts the most appropriate response based on what it has learned. 
+
+So the more important thing is you don't need to know how the model was trained to build 
+
+useful AI applications. That means you don't have to make the model itself. AI model is already available. You have to use that. 
+
+In this course our focus is on using AI models effectively rather than training them. 
+
+So in this course we will use the existing AI model to make AI agents. 
+
+ 
+
+So where does the AI model run? 
+
+Because we need AI model. So we need to know where that particular AI model run. 
+
+So there are two common options. 
+
+One is the cloud models. 
+
+That means the AI model runs on someone else's server and your program sends request over the internet. So the model is available on the internet at a server and you send the request to the model, that means server on the internet to get the response back. 
+
+For example, models from OpenAI, models from Google, models from Anthropic, Grok. 
+
+These are the models which are available on the server. 
+
+ 
+
+And option two which we will be using that is called local models. 
+
+You have downloaded the AI models on your laptop or computer and thereafter you make 
+
+the Python program which uses this AI model which is already downloaded on local computer. 
+
+What is advantage of this local AI model? 
+
+First is it is free. The second is it is private, that means it is to you. 
+
+Third is it is very easy to install. 
+
+Fourth is it is great for learning. 
+
+And the fifth and most important is no API charges. 
+
+ 
+
+If you will use any model which is publicly available on the cloud, then those particular 
+
+model will have a cost which you have to bear. So right now in this course, we do not want to incur any cost to you. Therefore, we are using this downloadable model. 
+
+What is the name of that model? 
+
+That is we will use OLLAMA open source models. 
+
+ 
+
+What is API? 
+
+So imagine you call a restaurant and you don't enter the kitchen. What you do? You order it. 
+
+You order the food. 
+
+So instead you place an order, the kitchen prepares the food and the waiter brings it back to you. 
+
+So you don't know what is happening inside the kitchen. 
+
+What you have done? 
+
+You have just ordered the food and the waiter gives back you the food. 
+
+API works in a very similar way. 
+
+Your Python program sends a request to the AI model, AI model processes it and the result 
+
+is returned to your program. 
+
+So you don't need to know how the AI model works internally. 
+
+You simply use it. 
+
+This is why API are very powerful. 
+
+So by the end of today, that means the day one, you will have built your own AI assistant 
+
+that you can run from the command line. 
+
+So it will look something like this. 
+
+How it will look? 
+
+That will be your AI assistant. 
+
+You will ask hello, then AI assistant will reply, hello, how can help you today? 
+
+Then you can again ask anything like explain Python in simple words. 
+
+Then your AI assistant will reply related to that particular question. 
+
+You can ask any question and it will reply. 
+
+This is our task for the day one that we have to make an AI assistant which works in this way. 
+
+This is the output we are expecting from our AI assistant. 
+
+Anything you can ask, for example, you can ask write a program to print numbers from 
+
+one to ten and your AI assistant will give you the program. 
+
+So you can ask any questions and it will reply the answer. 
+
+So when you see this running on your computer, this will run on your computer or laptop, 
+
+you will have built your first AI powered application. 
+
+Isn't it excellent? Excellent. 
+
+Now we move to the first practical part. 
+
+Since our philosophy is build first, learn while building, that is my philosophy in this course. 
+
+We would not overwhelm you with dozens of installations. 
+
+We will install only what is required today. Thank you. 
+
+We will meet in the next session. 
+
+ 
+
+Now we will learn how to set up our development environment. So start that. 
+
+What we need to build an AI application, we will use four free tools. 
+
+In fact, three only right now, later on we will use the fourth one. 
+
+First is the Python, that is the programming language. 
+
+So you will need Python programming language so that you can write your program to make your assistant. 
+
+Then you need Visual Studio Code. 
+
+This is basically code editor. 
+
+You need a place where you write your Python program. 
+
+You can modify it, you can save it and you can run it to see the output. 
+
+That kind of environment is called integrated development environment. 
+
+There are several integrated development environment for Python like Jupyter notebook, Jupyter lab. 
+
+Similarly, we will use Visual Studio Code because this is very good integrated development 
+
+environment for Python. 
+
+The third thing you need is OLAMA. 
+
+That is the AI model which will run on our own computer or laptop. 
+
+We will download this model from the internet and thereafter it will run on our own computer. 
+
+So I have already told that means you will not have any cost with it. 
+
+First advantage and the second advantage is you will not require internet every time to 
+
+run your program or application. 
+
+And the fourth is which is optional but which we will use later on for the version control. 
+
+Don't worry if you don't understand it right now. 
+
+I will tell you. That's all. 
+
+These are the tools right now only three. 
+
+So there is no paid software, no GPU required, no expensive cloud accounts. 
+
+So for this course, nothing is required and even then everything will be absolutely clear to you. 
+
+So start the first step that means install the Python. 
+
+Most of the time it is possible that on your computer Python is already installed. 
+
+So first check it whether it is installed or not. 
+
+So you open the command prompt for Windows or terminal for Linux and type Python minus minus version. 
+
+So when you type this command, you should see something similar to this. 
+
+If you see something similar to this, that means the Python is already installed. 
+
+So you don't need to do anything else with respect to the Python installation. 
+
+But if you get an error that Python is not recognized like this, then install Python 
+
+before continuing. How to do that? Very simple. 
+
+Go on to this website and depending upon your operating system like Windows, Linux, Mac, 
+
+you get the files to download and install. 
+
+So very simple it is to use. 
+
+I will show it on the laptop also in demonstration. 
+
+During installation on Windows, make sure to check the box add Python to path. 
+
+This saves you from common setup issues later. 
+
+That means you don't have to set up the path later. 
+
+So therefore you check it. 
+
+So it will be very simple. 
+
+Second thing is you have to install Visual Studio Code. 
+
+I have already told you that you can use any editor which is comfortable to you. 
+
+But in this course, I will be using Visual Studio Code. 
+
+You can download it from here, this website, and then you can install. 
+
+You can write Python program in any editor, I already told you, but I will be using this. Why? 
+
+First, it provides syntax highlighting, code completion, that means you just write a small 
+
+portion of the code and it tells you what should be the next, integrated terminal. 
+
+That means you can use terminal within the Visual Studio Code interface to run the program 
+
+or to do anything related with the terminal. 
+
+And it has very excellent Python support. 
+
+So after you have installed the VS Code, also installed the Python extension when prompted, it will prompt. 
+
+If it has not prompted right now, whenever you will open or write a Python file, it will 
+
+at that time ask to download and install the Python extension. 
+
+So it's very simple. 
+
+So now you are ready to write Python code comfortably. 
+
+So now we have both. 
+
+We have Python which we have installed and we have an editor where we can write the program and run it. 
+
+So we have both the things available for running the Python program. 
+
+In the next session, we will learn that how to install AI model OLAMA. 
+
+I hope it is clear to you. 
+
+So, now we will learn how to install our AI model that is OLAMA. 
+
+This is the most exciting part. 
+
+Instead of sending our data to a cloud service, we will run an AI model directly on our computer 
+
+or laptop that I have already told to you. 
+
+So what we will do, we will use OLAMA which is a free tool that makes running open source 
+
+AI models incredibly simple. 
+
+So think of OLAMA as a platform that downloads and manages AI models for you. 
+
+So once it is installed, you can run powerful language models with a single command. 
+
+So how to install OLAMA? 
+
+Just go on this website https://ollama.com/download and download the installer and thereafter 
+
+you can install it or on the Mac OS, you download the app from the OLAMA download page or use 
+
+home brew by running brew install OLAMA. 
+
+After you have installed the OLAMA, then you can download your first AI model. Remember it. 
+
+First you have to go to the OLAMA website and download it. 
+
+That is the framework. 
+
+After the framework has been installed on your computer, then you can download different AI models. 
+
+So now we are going to download our first AI model. 
+
+So as I already told an AI model is the brain of our assistant. 
+
+There are many excellent open source model available, but we will use QWEN3. 
+
+So this is the model which we are going to use QWEN3 because it provides a very good 
+
+balance between speed and quality on most modern laptops. 
+
+So if you will download too heavy model, then your program will be very slow when you will 
+
+run it because you don't have the GPU or big server. 
+
+So you are running it on your desktop or laptop, your simple computer. 
+
+So to download it, open the terminal and run this line. 
+
+Open the terminal means command prompt our PowerShell on Windows and then you run this 
+
+command ollama pull qwen3:4b 
+
+When you run this particular command, what will happen is that it will start downloading 
+
+this model on your laptop or computer. 
+
+This may take a few minutes because it has a good size, maybe 4 GB or 3 GB that kind 
+
+of size it will have. 
+
+So it will take a little bit of time depending upon your internet connection. 
+
+Once the download completes, your model is installed on your computer. 
+
+So you would not need to download it again. 
+
+So that is the advantage. 
+
+Only once you have to download it. 
+
+Now the AI model is available on your local computer and you can use that particular model. 
+
+Next question is why QWEN3? 
+
+Throughout this course, we will use this lightweight open source model that run well 
+
+on everyday hardware. 
+
+So we will be running our program on everyday hardware like our laptop etc. 
+
+So we cannot use very high AI model. 
+
+If a newer better model becomes widely available in the future, you can simply replace the 
+
+model name without changing the rest of the code. 
+
+So we will see that even if you want to use a paid model on a server, only one or two 
+
+information or your entire program has to be changed that we called configuration. 
+
+Rest of the program will remain same. 
+
+So it is not like that you have to write the entire program from the beginning. 
+
+No nothing like that. 
+
+Only the model name has to be changed and the server information has to be given. 
+
+Only those information is changed. 
+
+Then your program, your earlier program is still be running on that model. 
+
+Now the last step is we have to see whether our AI model is working or running our laptop 
+
+or desktop or not. 
+
+So let's make sure that everything is stored correctly. 
+
+Run the following command. 
+
+ollma run qwen3 colon 4b. 
+
+After a few seconds, you should see a prompt where you can chat with the model. 
+
+For example, hello. 
+
+So you will write hello. 
+
+Your model will reply hello, how can I help you today? 
+
+If your model has replied like this, that suggests that on your laptop or desktop, the 
+
+AI model has been downloaded successfully and it is working. 
+
+So congratulations, you are now talking directly to an AI model running on your own computer. 
+
+After you have talked to it, you can type slash by or press control C to exit from the 
+
+terminal that we know or understand. 
+
+So I think now you have done almost everything related with the installation. 
+
+You have Python, you have Visual Studio where you can write your Python program and you 
+
+have AI model which you have downloaded. 
+
+Now your Python program will communicate with this AI model to make different kind 
+
+of programs or applications. 
+
+I hope this is clear to you. Thank you. 
+
+So, welcome to first practical of this course. 
+
+So, the first step is that you have to install Python. 
+
+It is possible that on your system Python is already installed. 
+
+So, what we will do is we will check whether Python is already installed or not. 
+
+So, I will open command prompt, run it as an administrator and then I will go and run 
+
+this command python – – version. 
+
+If the Python is already installed, it will give you the version number. 
+
+If it is not, then it will give you an error like Python is not recognized. 
+
+In case Python is not installed, you can install the Python through this website. 
+
+When you open that website, you get something like this. 
+
+From here, you can install the Python. 
+
+This is for the Windows, but you can choose the Linux, Mac OS, any version, whatever you want. 
+
+Just you have to install it, press click, click, click next and it will be installed. No issue. 
+
+It is very simple to install Python. 
+
+After you have installed it, just check it again, Python – – version. 
+
+If you get the version number, that means the Python is installed on your computer or laptop. 
+
+So, that is the first job done. 
+
+Next is the install Visual Studio code. 
+
+This is the interface. 
+
+This is the integrated development environment where we will write our code. 
+
+So, this is very important to download. 
+
+This is the website through which you can download this. 
+
+So, how to download? 
+
+Go on to this website and here again you have the Linux, Mac, as well as the Windows version. 
+
+You can download it and install it, whatever your operating system is accordingly. 
+
+Installation is again very simple. 
+
+Nowadays, installations are very simple, just like as you install any app on your mobile. 
+
+It is almost similar to that. 
+
+So, you can install this Visual Studio code. 
+
+After you have installed it, you have to install the OLAMA framework. 
+
+For that, you go on to this website olama.com slash download. 
+
+So, this is the website of OLAMA. 
+
+Again here every operating system is there. 
+
+You can download whatever version is suitable for it, download for Windows or you can download for Macs. 
+
+You can download it and install it. 
+
+This is the framework of OLAMA. 
+
+Once you have installed that, thereafter, you download your first AI model. 
+
+How to download first AI model? 
+
+This is the command, OLAMA pull this. 
+
+This is the command which you will write on your terminal. 
+
+So, just copy this command, press enter button and it will start downloading it. 
+
+On my laptop, it is already installed, so I am not doing that. 
+
+Now, I have given one more option that is called 1.7b. 
+
+This is a smaller version of OLAMA. 
+
+This is a larger version of OLAMA. 
+
+So, that means if you run this, it will take a lot of time to respond. 
+
+But if you use this, which is a smaller version of a large language model, then maybe your 
+
+output will come a little faster. 
+
+You can use any of these. 
+
+This is a big one. 
+
+This is a little bit smaller, but for our purposes, both will work. 
+
+It is only the size which is larger here and it is smaller here. 
+
+That means it has been trained on a large amount of data. 
+
+It has been trained on a little bit small amount of data. 
+
+But for our purpose, practical purposes, both of this will work. 
+
+So that is what you can do. 
+
+So after you have downloaded it, you have to test whether OLAMA is working or not. 
+
+For that, you will run the following command. 
+
+If you have downloaded this, then you will use 4b. 
+
+If you have downloaded this, then you will use 1.7b. 
+
+So I am going to run this. 
+
+I have downloaded both on my computer, so I can run both. 
+
+So this is the command. 
+
+When I will run this, this large language model will run and it will ask for the user 
+
+to ask any question and thereafter it will respond. So it has run. 
+
+Now it is asking to give any message to it. 
+
+So suppose you ask what is machine learning or you can ask any question. 
+
+Then it will respond. 
+
+Before responding, it will do the thinking, all those statements will keep on printing 
+
+on your screen, similar to any generative AI application like chat, GPT, etc. 
+
+And finally, it will give you the final answer. 
+
+That means the answer of this question, what is machine learning? 
+
+So after this thinking process is done, this is the final response. 
+
+That is a great question. 
+
+Machine learning is a branch of artificial intelligence where computers learn patterns. 
+
+All this is the response of this large language model. 
+
+Once we see that, we know that our large language model is properly installed. 
+
+In the next chapter, we will create the project folder where we will store our project. 
+
+So we will create project folder. 
+
+So what I will do is go on to my computer, take any drive, let's say D drive and here 
+
+we can create a folder. 
+
+You can keep its name either AI agent or AI agent development, whatever name you want, 
+
+you can keep that. 
+
+So I have kept it as AI agent. 
+
+You can have AI agent development or AI agent. 
+
+Salter name is little better, we will see why, but that is better because when I will 
+
+run this visual studio code, then you will know that why I have kept salter name. 
+
+So this is the name of the folder. 
+
+We will go and open visual studio code software. 
+
+So this is the visual studio code software. 
+
+I will double click on this and this will open. 
+
+This is the interface of visual studio code. 
+
+Here the menu is here. 
+
+Sometimes menu can come on the top and sometimes menu can come like this also because I have 
+
+increased the font size, therefore, it is coming like this. 
+
+Otherwise the same menu will come on the top. 
+
+So what we will do is we will open the folder, open folder. 
+
+I will go on to that folder, which I have created, that is AI agent. 
+
+So this is the folder. 
+
+Once I have created this folder, then the Explorer comes here, where all the file and 
+
+folders will be listed. 
+
+You just close this and here the chatbot is there, we will close this also, not required 
+
+for our purpose. 
+
+So this is the folder which you can see here AI agent. 
+
+Now when you have to give any command for that, you require a terminal. 
+
+So click here, view on the view, click on terminal. 
+
+So it is asking, do you trust the authors of the file in this folder? 
+
+Of course, because this folder has been made by me only, so I trust it. 
+
+So this is the terminal window where you can type any command. 
+
+For example, suppose I want to run a program, I can write Python and the name of the file to run it. 
+
+I kept the folder name AI agent small so that you have lots of space to type here and it 
+
+does not wrap into the next line, right? 
+
+So that is why I kept the name of the file smaller. 
+
+You can have any file name or folder name, whatever you want, AI agent development or AI agent. 
+
+I have kept it AI agent. 
+
+So this is basically the terminal. 
+
+This is the area where your file will be displayed whenever we will create it. 
+
+This is the area where the file information will come, where we will type the code, etc. 
+
+This is the area where you will have this new file, new folder. 
+
+So you can create any new file. 
+
+You can create any new folder by clicking here. 
+
+Suppose for example, I want to create a new file. 
+
+I'll just click here and then I can write the name of the file. 
+
+Suppose I write the name of the file, hello underscore AI dot py. 
+
+So this file is created and you can see here the information, whatever I have to write 
+
+in this file, I can write in this area. 
+
+So this is the area where I can write any code, whatever I want like this. 
+
+So we can write the code in this area. 
+
+We can make this area larger by closing the terminal, right? 
+
+So now this area, we can write the entire code and this is showing that this file is currently open. 
+
+So probably this is enough for the first practical. 
+
+I hope the setup is ready. 
+
+Now we can write the program. Thank you. 
+
+So this program may not work because it was designed for version 1 but somebody changed 
+
+the library to the version 2. 
+
+So therefore we create a virtual environment. 
+
+So what a virtual environment actually does? 
+
+When you create a virtual environment it physically copies a fresh mini version of Python and 
+
+a brand new empty library folder directly inside your project folder. 
+
+So now there is nothing common library rather than your folder has a folder, a small folder 
+
+inside it which contains its own library and the second project it has also a folder which 
+
+contains its own libraries. 
+
+So it may have version 1 library, it may have version 2 libraries, it will not conflict 
+
+so both the program will work. 
+
+So now the libraries are literally sitting inside the separate project folders. 
+
+They are completely locked away from each other. 
+
+Therefore they will not disturb each other. 
+
+So how to create the virtual environment? 
+
+Open the integrated terminal in the VS Code. 
+
+So in the VS Code software you open the terminal. 
+
+I will show it in the demonstration also and then you run python –m venv  .venv. 
+
+This is the command which you will run on the terminal. 
+
+This creates a new folder named .venv. 
+
+So this has created a new folder. 
+
+Now you have to activate the virtual environment. 
+
+For activating the virtual environment you run this command on Windows and this command on Linux. 
+
+So this is the command which will run. 
+
+If this command run properly and the activation happened then you will see something like 
+
+this at the beginning of your terminal prompt. 
+
+So earlier you may be seeing the name of the folders at the terminal prompt. 
+
+Now you will see this at the terminal prompt and that tells you that the virtual environment 
+
+has been activated. 
+
+For example suppose right now you don't understand what is the need of the virtual environment 
+
+then do not worry just run this and this. 
+
+These two commands on the terminal prompt of Visual Studio Code and the virtual environment is created. 
+
+Later on when you will be able to understand the libraries and functions better you will 
+
+understand what was the use of the virtual environment. 
+
+And suppose when you try to activate and you did not get this. 
+
+You did not get this. 
+
+Then that means it is not activated and there is an error which it will show. 
+
+So if you get an error then you have to run this command from the command prompt or the 
+
+PowerShell of the Windows. 
+
+Once you run this command and then you close it thereafter again go to the Visual Studio 
+
+Code and run this then it will run properly only if you get an error. 
+
+If you don't get any error then it is done. 
+
+But if you get an error then you have to run this command from the command prompt. 
+
+Now the question is why the terminal prompt changes. 
+
+Because you now have multiple copies of Python on your computer you have to tell your terminal 
+
+which one to use. 
+
+When you turn on the environment for project A your terminal prompt changes to project A environment. 
+
+Just to show you any library you install right now will go inside projects A's folder not 
+
+the hidden system folder. 
+
+So whenever you will download or install any library which you require to use in your program 
+
+now it will go inside your project folder it will not go to the common folder. 
+
+So that is the main advantage of using the virtual environment. 
+
+I hope this is clear to you even if it is not clear to you just go and create the virtual 
+
+environment later at some point of time I will explain it again to you. 
+
+I hope it is clear. Thank you. 
+
+Now everything is set up, now we will write our first AI program. 
+
+So create your first Python file. 
+
+So inside the folder, which is basically AI agent development, you create a new file named 
+
+hello underscore AI dot py, py is the extension for the Python code. 
+
+So this is the name which you will give it. 
+
+Once you give this name, your visual studio code immediately knows that you are trying 
+
+to write a Python program. 
+
+So if the extension is not installed, on the right hand corner, you will see that it will 
+
+pop up a message that do you want to install Python extension and you click yes, then it 
+
+will be downloaded and installed. 
+
+So right now, don't worry about creating a chatbot. 
+
+Our goal is much smaller, we will start small, we will make big. 
+
+We simply want to ask one question and display one answer. 
+
+So we'll just ask one question and we will display one answer. 
+
+We are not making the entire chatbot. 
+
+So first creating the configuration file. 
+
+Before writing any code, let's create one more file. 
+
+Inside the folder, create this file dot env. 
+
+So create this file exactly with the name dot env, don't change the name. 
+
+Add the following contents. 
+
+The first one is the this base URL is equal to this. 
+
+Actually this is the place where your AI model is running. 
+
+This is the URL. 
+
+Local host means my own computer. 
+
+Local host means my own computer. 
+
+So since Olama, that means your AI model is currently running on this, you write this 
+
+base underscore URL is equal to this entire URL. 
+
+So this is the first line you which will write in this file. 
+
+Second line is you will write API underscore key. 
+
+This is the properties which will set the value as Olama. 
+
+So we will set this the value of API underscore key as Olama. 
+
+What is this API underscore key? 
+
+When you use the AI model which is provided by the server on the cloud and since it is 
+
+payment based, they give you a key so that you can only use that key value to access the AI model. 
+
+That is a security key that is called API key. 
+
+So you have to provide that. 
+
+But in our case, our model is itself on to the local computer. 
+
+Therefore we do not require API key. 
+
+But since this parameter is required, we will use a generic name just like Olama. 
+
+So that is clear. 
+
+So since it is required, we will use a generic one like Olama. 
+
+But if you want to use the AI model on the cloud, then the API key provided by that service 
+
+provider has to be used here. 
+
+And the third thing is the name of the model. 
+
+You may have many models on your computer or on the cloud. 
+
+So you have to provide the name of the model which you want to use. 
+
+So this is the name of the model. 
+
+Model is the name of the properties and this is the value of that properties. 
+
+This tells the Python which AI model to use. 
+
+Today we are using this. 
+
+Tomorrow if you want to use another model, you only need to change this one line. 
+
+No code changes. 
+
+You have to just change this one line and nothing need to be changed. 
+
+So just to summarize, inside the folder, create this file.env and write these three 
+
+lines which I have already explained to you. 
+
+This is only to set up the AI model so that your Python program is able to communicate 
+
+with the AI model. 
+
+AI model is on your computer or it may be on the cloud server. 
+
+Your Python program has to communicate with the AI model to get the responses etc. 
+
+Therefore we are setting up these three properties. 
+
+One is the URL from where the AI model has to be accessed and the API key value. 
+
+Since our case there is no API key value required, we will just put the OLAMA and then the name of the model. 
+
+So these three value has to be configured. 
+
+Remember what I told you earlier that our AI assistant or our AI agent need not to be changed. 
+
+Even if you are using any different AI model, only this information need to be changed. 
+
+Only these three lines need to be changed. 
+
+Rest of your program will remain same. 
+
+That is the advantage of configuring this information rather than hard coding it into your program. 
+
+I hope it is clear to you. Thank you. 
+
+So, now we will write our first AI program. 
+
+So, open this particular file, which is hello underscore AI dot py and type the following code. 
+
+You can see the code here. 
+
+So, you have to import the libraries. 
+
+Then you have to load the configuration from the dot environment file. 
+
+Then you have to create a client. 
+
+That means you have to create a client which communicates with the AI model. 
+
+Then you send a question to the AI model like this and then you have to display the response. 
+
+Do you remember those steps that we send the question to the AI model, then we get the response. 
+
+So, I think since I moved quickly, you were not able to understand this and it looks difficult. Do not worry. 
+
+Let's understand it one step at a time. 
+
+From open AI, import open AI. 
+
+This is the first line written in your program. Let's see here. 
+
+This is the first line written in your program. 
+
+So we will try to understand line by line. 
+
+So what this line does is this imports the library that allows Python to communicate 
+
+with an AI model. 
+
+So you have to communicate with the AI model. 
+
+That means the OLAMA. 
+
+You have to communicate that for that communication for establishment of communication. 
+
+You require a library. 
+
+So this is the name of the library open AI and that is way of writing in the Python to 
+
+get a library in a Python code. 
+
+So think of it as installing a telephone in your program. 
+
+Without it, Python cannot talk to the AI model. 
+
+So if you will not import this library, your Python program will not be able to talk to the AI model. 
+
+So that is the importance of this. 
+
+Then this line from .environment import load underscore .environment. 
+
+Do you remember right now that we have a stored configuration three lines you must be remembering 
+
+in the .env file. 
+
+So that is a separate file and this is a Python file. 
+
+Now those environment information has to be accessed from that file to this Python program. 
+
+For that purpose, you need a library which is called .env and within this library we 
+
+have this function which is available to access the .env file. 
+
+So this allows the Python to read values from the .env file instead of hard coding setting 
+
+inside the program we keep them separate. 
+
+We already know we have kept them separate in the .env file. 
+
+All professional developers almost always do this. 
+
+Next line we have to add is .Import OS OS means operating system. 
+
+So this is the library through which your Python program can access the operating system. 
+
+For example, accessing any folder running any commands that can be done through this library. 
+
+This is basically operating system packages. 
+
+Then this line load underscore .env. 
+
+So this is basically the function which we have used to access the .env file. 
+
+So all three lines will come into now your Python program because of just this line because 
+
+you are loading the environment. 
+
+So the environment is written environment information is written in .env file and you 
+
+are loading that information into your Python program. 
+
+This loads all the values from .env into your program after this line once this line is 
+
+executed or run your Python program knows what is base URL what is API key what is the 
+
+model name because these three information is written in this file. 
+
+Next step is that we have to create a client that communicates with Olama. 
+
+So see your Python program is separate your Olama model is separate however it is available 
+
+on your local computer but you have to connect to this so that you are able to send the information 
+
+and get back the information. 
+
+So for that you have to use open AI which is name of the function in which you will 
+
+provide two information one is the base URL another is the API key. 
+
+So how to access the base URL os.get environment and then you will provide the property name 
+
+for API key similarly os.get environment and you provide the property name. 
+
+So these two information will allow you to connect with the Olama. 
+
+So this creates a connection to the AI model think of like dialing a phone number. 
+
+Now Python knows where to send your questions because it has been able to connect. 
+
+So once it has connected now the question can be sent on that connection. 
+
+So the next line is very important it sends your question to the AI model what we write 
+
+client what is client here see this is the client. 
+
+So using that client you used client.check.completions.create this is the function which will use the model 
+
+reads the question thinks for a moment and generate an answer that answer is stored in 
+
+the variable response. 
+
+So you send the question through this function and this function returns the response in this variable. 
+
+So you get the response where the answer is stored. 
+
+Now this function will also take some arguments so we will see what arguments. 
+
+So this is the argument which is taken by that particular function. 
+
+So you provide two information one is the who is sending that information because remember 
+
+sometimes it is also possible that AI is sending the information or the information is given 
+
+by AI which you are sending back to the AI model. 
+
+So you have to tell who is sending the information. 
+
+So role is the keyword and you will provide the value as user. 
+
+Then what is the question. 
+
+So content is the keyword these two you cannot change this two you can change. 
+
+So the value is what is artificial intelligence. 
+
+It is called key value format key and this is called value. 
+
+So this is the key that means what what is the role the role is user. 
+
+Then what is the content. 
+
+This is the content and this makes the entire message right. 
+
+So this is used for the dictionary and this is used for the list. 
+
+If you have already know the Python programming you will know what is dictionary and what is the list. 
+
+So this tells the model the following test is coming from the user. 
+
+This tells that following text is coming from the user. 
+
+Now this entire thing we can see. 
+
+So this this I have already told you this is the function. 
+
+This function takes two arguments. 
+
+One is the name of the model and the second is the message or the question. 
+
+So you are sending to information after you have established the connection you are sending to information. 
+
+One is the name of the model and the second is the question which you have to send to the AI model. 
+
+Question is framed in this way where you provide that who is asking the question and the information 
+
+of the question itself. 
+
+After this function is run the response is stored into the response object. 
+
+Now you have to display the response. 
+
+So the AI models returns a large response object containing various pieces of information. 
+
+So it just it does not just returns the answer it returns many more things which we'll see later on. 
+
+Only thing right now we have to understand it where is the answer. 
+
+The answer is response.choices0.message.content. 
+
+So within the response object this is the place where the answer is. 
+
+So you just print that and once you print that the response is printed on the screen. 
+
+The actual answer is stored inside this. 
+
+I already told you the response contains many things but we want only the answer which is stored here. 
+
+So this particular line just extract that particular text and prints it onto the screen. 
+
+Now how will you run this program. 
+
+You save the file. 
+
+Your file is saved. 
+
+Then open the terminal inside VS code and run python hello underscore AI dot py. 
+
+If everything is configured correctly you will see some similar to this. 
+
+Since you asked what is artificial intelligence it will give something like this kind of response to you. 
+
+This is what is artificial intelligence. 
+
+Great congratulations we have just built your first AI powered applications. 
+
+Take a moment to appreciate what happened. 
+
+Your python program successfully communicated with an AI model running on your own computer 
+
+and received an intelligent response. 
+
+That is the foundation of every AI assistant which we will build in this course. 
+
+So I think it is now clear to you. 
+
+We will meet in the next session. 
+
+Now, next step is create a virtual environment. 
+
+So, this is the command for creating a virtual environment. 
+
+So, I am just copying it and inside the terminal, I will just paste this command and run it. 
+
+It will create the virtual environment. 
+
+You see this folder is created dot venv that means it has created the virtual environment. 
+
+The next step is activate the virtual environment. 
+
+So, this is the command for activating the virtual environment. 
+
+So, I just copy this command and I will go to the terminal and I will just paste this 
+
+command and then press enter. 
+
+So, the virtual environment has been created. 
+
+So, this is the virtual environment that we have created. 
+
+Now the next step is what you have to do is you install the required Python libraries on my system. 
+
+This is already installed, but still we can run it. 
+
+So, this is the command pip install and the package's name. 
+
+So, we go on to the terminal and we just paste this command and press the enter button. 
+
+Now these libraries will be installed. 
+
+What are the name of the libraries? 
+
+OpenAI and next one is the Python dash dot env. 
+
+This is the library which is required for our programming purposes. 
+
+When you want to install any library in the Python, you command is pip install and the 
+
+name of the library, we will use it for more libraries in the future. 
+
+Meanwhile it is installing what we will do is we will create our first Python file. 
+
+So, first we will create a folder. 
+
+So, we will create a folder inside AI agent. 
+
+So, this is the menu new folder. 
+
+Here I will create a folder day01. 
+
+Within this folder, I will create a file. 
+
+What is the name of the file? 
+
+First I will create dot env file. 
+
+So, just I will copy this and within this folder, we will create a file. 
+
+Click on new file and create the file dot env. 
+
+So this is the file. 
+
+Now once this file is created, it will be open in this area. 
+
+So here now we will write the code. 
+
+Meanwhile you can see here these packages are installed and you reached at the end of your terminal. 
+
+So I am closing the terminal right now and we will write the code. 
+
+So the first thing is the setting of the environment providing these parameters. 
+
+So we will provide this parameter. 
+
+So copy paste it. 
+
+So this is the code for the dot env file. 
+
+Next file is hello underscore AI dot py. 
+
+So this is the name of the file hello underscore AI dot py. 
+
+So create a new file hello underscore AI dot py. 
+
+This is the name of the file. 
+
+Now in this file, we will write the code. 
+
+So this is the code which I will write here. 
+
+So this is the code. 
+
+So this code has been already explained to you. 
+
+I will explain it a little bit here again. 
+
+So this is the code which I have copied it. 
+
+Thereafter you have to save it. 
+
+Go to the file and save it. 
+
+This is I am telling you just for the first time. 
+
+Thereafter we will do it quickly. 
+
+So the file is saved. 
+
+Then you have to run this file. 
+
+So open the terminal. 
+
+In the view there is a terminal. Open it. 
+
+This is the terminal which you have got. 
+
+You can clear it out so that you go at right at the top here. 
+
+Thereafter you write the command Python and the name of the file hello underscore AI dot py. 
+
+It has given an error. 
+
+It did not run because it is saying no such file or directory. 
+
+It is searching inside AI agent folder because you are right now inside AI agent folder. 
+
+So you have to change the folder cd that means change directory and you write day 01. 
+
+Now you write this command Python hello underscore AI dot py. 
+
+Now your program is running. 
+
+Since your program is contacting the AI model and trying to get the result from this it 
+
+will take a little bit of time to give you the response. 
+
+Meanwhile you can see here that we have imported this first step. 
+
+Then we load the configuration from the dot env file. 
+
+So this is the command. 
+
+This is the function through which you load the environment information. 
+
+Thereafter you create a client. 
+
+For creating a client you use the openAI function which you have downloaded through pip install. 
+
+So we will use this in which we will provide it with the base URL as well as API key. 
+
+So this is already explained to you and thereafter we will send a question to the AI model and 
+
+all those operation will happen which has been already explained to you. 
+
+Now what was the question? 
+
+The question was what is artificial intelligence? 
+
+Now see your program has given the output. 
+
+So we can see here this is the output. 
+
+What is artificial intelligence? 
+
+This is the output artificial intelligence is a branch of computer science that focuses 
+
+on creating system capable of performing tasks. 
+
+This entire thing has been given to you. 
+
+If you will want to change the question you go here change the question and it will reply 
+
+for that particular questions. 
+
+So congratulations you have made your first basic AI assistant but there is a issue that 
+
+every time you have to change the question inside the program. 
+
+We will solve this problem in the next practical exercise. 
+
+Thank you very much. 
+
+Since we have made a very interesting program, it's time to do some experiment with that. 
+
+Before moving ahead, try changing the question in your code. 
+
+For example, explain Python to a 12 year old or write a poem about rain or give me 5 business 
+
+ideas using AI, run the program again and again, notice that you don't change the program 
+
+itself, only the prompt you have changed within the program, that means the message part and 
+
+the same AI engine can answer completely different kind of questions. 
+
+So it is so powerful. 
+
+So what we have learned, we have learned something very fundamental, an AI application does not 
+
+contain all the answers, instead it acts as a bridge between the user and AI model. 
+
+So your application, that means your Python program does not know any answer at all. 
+
+It connects to the AI model, gets the answer and displays it to you. 
+
+So your program sends a prompt, the AI model generates a response and your program displays it. 
+
+This simple cycle is the heartbeat of every AI powered application. 
+
+Now the limitation, until now, your program could answer only one predefined question. 
+
+Only one predefined question which you have written in the message part. 
+
+That's not very useful. 
+
+Now we will make it interactive so that you decide what to ask, like chatGPT. 
+
+So instead of editing the code every time, you will type your questions directly into 
+
+the terminal, just like chatting with chatGPT. 
+
+So by the end of day 1, you will have a working conversational AI assistant that can hold 
+
+an ongoing dialogue with you. 
+
+So that means we will have a working conversational AI assistant today itself on the first day of 
+
+this course. Isn't exciting? 
+
+Ok, so move ahead. 
+
+ 
+
+So, in the previous section, your program could answer one fixed question which you 
+
+have written inside the program itself, one fixed questions. 
+
+So for example, every time you ran the program, it answered what is artificial intelligence 
+
+and whenever you have to change the question, you have to go inside the program, inside 
+
+the file and you have to modify the question in the program itself, then run it again, 
+
+then you will get the responses. 
+
+That's useful for testing, but not for real life. 
+
+Imagine if chat GPT worked like that, every time you want to ask a different question, 
+
+you have to open the source code, change the prompt, save the file and run it again. 
+
+Clearly, that is not practical. 
+
+We don't want that. 
+
+Instead we want our program to behave like this. 
+
+That means your AI assistant should be like this, that you asked a hello, it will response, 
+
+then you will ask something, it will response, then you again ask something, it will response, 
+
+then you say quit, then it is goodbye. 
+
+So that means you keep on asking the question as long as you want. 
+
+That is what basically the AI assistant is. 
+
+So how can your program ask the user to prompt? 
+
+That is the basic question. 
+
+But answer is very simple. 
+
+Python provides a very simple function that is called input. 
+
+Let's understand it with a simple example. 
+
+You write input and within this bracket you write enter your name. 
+
+So what happens when this particular line is executed? 
+
+What happens exactly? 
+
+Your cursor blinks, it stops. 
+
+That means it is asking for the input from the user. 
+
+First it will print what is written inside input statement. 
+
+So what is written? 
+
+Enter your name. 
+
+So it will print on the screen enter your name. 
+
+So what it will does? 
+
+It will print on the output enter your name and then a cursor keep on blinking here until 
+
+you write something. 
+
+Suppose you have written something, anything like for example RAVI, then this data is stored 
+
+in this variable. 
+
+It is stored in this variable that is the name. 
+
+So thereafter if you print the name it will print the value as RAVI. 
+
+So input statements takes the input from the user from the keyboard and is stored this 
+
+information into a variable. 
+
+So input statements take the input from the user and store this information in a variable. 
+
+So if I enter the name as Pankaj, it will give the output as not hello because hello 
+
+is not written here. 
+
+It will give the output as Pankaj. 
+
+We will use the same idea for our AI assistant. 
+
+Instead of asking for the user's name, we will ask for a question naturally. 
+
+So we will ask for a question from the user and we will put that question to the AI model. 
+
+So think about how a real conversation works. 
+
+You ask a question, the other person answer. 
+
+You ask another question, the other person answers again. 
+
+This continues until one of you decides to stop. 
+
+Developers can do exactly the same thing using a loop. 
+
+So this is basically a loop. 
+
+Means you are asking the question to the AI model, AI model responds. 
+
+Then you again ask to the AI model, AI model responds. 
+
+Then you again ask the AI model, AI model responds. So what is it? It is a loop. 
+
+So this is how now we will go. 
+
+Our program will start, it will ask the user for a question. 
+
+That question will send to the AI model. 
+
+It will display the answer. 
+
+Then the user can ask another question and this process is repeated. 
+
+This repeated process is called a conversational loop. 
+
+So in the next session, we will make or modify our program so that it can take many questions at a time. 
+
+I hope it is clear to you. Thank you. 
+
+ 
+
+So, as I told you, now we will update our program so that it is a conversational kind 
+
+of AI assistant. 
+
+So, we will create a new file named assistant.py. 
+
+Instead of asking one fixed question, we will keep asking until the user decides to quit. 
+
+We keep on asking the questions. 
+
+So this is the program. 
+
+This is the entire program from OpenAI. 
+
+So this is the same as you know, we are importing some libraries. 
+
+Then we load the configuration. 
+
+This is again the same thing. 
+
+Create AI client. 
+
+This is again the same thing. 
+
+This is the same which earlier you have written and understood. 
+
+So this is the same, nothing changed here, next. 
+
+Now for our AI assistant to look little bit beautiful, we have added these three lines. 
+
+So what this will do is, it will print star star 40 times, one line like this, like this, 
+
+like this, like this, like this, it will print. 
+
+This will print a star 40 times and this will write my AI assistant in between of these 
+
+two lines of stars. 
+
+So at least the look will become beautiful. 
+
+That modification we have done in this file. 
+
+That is the first thing. 
+
+Second thing we have done is this while true, we will see what this does. 
+
+Third thing we have done is this taking the user input. 
+
+We will see what it does. 
+
+This is the same thing except that the message inside the message, the content is not a fixed 
+
+question, rather it is the user input. 
+
+That particular modification we have done. 
+
+So now I will explain you everything which has been modified. 
+
+This I have already told you. 
+
+This simply prints a nice heading. 
+
+It makes the application look more professional. 
+
+So that is explained. 
+
+The next is the infinite loop. 
+
+This is while true, while means we are running a loop in the Python, while means till the 
+
+time this condition is true, here you can write anything like 1 is less than 5. 
+
+You can write I is greater than 5. 
+
+This is condition which you can write here. 
+
+But since you have written true, so till the time that condition is true, which will remain 
+
+here always because you have written absolute value as true. 
+
+So it will remain like that always. 
+
+So that means since this condition will remain true always, this will keep on running. 
+
+So that means keep running forever. 
+
+The program will continue asking questions until we explicitly stop it. 
+
+We will see how can we stop an infinite loop. 
+
+So this is basically the loop. 
+
+So this is like this, ask, answer, ask the question, answer, ask the question, answer. 
+
+Without this loop, the program would end after answering just one question. 
+
+So if you will not write while true, it will just answer one question. 
+
+You modify your program, you will see that what it does. 
+
+In the demonstration part, I will show it to you. 
+
+Now reading the user question, I have already told you that how will you do it, input. 
+
+So input statements will take the input from the user. 
+
+Whatever inside is written, that will be printed directly onto the screen. 
+
+Slash n means new line. 
+
+So every time you will be printed on a new line. 
+
+That's what you want to make it visually good. 
+
+So it will print like you and then it will keep on blinking the cursor so that you can 
+
+write your question here. 
+
+Once you write your question, that question is stored into the user underscore input variable. 
+
+So this is the variable where the information coming from this will be stored. 
+
+So this explains when the program reaches this line, it waits. 
+
+Nothing happens until the user types something. 
+
+For example, you type what is Python. 
+
+This text entered by the user is stored inside user input. 
+
+So this information will be stored inside user underscore input variable. 
+
+Asking whether the user wants to exit. 
+
+So it will not be like that you keep on asking day and night. 
+
+Sometimes you will exit also. 
+
+You may ask 5 questions, 10 questions, 15 questions, 20 questions, but at some point 
+
+of time you would like to exit. 
+
+So how to do that? 
+
+So nobody wants to forcefully close the program every time. 
+
+So you can press control C or any kill kind of things to close the program, but that is 
+
+not good way of closing the program. 
+
+So we give the user a simple command. 
+
+If user underscore input dot lower is equal to quit. 
+
+That means if the user has written quit, then we come out of the loop. 
+
+That's what the objective is. 
+
+Now some user may write quit in the capital. 
+
+Some may write like this. 
+
+Some may write like this or anything. 
+
+This is actually same, but some may write like this quit or anything like that, right? 
+
+For example, so therefore we are converting every input into lower case character so that 
+
+it becomes quit and then we will match it with the quit. 
+
+So the lower function converts everything to the lower case. 
+
+So all of these become quit. 
+
+If the user types quit, we just print goodbye and then execute break. 
+
+So if the user types, don't type any question, rather it types quit, then what we do? 
+
+We just print goodbye because it is a good answer to give. 
+
+So we say goodbye to the user and we execute a particular statement in the Python, which 
+
+is known as break. 
+
+Whenever inside a loop, you write break anywhere and if the break is executed, then you come 
+
+directly out of the loop. 
+
+So even if it was infinite loop, but within infinite loop, if at any point of time this 
+
+break statement is executed, you will come out of the loop. 
+
+So whenever the user types quit, we check it whether he has typed quit and if he has 
+
+typed quit, we just say goodbye and then we break. 
+
+So the break statement immediately exits the loop ending the program gracefully. 
+
+Now we will send the user questions. 
+
+You got the user input where? 
+
+The question is where? 
+
+So rest of the thing is exactly same only here rather than type exactly the question 
+
+that means earlier we were typing like this content colon. 
+
+What is artificial intelligence? 
+
+Now we will give content as user input, right? 
+
+Because the input is coming from the keyboard, not an absolute value in the program itself. 
+
+This is small change make our assistant dynamic. 
+
+Displaying the answer. 
+
+It is exactly the same. 
+
+No modification. 
+
+So we display the AI's response and this conversation continues until the user types quit. 
+
+Now we will run this program. 
+
+So we will save the file, open the terminal, run this python assistant.py. 
+
+We will see something like this. 
+
+First this beautiful thing which tells you that it is your AI assistant. 
+
+Then you typed hello. 
+
+It will response hello. 
+
+How can I help you today? 
+
+You type anything. Tell me a joke. 
+
+Then your AI application will tell you a joke like this. 
+
+Then you can write a python program to add two numbers. 
+
+It will response with the python program to add two numbers. 
+
+Means you can ask any question and it will give you the response accordingly. 
+
+And finally you can say quit. 
+
+It will print goodbye or have a great day. 
+
+Whenever you write in the program, if you write only goodbye, then it will not print this. 
+
+It will say only goodbye. 
+
+And your program has ended. 
+
+How beautiful it is. 
+
+Congratulations. 
+
+You now have your own working AI assistant. 
+
+Remember it is on the terminal, not on the web browser like ZGPT, but it works exactly 
+
+the same on your local computer. Good job. Thank you. 
+
+So welcome back, now we will update our program. 
+
+So create a new file named assistant.py. 
+
+So we will go here and create a new file that is assistant.py, enter. 
+
+Now this file is opened here. 
+
+You can close this file through this cross button, any file you can close through this 
+
+cross button and when you have to open, just click on here and this file will open here. 
+
+Now on this file, we will write this entire complete program. 
+
+So I am just going to copy it and paste it. 
+
+So this entire program, I am copying it, pasting it, which is already explained to you in the video. 
+
+So this is the program which I have copied and pasted it here. 
+
+Now after this, you have to just save it. 
+
+So go quickly and save this. 
+
+Then you can run it. 
+
+So you write python assistant.py. 
+
+So I will run it. 
+
+So it has given a beautiful like this, my AI assistant and you can ask any question here. 
+
+For example, you can ask what is Newton's law or any question for that matter, whatever 
+
+you want, you can type it. 
+
+Now when you type it, it will contact with the Olama AI model, which model? This model. 
+
+If you have downloaded 1.7B, then just change it to 1.7B. 
+
+If you have downloaded 4B, then keep it as 4B, right? 
+
+4B is a takes a lot of memory, 1.7B is a smaller version of that. 
+
+So depending upon the capacity of your laptop, you download either this or that or both and 
+
+you can utilize either this or that, both will suffice for our purpose. 
+
+Now it is taking a lot of time to respond. 
+
+Our Olama is already open in a terminal also. 
+
+So we will close it so that it is a little bit faster. 
+
+So this I opened on the first day practical. 
+
+So just close it. 
+
+So slash by will close it. 
+
+So now this is closed. 
+
+So now it will take some time to get the response as our system is not having GPU, it is basically 
+
+a simple laptop. 
+
+So therefore, it may take some amount of time. 
+
+Now you see here it has given some error, that means there is something wrong in this. 
+
+So see how much long error it has given, right? 
+
+Or it has given the Newton's law, we will see here just whether it is given the Newton's 
+
+law that means the response though it is given Newton's law. 
+
+So what is Newton's law? 
+
+So it has given that is a great questions, but it needs a lot bit of clarification, Newton 
+
+did not have just one law, he formulated three fundamental law of motion. 
+
+So this is the response which you have got for your question. 
+
+And beautiful thing is after you got the response, again it is asking the question. 
+
+That means it is just now working like chat GPT, which we wanted to have. 
+
+And why this is happening? 
+
+Because you have written while true. 
+
+So first I will ask another question. 
+
+So suppose I write here, my name is Pankaj and see what it does, what it responds. 
+
+So we will see its response. 
+
+Meanwhile, I was telling you that your program has this line. 
+
+What this was doing is it was beautifully printing my AI assistant. 
+
+This equal to 40 times is printed, that is why you were able to see this. 
+
+That is why you are able to see this, this line equal to was printed 40 times. 
+
+And again this print was printing equal to 40 times and this is my AI assistant written. 
+
+So this is basically the printing of the banners right at the top. 
+
+Then your while true, while true means it will keep asking the question till what time? 
+
+Till the time you write some input which is quit. 
+
+So see here you said my name is Pankaj and you are saying hello Pankaj, I am glad you 
+
+shared your name. 
+
+How can I help you today? 
+
+Now suppose I write here, what is my name? 
+
+And see what it responds is, meanwhile, see the program again. 
+
+So you have taken the user input through this input statement. 
+
+Whatever message you are saying here, it is because of the visual studio code, which is 
+
+trying to explain that particular function. 
+
+So it is kind of help which visual studio code provides. 
+
+It is a little bit irritating because I am explaining it and it is popping up. 
+
+But that is how it is. 
+
+So this is basically the input statement. 
+
+So it takes the question, for example, you have written what is my name? 
+
+This question is taken in by this input statement and this entire string is stored in the user 
+
+underscore input. 
+
+Since its value is not quit, it will not go here, right? 
+
+If the value is quit, it will print goodbye, have a great day and the break. 
+
+What break statement does is that it, you come out of the loop. 
+
+So break statement in the Python keep you out of the loop. 
+
+So that means this loop will be finished immediately. 
+
+And that is what the purpose is also because user said quit. 
+
+That means you want to close the program. 
+
+Till the time users see quit, you keep on running this. 
+
+That means you keep on asking the question. 
+
+Now see what has happened. 
+
+What is my name? 
+
+And see what is the reply? 
+
+I think there might be a bit of confusion here. 
+
+If you are asking your own name, I don't have access to that. 
+
+Only you know it. 
+
+See what happened. 
+
+You told here that my name is Pankaj and once you asked what is my name? 
+
+It is not able to tell you. 
+
+This is the limitation of the today's program. 
+
+That means your assistant do not have memory. 
+
+Now we will quit it and the day 2 we will implement the memory part. 
+
+I hope this is clear to you. Thank you. 
+
+So, you have made your conversational AI assistant. 
+
+Now we will do some experiment with it. 
+
+Try this with your AI assistant. 
+
+Ask your assistant questions like explain quantum computing in simple words, write a 
+
+birthday message for your friend, give me five business ideas using AI, create a one 
+
+week study plan for Python, explain recursion with an example, write a short motivational 
+
+story, generate a SQL query to find duplicate records, suggest healthy breakfast ideas. 
+
+These are different kind of questions. 
+
+You can ask with your AI assistant and you will quickly discover something amazing. 
+
+The program never changed. 
+
+Only the question changed and the assistant could answer on completely different topics. 
+
+This is the power of large language model. 
+
+OLAMA is a large language model, but our assistant looks impressive, but it has one major weakness. Try this one. 
+
+You said my name is Rahul and AI said nice to meet you Rahul. 
+
+Now you ask what is my name and AI will say I am sorry, but I don't know your name or something else. 
+
+Anything it can reply, but it does not remember your name. 
+
+Why did this happen? 
+
+Because every question is sent independently. 
+
+Your first question was sent, it responded, then second sent, it responded. 
+
+Now it does not remember the first question. 
+
+The AI model only receives the current question. 
+
+It has no memory of previous messages. 
+
+This is not a bug. 
+
+It is simply how we have built our AI assistant. 
+
+In day 2, we will solve this problem by giving our AI assistant memory. 
+
+We will store the conversation history and send it with every request, allowing the assistant 
+
+to remember names, previous questions and the context of the discussion. 
+
+So memory is not magic. 
+
+It is not magic that it remembers. 
+
+It is how your application has been built. 
+
+So it is something which we build into the application. 
+
+Congratulations. 
+
+Take a moment what you have accomplished today. 
+
+When you started this day, you had no AI application. 
+
+Now you have built your own AI assistant that can answer questions on almost any topic. 
+
+Although the application is simple, don't underestimate what you have achieved. 
+
+Almost every modern AI application, whether it is ZGPT, Cloud, Gemini or any enterprise 
+
+AI assistant starts with the same fundamental idea. 
+
+It receives a user request, sends it to an AI model, receives the response and displays it to the user. 
+
+You now understood this complete cycle because you have built it yourself. 
+
+I think this is a great job for the first day. 
+
+I hope everything is clear to you. 
+
+We will move to the second day. 
+
+ 
+19. Day 1 Review: What We Built and What We Learned 
+
+Lecture thumbnail 
+
+0:30 / 5:14 
+
+Transcript 
+
+Before moving to the second day, let us review what you have done for the first day. 
+
+What is an AI assistant? 
+
+AI assistant is a software application that responds to the user instructions. 
+
+It can answer questions, write code, generate email, explain concepts, summarize text and 
+
+perform many other language related tasks. 
+
+However, today's assistant only responds, it does not make decisions or take action on its own. 
+
+So that is important difference. 
+
+It is not taking any action, it just gives you the information. 
+
+That ability will come later when we transform it to an AI agent. 
+
+So we will transform this AI assistant into an AI agent during this course. 
+
+What is an AI model? 
+
+AI model is the brain behind the assistant. 
+
+Instead of writing thousands of rules ourselves, we rely on a pre-trained language model that 
+
+already understands human language. 
+
+Our Python program simply communicates with that AI model. What is OLEMA? 
+
+OLEMA is a basic large language model which is open source and you can download it on 
+
+your own computer. 
+
+That means no API cost, better privacy, works offline after the model is downloaded, great 
+
+for learning and experimentation. 
+
+Throughout this course, OLEMA will be our primary AI model or engine. What is an API? 
+
+An API is simply a way for two software applications to communicate. 
+
+So we have written a Python program which is a software application, AI model is a software 
+
+which is another application. 
+
+These two applications can communicate together through API. 
+
+So our Python program sends a request to the AI model and receives a response. 
+
+You do not need to understand how the AI model was trained to build useful AI applications. 
+
+What is a prompt? 
+
+A prompt is simply the instruction we give to the AI model that you already know. 
+
+For example, explain Python, write a poem about nature or generate a Python program 
+
+to reverse a string. 
+
+Different prompt produce different responses even though the program itself never changes. 
+
+So we don't change the program but we give the different prompt and get the different responses. 
+
+What is a conversational loop? 
+
+Instead of asking one hard-coded question, our assistant repeatedly waits for the user 
+
+input, sends it to the AI model, displays the response and then waits for the next question. 
+
+This creates an interactive conversation. 
+
+Let us look at the evolution of our application. 
+
+First we ask one fixed question, receive one answer. 
+
+Then we move to allow the user to type any question, continue to the conversation until 
+
+the user exists. 
+
+So this is a huge improvement for just one day's work. 
+
+Earlier it was taking just one question, now it takes any number of questions just like ZGPT. 
+
+So this is what your file looks like right now. 
+
+You have a folder which is AI agent development. 
+
+We are removing this. 
+
+So directly inside this there is the assistant.py, hello underscore AI dot py, this dot env. 
+
+These are the three files and this is the folder dot venv which is automatically created 
+
+when you have created the environment. 
+
+As the days progress, we will add more files and organize the project further. 
+
+So I will keep on improving this particular folder. 
+
+So finally this is the end of day one dear friends. 
+
+Thanks for the joining and you know exciting day two ahead where we will provide the memory 
+
+to our AI assistant, very important concepts. Join again. 
+
+Thank you for the listening. Thank you. 
+
+Thank you very much. 
+
+ 
+
+Day02: 
+
+Welcome back. 
+
+Now we will build an AI assistant that remembers. 
+
+What that mean is, yesterday you built your very first AI assistant. 
+
+It could answer questions, explain concepts, generate code, write emails and perform many other tasks. 
+
+But there was one big problem. 
+
+What was that problem? 
+
+It had no memory at all. 
+
+Every question was treated as if it was the first question ever asked. 
+
+Let's see an example. 
+
+So open your yesterday program and type the following conversation. 
+
+My name is Rahul. 
+
+You just type this. 
+
+Then AI will response. 
+
+That means your AI assistant will respond, nice to meet you Rahul. 
+
+Then you again move on and you say, I live in Delhi. 
+
+Then your AI assistant may response, that's wonderful. 
+
+Now the important part. 
+
+You ask, what is my name and see what it gives. 
+
+I don't know your name. 
+
+But you have told your name. 
+
+What that tells you, that does not seem very intelligent, does it? 
+
+After all, you told it your name, just a few seconds ago, here. 
+
+Why could not it remember? 
+
+Before fixing the problem, we must first understand why it exists. 
+
+So before solving this problem, we should understand why it exists. 
+
+Many beginners think that AI model had a bad memory. 
+
+Actually no, the AI model is not forgetting anything. 
+
+The problem is in our program, not in AI model, your Python program. 
+
+That's one of the biggest lesson you will learn in this course. 
+
+The biggest limitations are not caused by the AI model. 
+
+They are caused by the application built around it, which you have built, my AI assistant. 
+
+Let's understand this with a simple analogy. 
+
+What actually happened yesterday? 
+
+Let's see what our program was doing. 
+
+When you typed, what is Python, Python sent only this message. 
+
+You asked what is Python. 
+
+Now look upon the code which you have written yesterday. 
+
+You send this message where you told user is sending the message. 
+
+That means somebody who is asking the question and this is the question. 
+
+And the AI answered, AI answered this question, conversation finished. 
+
+So you send a question to the AI model, AI model responded with the answer and the answer 
+
+is displayed to you, the conversation finished. 
+
+Next you type, explain it in simple words. 
+
+Our program again sent only one message. 
+
+What is the message? 
+
+Message has been sent by the user and this is the question you have sent. 
+
+Notice something, the first question disappeared. 
+
+The AI never sighed. 
+
+It only saw this because now you are sending a fresh question to it and the fresh question 
+
+it explain it in simple words. 
+
+So how can it know that it? 
+
+Actually you want this to understand it means the questions which you asked previously. 
+
+What was the previous question? What is Python? 
+
+Now you are referring it as Python. 
+
+But problem is you did not send this question again. 
+
+That means each conversation is independent of the previous conversation. 
+
+So you only send this information to the AI model. 
+
+Therefore it will not be able to understand what is the meaning of it. 
+
+So how can it know that it refers to Python? It cannot. 
+
+The secret behind ChatGPT. 
+
+Have you ever wondered why ChatGPT remembers your previous questions? 
+
+Many people think it has some magical memory. 
+
+No, it does not. 
+
+The secret is surprising very simple. 
+
+Every time you ask a new question, the application sends the entire conversation from where you 
+
+have started entire conversation again. 
+
+For example, instead of sending only explain it in simple words, it sends something like this. 
+
+So it will not just send explain it in simple words. 
+
+It will send the entire conversation. 
+
+That means user has asked what is Python? 
+
+This is the first question. 
+
+Your AI assistant responded with this Python is a programming language or something else. 
+
+Then user asks explain it in simple words. 
+
+You will send this entire thing to the AI model. 
+
+Now the AI understands the context because you have sent the first question also. 
+
+It knows that it refers to Python. 
+
+When you will send this entire thing, this will be able to know that it means this Python. 
+
+There is no magic, just a complete conversation history. 
+
+Today we are going to build exactly this feature. 
+
+Instead of sending only the latest question, in previous example, we only send the latest question. 
+
+We did not send the entire conversation. 
+
+Our assistant this time will send question 1, answer 1, question 2, answer 2, question 
+
+3, answer 3 and so on every time means the entire conversation. 
+
+As the conversation grows, our assistant becomes smarter because it understands the context. 
+
+So I hope this is clear to you. Thank you. 
+
+Welcome back. 
+
+Now how will we do that? 
+
+Fortunately, Python already has a perfect data structure for storing conversation. 
+
+We call that data structure a list. 
+
+If you have already worked with the Python, you must be knowing the list. 
+
+But if you don't know, no problem. 
+
+List is something like this. 
+
+That means it contains several data in a single variable. 
+
+So this is the variable of name where you can put 1 data, 2 data, 3 data or any number of data. 
+
+This is also a list. 
+
+You can write like this num is equal to 10, 20, 30, 40. 
+
+This is also a list. 
+
+So this is also a list. 
+
+This is also a list. 
+
+So what list is basically it contains several data separated by comma and within the square bracket. 
+
+So whenever you put the data in the square bracket, it becomes list and you can have 
+
+any number of data. 
+
+One more thing I want to tell here only. 
+
+If you want to access a particular data within a list, suppose I want to access 20. 
+
+I will write num. 
+
+That means the name of the list within the square bracket, the index of this. 
+
+That means the position where that data exists and the position starts from 0, not from 1. 
+
+So this is 0th position. This is first. This is second. This is third. 
+
+So if I have to access this data, I will write num1. 
+
+So suppose I write print num1, then this particular data will be printed. 
+
+That means 20 as output will be printed. 
+
+If I modify it to 2, 30 will be printed. 
+
+If I modified it 0, 10 will be printed. 
+
+So that is what list is. 
+
+A list stores multiple items. 
+
+Today, instead of storing fruits or numbers, what we will store, we will store messages. 
+
+That means the entire conversation that we will store. How? 
+
+Just look at this. 
+
+This is equal to, then you have put the square bracket and this is one message. 
+
+This is another message. 
+
+This is first message where role is the user. 
+
+That means you are asking the question and the content and the question is hello. 
+
+So you are saying to the AI assistant, hello, who is saying, user is saying. 
+
+What he is saying? 
+
+Hello he is saying. 
+
+Now assistant will respond. 
+
+So this is the second message. 
+
+So this is this entire thing is the second message, second message. 
+
+Now who is responding assistant. 
+
+So role has changed from the user to the assistant and what he is responding. 
+
+Hello, how can I help you? 
+
+This is the response from your AI assistant. 
+
+So we are storing that information also as a message. 
+
+So we are storing everything. 
+
+You said whatever assistant replied, whatever you said, whatever assistant replied, whatever. 
+
+This is called one message. 
+
+This is second, third, fourth, fifth, sixth. 
+
+We keep on storing everything into this list. 
+
+The name of the list is messages. 
+
+You can have any name. 
+
+This is the variable name basically. 
+
+So you can have any name. 
+
+Every time someone speaks, we will simply add another message to this list. 
+
+Somebody speaks, we add another message, another message, another message. 
+
+This one idea gives our assistant memory. 
+
+Ain't simple, interesting. 
+
+So what you will get after you have written this program, today's program, you will get 
+
+something like this. 
+
+That means at the end of the today, your assistant should behave like this. How? 
+
+My name is Rahul. 
+
+Assistant will respond. 
+
+Nice to meet you, Rahul. 
+
+You said I live in Delhi. 
+
+That's wonderful or whatever. 
+
+And then if you ask what is my name, it will tell your name is Rahul. 
+
+See here the difference. 
+
+Earlier it was telling I don't know your name because you are just sending one message. 
+
+What is my name? 
+
+So the context was not available. 
+
+Therefore it was not able to answer. 
+
+That means it was not having the memory. 
+
+So if you will send this entire thing to the AI model, naturally it contains the name. 
+
+Therefore it will be able to tell the name. 
+
+So this is what we are expecting after we modify the program. 
+
+Where do I live? 
+
+Suppose you ask, it will tell you live in Delhi. 
+
+So now your assistant finally feels like it is having a real conversation and the best 
+
+part we will achieve this by adding only a few lines of code to yesterday's project. 
+
+So whatever we have made yesterday, we will just update that program, add a few lines 
+
+of code and your AI assistant will have a memory. 
+
+What that tells you the concept wise, every time you have to understand the philosophy 
+
+and the concept like an AI engineer understands it. 
+
+Large language model don't automatically remember conversations. 
+
+That means the model which you are using like OLAMA or any other model does not remember 
+
+the conversations. 
+
+Developers like you or like me create memory by deciding what context to send with each request. 
+
+So each request you will send the memory part means the context means the entire conversation. 
+
+Once you understand this, you are no longer just using AI, you are beginning to think 
+
+like AI application developers. 
+
+We will implement this memory step by step showing how a simple Python list transforms 
+
+a stateless chatbot into a conversational assistant. 
+
+So that is what the objective today. 
+
+I hope this is clear to you. Thank you. 
+
+Welcome back again. So, move ahead. 
+
+Before writing even a single line of code, let's answer one simple question. 
+
+Where should we store the conversation? Every time the user asks something, 
+
+we need to remember it. Every time the AI replies, we need to remember that too. 
+
+But where? I have already told you inside a python list. We will store everything inside a python 
+
+list. Imagine you have a notebook. Whenever someone says something, you write it down. 
+
+For example, Rahul says hello, you write Rahul hello. Now your friend replies, 
+
+hello Rahul, how are you? You write Rahul hello. And next line, 
+
+friend, hello Rahul, how are you? That's the way we will be storing the conversation. 
+
+Now Rahul says, I am fine. So, you store that particular line also. So, notice something, 
+
+nothing is erased. We are not deleting anything. Every new sentence is simply added to the 
+
+notebook. So, every new sentence you keep on adding to the notebook. That notebook is exactly 
+
+what our python list will become. So, that is the purpose. That's what we want to make. 
+
+So, this I have already told you in the previous lecture that what is a list. It is simply like 
+
+this. This list stores number. Today, neither it will store fruits, nor it will store number. 
+
+It will store conversation messages. So, start the process. Let's create an 
+
+empty list. So, this is the way you create an empty list. Just a square bracket, nothing inside. 
+
+There is nothing inside. That means empty list. No items in the list. So, we start with this. 
+
+Because whenever the conversation will start, it will start with an empty list. 
+
+Right now, the list contains nothing. Okay. 
+
+Okay. Now, there is a method which is called append method. Now, suppose the user types hello. 
+
+How do we store this? Python provides a method which is called append. So, you write the name 
+
+of the list. So, this is the name of the list dot dot. This is the dot symbol and append. That is 
+
+the name of the method. And then you write this statement which user has given. So, this statement 
+
+will be added into the list. So, append method can add anything into the list. 
+
+Now, the list will become like this. So, we started with the empty. Now, this list will 
+
+contain this. But actually, we will not be storing just this. See what we will be storing. 
+
+Suppose the user says how are you. So, now you will just write messages dot append how are you. 
+
+Now the list becomes this. So, every new item is added at the end. That's exactly what we need. 
+
+So, this is the way list is appended with the new item. That means you keep on adding the new item 
+
+through the append method. I hope this is clear to you. Thank you. 
+
+Now move ahead. 
+
+So if we store only the hello that means the message, how will the AI know who said it? 
+
+That means whether it has been said by the AI assistant or it has been said by the user. 
+
+Was it the user or was it the AI assistant? 
+
+We need more information. 
+
+Instead of storing plain text that means the question, we will store two pieces of information. 
+
+Who is speaking? 
+
+What did they say? 
+
+So we will store two pieces of information. 
+
+Who is speaking? 
+
+What did they say? 
+
+Python allows us to store this using a dictionary. 
+
+So that means we can store this information like this, where the user is speaking and 
+
+this is what he is speaking. 
+
+So this is the keyword role and this is the content, content is hello and the role is user. 
+
+Let's understand this. 
+
+This tells who is speaking, possible values are user, assistant, system. 
+
+Right now we don't know the system but later on we will see. 
+
+So these are the possible values. 
+
+Today we will use only user and assistant. 
+
+We will learn about the system on day 3. 
+
+So this stores the actual message. 
+
+That means user said hello. 
+
+So who told user? What he told? Hello. 
+
+So this is the actual message which we are going to store in the list. 
+
+I hope it's clear. 
+
+So how we will append the message now? 
+
+We will append like this. 
+
+So messages which was an empty list. 
+
+Now we are appending in this, this entire thing. 
+
+That means role is user, content is hello. 
+
+This is one message. 
+
+Then we can add another message, comma, then we can add another message, comma, like that. 
+
+We will keep on adding the new messages into this list which is basically the messages 
+
+list, which was empty earlier. 
+
+So our list now becomes this. 
+
+So this will become our list. 
+
+Once we do the append operation, much better. 
+
+Now we know both who spoke, what they said. 
+
+We know who spoke and what they said. 
+
+Both the information is stored in the messages. 
+
+Suppose the AI replies, hello, how can I help you? 
+
+We add another message, the messages.append. 
+
+Now this we will add assistant. 
+
+This message is being told by the assistant. 
+
+So we have written role assistant and the value of the content is, hello, how can I help you? 
+
+Now our list look like this. 
+
+See it is how interesting it is. 
+
+So this is the first message. 
+
+This is the second message and we wanted something like that, the entire context, entire conversation. 
+
+Can you see what is happening? 
+
+We are building the conversation ourselves. 
+
+So the entire conversations we are building in a list. 
+
+Suppose the user ask, explain Python. 
+
+Now the next question, we simply add this data. 
+
+Role is the user, that means user is asking and what he is asking, explain Python. 
+
+So that is the value of the content. 
+
+Now the AI replies, suppose AI replies. 
+
+So who is replies, assistant and what his replies, something like this. 
+
+So we will add this and this, everything into our list. 
+
+We will append these information. 
+
+So the complete conversation now look like this. 
+
+You see, this is the first message, user said hello. 
+
+This is the second message, assistant said hello, how can I help you? 
+
+This is the third message, user said explain Python and this is the fourth message where 
+
+assistant says Python is a programming language. 
+
+Notice very important, nothing is deleted. 
+
+The conversation simply keeps on growing. 
+
+Now imagine the user ask, explain it in simple words. 
+
+Instead of sending only this, our program, instead of sending only this, earlier we were 
+
+sending only this. 
+
+User was sending explain it in simple words. 
+
+Now our program sends the entire message list. 
+
+So the AI now sees the user said hello, the assistant replies, the user asked about Python, 
+
+the assistant explained Python, now the user says explain it in simple words, suddenly 
+
+the sentence, it makes perfect sense. 
+
+Because now the entire context has been sent to the AI model, the AI exactly knows what 
+
+it refers to, that means it refers to the Python, because we have sent the entire message 
+
+list to the AI model, not just one last question. 
+
+So what we have learned so far? 
+
+Today you learned that conversation memory is simply a growing list of messages. 
+
+Every time someone speaks, create a message, add it to the list, never delete previous 
+
+message, send the complete list to the AI model. 
+
+So we will send the complete list, that means the entire context right from the first message 
+
+to the last message. That's all. 
+
+No complex algorithm. 
+
+There is nothing machine learning in it. 
+
+There is no database, just simple a Python list. Interesting? 
+
+I hope it's clear to you. Thank you. 
+
+Top of Form 
+
+Bottom of Form 
+
+ 
+
+So, welcome back. 
+
+Now we have already learnt that conversation memory is simply a list of messages. 
+
+So we store a list of messages. 
+
+Now it's time to use that idea in our AI assistant. 
+
+But there is a good news. 
+
+We don't need to rewrite entire yesterday program. 
+
+We will make only a few small changes. 
+
+Let's do them one by one. 
+
+Open assistant.py. 
+
+This is the file which you have to open from day one and locate this line. 
+
+This was the line to print beautifully the AI assistant. 
+
+Just below it, include a empathy list. 
+
+So write this line below this line. 
+
+Yesterday our assistant remembered nothing. 
+
+Today we need a place to store every message. 
+
+Initially it looked like this, that means the empathy. 
+
+As soon as the conversation starts, messages will begin to appear inside it. 
+
+Yesterday after reading the user inputs, we immediately sent it to the AI model. 
+
+So we read the user input, we send it to the AI model. 
+
+Today we will first save it. 
+
+So find this line where you were getting the user's question or user's input. 
+
+So this is the line which is written in the day one for taking the input from the user. 
+
+Immediately after it, add this line. 
+
+I think it is clear to you because what we are adding, we are saying that this is the 
+
+message by the user and this is the question. 
+
+The question is coming in this input. It's clear. 
+
+So the question is coming in this input, what we are asking to the AI and we are storing 
+
+this question plus who has said that question into the messages list. 
+
+So we have to write this line after this. 
+
+Now try to understand what happened. 
+
+Suppose the user types hello. 
+
+So just see user types hello. 
+
+So this variable will become hello. 
+
+This variable will become hello because user typed hello. 
+
+So input statement will take that value and that value will be stored in this user input. 
+
+Now when this statement will be executed, the content will become hello. 
+
+So that's what we are showing here. 
+
+The content will become hello. 
+
+So our list immediately becomes like this. 
+
+Nothing has sent to the AI yet. 
+
+We haven't sent it to the AI model still. 
+
+We are simply remembering what the user said. 
+
+Yesterday we did something like this. 
+
+That means we send to the model this message. 
+
+That means user input, whatever the user question, we send it. 
+
+Only the latest question naturally. 
+
+Today we will replace this. 
+
+So what we have done today is that we will do messages is equal to messages. 
+
+This can be written in any program. 
+
+This is not mathematics. 
+
+In the programming, if you write something like this, it means it will first calculate 
+
+the value of the right hand side. 
+
+So once the right hand side value is known, that information will be stored into the left 
+
+hand side variable. 
+
+So you can write something like this. 
+
+So what happens that here this was the messages. 
+
+So this was the messages. 
+
+You see this was the messages. 
+
+So this was only containing the last question, latest question. 
+
+But now we have made a list which contains the entire conversation, including the last 
+
+question because we have appended the last question also. 
+
+So we have appended the question which has been asked by the user. 
+
+We keep on appending the information. 
+
+So therefore, rather than writing this, we will modify it. 
+
+Messages is equal to messages where this messages is a list, list of conversations, list of 
+
+conversations, conversations. 
+
+If it is confusing to you, what you can do is very simple. 
+
+What you can do it rather than creating the variable name as messages, you create the 
+
+variable name like MSGS or any other variable. 
+
+Then you just write here MSGS.append. 
+
+Then you just here write messages is equal to rather than messages, whatever variable you have made. 
+
+If it is confusing to you, having the same variable name at both the places. 
+
+See this is the keyword. 
+
+This is what this function requires and this is your variable which you have created. 
+
+So the information which you have created will be stored into this key value. 
+
+So what you have found? 
+
+Just the entire conversation has been sent to the AI model, entire conversation, not 
+
+the last message. 
+
+So only one line changed. 
+
+You changed here only, but that one line changes everything. 
+
+Instead of sending one message, we are sending the entire conversation. 
+
+So what changes happened? 
+
+Just check it once more from the previous program. 
+
+So what changes happened? 
+
+You have written this line. 
+
+So this is basically the line number one, the modification. 
+
+Then you have done this line. 
+
+So this is basically the change number two, which happened. 
+
+And finally, rather than having the message as this, you just deleted this information 
+
+and you added messages is equal to messages or MSGS, whatever variable name you have made. 
+
+So this is the change number three. 
+
+So these three changes you have made to send the entire conversation to the AI model so 
+
+that it remembers the context. 
+
+I hope it is clear to you. Thank you. 
+
+Top of Form 
+
+Bottom of Form 
+
+ 
+
+Welcome back. 
+
+Now let's see what is happening. 
+
+Suppose the user types hello, the AI receives this because you have sent the entire message 
+
+which contains the name of the person who is sending the message and the message. 
+
+Nothing surprising that we know. 
+
+Now the user asks what is Python, our program which we have already made is told both messages. 
+
+So the AI receives this as well as this because we have a story both the messages because 
+
+it is started with the empathy. 
+
+Then first conversation is appended and then the second conversation is appended. 
+
+The conversation is growing, but, but, but look carefully at the conversation we are sending. 
+
+We are sending that user asked hello, we are sending the user asked what is Python, where 
+
+is the AI's reply? It is missing. 
+
+We are not sending the AI's reply. 
+
+Whatever AI has replied to you, that information is not being sent. 
+
+Now take an example, imagine talking to a friend and only remembering what you said. 
+
+You completely forget what your friend replied. 
+
+That would be a very strange conversation. 
+
+What you are remembering what you said, but you are not remembering what he has replied. 
+
+So is it the entire conversation? No, not at all. 
+
+To remember the complete discussion, we must store both sides, user messages as well as 
+
+assistant messages. 
+
+Right now we are storing only half the conversation. 
+
+So first let's fix that. 
+
+After displaying the AI's response, add the following code. 
+
+So once you get the AI's response into the response object, you store the AI's response 
+
+also into the messages list. 
+
+So write like something like this, messages.append, role is the assistant here see the role is 
+
+changed because this message is not by the user. 
+
+This is by the assistant and the content is whatever you got as a response. 
+
+And this is what we printed also to the user. 
+
+So this is the information we printed to the user because AI responded this information 
+
+and not only we printed, we are storing this into the messages list so that the entire 
+
+conversation is stored. 
+
+Now let's understand what is happening. 
+
+Suppose the conversation is you said hello, the AI replies hello, how can I help you today? 
+
+Now our list will become like this. 
+
+The first item is user said hello. 
+
+The second item in the list is assistant said hello, how can you help you today? 
+
+See the difference? 
+
+In the previous section we were storing only what user said, we were not storing what assistant said. 
+
+Today in this section we are storing what assistant said as well as what user said. 
+
+That becomes the entire conversation. 
+
+So I hope that is clear to you. Thank you. 
+
+Ok, so now the complete program of today. 
+
+So this is the same which we already know. 
+
+That means importing some libraries. 
+
+Then we load the configuration that we already know. 
+
+Then we will get the base URL and the API key from our configuration file. 
+
+That we already know. 
+
+Then we will print thus my AI assistant beautifully at the top. 
+
+This is the new one which we have added today, messages is equal to empathy list. 
+
+This we were already doing, this we were already doing and this we were already doing, right. 
+
+So no difference here, only this line is added so far. 
+
+So there one addition we have done. 
+
+Now to save the user message, this is the line messages.append and you have taken the 
+
+user input as the content and this message is given by the user. 
+
+So this information is stored into the messages list. This is clear. 
+
+Now we will send the complete conversation that means messages is equal to messages. 
+
+I already explained this to you. 
+
+Now we will get the response into the AI underscore reply variable. 
+
+We will print this response AI reply to the user. 
+
+So the reply from the model which we receive, we will display to the user. 
+
+Not only we will display to the user but also we will save this content into the messages list. 
+
+So we are storing the question as well as the answer from the AI model. 
+
+So this is the answer it is given by the assistant and that was the question asked by the user. 
+
+So we are storing both the information. 
+
+So this is the complete program. 
+
+I hope it is clear to you. 
+
+Compared to Dube 1, we added only a few lines of code but the behavior of the assistant 
+
+changed dramatically. 
+
+This is a valuable lesson in software engineering. 
+
+Small code changes can produce big improvements when you understand the problems clearly. 
+
+Now run python assistant.py and try this conversation which were our objective. 
+
+So my name is Rahul. 
+
+Nice to meet you Rahul. 
+
+I am learning AI. That's great. 
+
+What is my name? 
+
+Your name is Rahul. 
+
+See now it has memory. 
+
+What am I learning? 
+
+You are learning AI. 
+
+See it has a memory. 
+
+So this is what the objective was which was achieved now. 
+
+So congratulations. 
+
+For the first time your assistant remembers what we said earlier in the conversation. 
+
+It no longer treats every question as a brand new interaction. 
+
+Now we will go one step further by inspecting the messages list while the program is running. 
+
+Seeing the conversation history grow after each exchange is one of the best ways to understand 
+
+how conversation memory really works. 
+
+So we will see that in the next section. Thank you. 
+
+Welcome back, today we will provide memory to our assistant, today is day 2. 
+
+So I will create a new folder that is day 2 folder. 
+
+So I click on the new folder. 
+
+Now see what is happening. 
+
+This folder is getting created inside day 01 which we don't want. 
+
+We want it to be created inside AI agent. 
+
+So I just press escape and do not create. 
+
+Now why it happened because assistant.py was highlighted which was inside day 1. 
+
+So suppose you want to create the folder inside AI agent then you click in this area somewhere like this. 
+
+So now this is not highlighted. 
+
+Now when I will click on new folder, the folder will be created inside AI agent. 
+
+So give the name day 02. 
+
+So this is the name of the folder. 
+
+I will copy this file assistant.py inside this day 2 folder. 
+
+So I am just copying it, pasting it. 
+
+I will copy this file also .env inside this. 
+
+So these two files are exactly the same which was on the first day. 
+
+Now I will make few modifications in this assistant.py. 
+
+So I am closing everything. 
+
+So this assistant.py is open. 
+
+Now we have to make few modifications into this. 
+
+First is that you have to provide messages as a blank list. 
+
+So this is the first modification. 
+
+So we go here and after the banner you write this code, copy paste it. 
+
+Second thing is that you have to save the user's message. 
+
+So after you have taken the user input, you have to save the user's message. 
+
+So after this, I will just paste this which is for saving the user's message. 
+
+Next is that you have to write here means the command which you are sending to the AI model. 
+
+There you have to write messages is equal to messages. 
+
+So what was you were sending earlier? 
+
+You were sending the user input. 
+
+Now you will send the entire messages list. 
+
+So therefore, I will write here messages is equal to messages. 
+
+So I will delete this entire thing which was earlier there I will delete that. 
+
+This entire thing and I will write in place of this messages is equal to messages. 
+
+So messages is equal to messages that is written there and then I will print the response 
+
+after printing the response. 
+
+I will also add the response into the messages list. 
+
+So this is the entire code for that. 
+
+We will get the response is stored into the AI reply variable and we will print it and 
+
+thereafter we will save it. 
+
+So what I will do is I will replace this statement with that entire code. 
+
+So this is what we have done. 
+
+So now this is a new file where the memory has been implemented. 
+
+I will just go and save it, save all and then we will go to the terminal. 
+
+So I will just clear it and we will do cd .. going back then cd day02 going to day2 
+
+and then python assistant.py. 
+
+So your AI assistant has come. 
+
+Now here we will give the command for example you have written my name is Pankaj and see what it does. 
+
+It will give some kind of response to you. 
+
+It will take a little bit of time as I already told you that it will contact to the olama 
+
+llm and will find the answer or response of this through the olama llm. 
+
+Meanwhile you can see your code here again. 
+
+So what we have done here is we have added a empty message list. 
+
+Since reply has come we will see hello Pankaj how can I assist you today. 
+
+Now suppose you say I live in Delhi. 
+
+Now see what it does. 
+
+So you have stored the user input the entire input into the messages list and thereafter 
+
+what you have done is you have sent this entire messages list to the AI model to get the response 
+
+and whatever response you got you stored in the AI underscore variable. 
+
+So you so see it has given the response we will again see the response. 
+
+So the response is Delhi you are in a city with amazing history. 
+
+Now suppose I ask it what is my name and see what it does. 
+
+So once the AI reply variable has been stored where the output is you just printed that 
+
+output and you save the information into the messages list means the reply. 
+
+You see here the role is assistant here the role is here the role is user. 
+
+So you are storing not only the user input but also the reply of AI model right. 
+
+So the entire message list is there. 
+
+Now see what it has done in I am glad so glad you asked your name is Pankaj. 
+
+I confirmed it earlier when you said my name is Pankaj. 
+
+So you see now it remember the name that's what I wanted to tell why it is remembering 
+
+because it is getting the entire context that's what I wanted to tell you. 
+
+So this is beautiful now you have implemented the memory part. 
+
+I hope this is clear to you. 
+
+Thank you very much. 
+
+Welcome back. Looking inside our 
+
+assistant memory. Your assistant can now 
+
+remember previous conversations but have 
+
+you ever wondered where that memories 
+
+are stored? Let's find out. Instead of 
+
+guessing, we will make our program show 
+
+us exactly what's happening. This is one 
+
+of the debugging techniques. We want to 
+
+know the inside information. So open 
+
+assistant.py, this file which we have 
+
+already made, locate this line. This 
+
+particular line, locate that and 
+
+immediately below it, temporarily add 
+
+this particular line. Correct? So 
+
+immediately below it, add this line, print 
+
+conversation entries, history, for 
+
+message in messages, print message. That's 
+
+all and run the program again. What this 
+
+is doing? It is printing the conversation 
+
+history. It takes one messages out of the 
+
+messages list. Messages is the complete 
+
+list. Message is just one item out of the 
+
+list. For loop can run on the list. For 
+
+example, suppose if you write, suppose 
+
+there is a list like L is equal to 10, 20, 
+
+30 and if you write for I in L, print I. 
+
+So what happens? It takes one item from 
+
+the list, is stored this into the I and 
+
+it will print the value of I. Then it 
+
+will again go back, take the second item 
+
+from the list and print its value. So you 
+
+will get the output as 10, 20, 30. That's 
+
+how the loop works on a list. So 
+
+similarly, messages list, we are printing 
+
+each items from the list. That is the 
+
+conversation history. So you type hello, 
+
+the assistant replies hello, how can I 
+
+help you today? Now look below the reply. 
+
+You will see something like this. Because 
+
+you are printing conversation history, so 
+
+it will print like this. This will print 
+
+the first item where the role is user, 
+
+content is hello. It will print the 
+
+second item where the role is assistant 
+
+and the content is hello, how can I help 
+
+you today? Right? So basically you are 
+
+looking at your assistant's memory 
+
+through that code. Which code? This code. 
+
+Why I am telling you this? Sometimes you 
+
+require debugging. So how to debug 
+
+basically? How to look inside your 
+
+program? So that's the way you look 
+
+inside your program, what values are 
+
+coming. When you will develop the final 
+
+program, you will remove this code 
+
+naturally. Because you don't want user 
+
+to show unnecessary information. Now type 
+
+what is Python? Your assistant answers 
+
+whatever answer. Then you look the 
+
+conversation history. Now it has 
+
+increased. First the user content is 
+
+hello. Then the assistant hello, how can 
+
+I help you today? Then the user what is 
+
+Python? This is the question. Then the 
+
+assistant, the answer which has been 
+
+given by the assistant. So can you see 
+
+what is happening? The list is growing. 
+
+Nothing is being deleted. Every 
+
+conversation is simply appended to the 
+
+end. Right? This is what is happening. The 
+
+raw Python dictionaries are useful for 
+
+debugging. But they are not very readable. 
+
+Let's improve the display. So see, this 
+
+is very good, no problem. This is the 
+
+dictionary item number one, where you got 
+
+the user, where content is hello. But we 
+
+want to display it in a better way, the 
+
+entire conversation history. Right? So 
+
+what you will do is, we will, from the 
+
+message, we will take the role and we 
+
+will print it. Then from the message, we 
+
+will take the content and we will print 
+
+it separately, like that. So now the 
+
+output becomes much cleaner. When you 
+
+will run this, you write this code into 
+
+your program, that means the modify this. 
+
+You modify this code, you modify this 
+
+code, this code, you modify and write 
+
+that one. That means you are modifying 
+
+here only, rather than directly printing 
+
+the message, you want to make that 
+
+beautiful. Therefore, you are making this 
+
+changes. So how it will look like? Now 
+
+type, explain it in simple word, suppose. 
+
+And earlier information is also typed. 
+
+And you have typed few more questions. 
+
+Again inspect the history, means at the 
+
+output what you will get. Now you will 
+
+get something like this. So it is not 
+
+showing like this, in the curly braces 
+
+key and value format. It is showing you 
+
+in a format, which is very much 
+
+understandable to everyone. So you see 
+
+here, the entire conversation history, 
+
+user said hello, assistant said this, 
+
+user said this, assistant said this, user 
+
+said this, assistant said this. AI never 
+
+receives just one question anymore. It 
+
+receives the entire conversation. So your 
+
+AI model now receives the entire 
+
+conversation. That's why it understand 
+
+what it means. Now it understand what it 
+
+means, because it is receiving this 
+
+information also. So it knows that it 
+
+means Python. So think of the 
+
+conversation history as a growing train. 
+
+So initially it was empathy list. After 
+
+first question, only the question is told. 
+
+After first answer, question and answer 
+
+is told. After second question, question 
+
+answer, second question is told. After 
+
+second answer, question one, answer one, 
+
+question two, answer two. It will keep on 
+
+growing, getting longer and longer till 
+
+the time user quits or stops that 
+
+conversation. Should this stay in our 
+
+program? Naturally no. This is just a 
+
+debugging tool to show you the 
+
+entire messages in a good manner. Right? 
+
+So this is not the part of 
+
+the program which you want, because this 
+
+is only for the debugging to see the how 
+
+the memory is functioning, how the 
+
+conversation is growing. So we will 
+
+remove that conversational history 
+
+whenever we give this as a product to 
+
+someone. Professional developers often 
+
+add temporary print statements while 
+
+developing software. So because I wanted 
+
+to make you this concept, therefore I 
+
+used that. The concept is the 
+
+professional developers often add 
+
+temporary print statements while 
+
+developing software. Once they 
+
+understand what's happening, they remove 
+
+them. After you have experimented and 
+
+understood how memory works, comment out, 
+
+comment out means those statements which 
+
+are not executed. In the Python, you can 
+
+write comment like this with the hash. So 
+
+you can comment out those statements or 
+
+remove this debug statement so your 
+
+assistant returns to its clean 
+
+interface. Suppose you have been chatting 
+
+with your assistant for two hours. Now I 
+
+am coming to the limitation part. How 
+
+many messages might there be? Maybe 50, 
+
+maybe 100, maybe 500. Should we send all 
+
+of them every single time? Imagine there 
+
+are 100 messages and you are typing 101 
+
+message. So all 100 message plus this 
+
+one go to the AI model. When you type 
+
+102 message, all 101 
+
+message plus this message will go to the 
+
+AI model. That's an interesting question. 
+
+For today's small application, it is 
+
+perfectly fine, no problem. But in large 
+
+real-world systems, continuously sending 
+
+the entire history becomes expensive and 
+
+slow. That means you cannot send so much 
+
+large data every time to the AI model 
+
+because if the conversation grows, the 
+
+data will become very large. But for 
+
+today, this is fine. Professional AI 
+
+application solve this problem using 
+
+techniques such as conversation 
+
+summarization, sliding windows, vector 
+
+memory, long-term memory, knowledge 
+
+retrieval. Difficult terms? Don't worry 
+
+about these terms today. We will build 
+
+many of them ourselves later in this 
+
+course. Okay, thank you. 
+
+Now, we will print the conversation history. 
+
+So I will just copy this code for printing the conversation history. 
+
+And I will paste this entire code into our assistant.py right at the end. 
+
+Now put it inside the loop also so that every time it prints. 
+
+So I will put everything inside the while loop. 
+
+So I am just pressing the tab button T A B tab button on your keyboard so that the everything 
+
+is inside this while loop inside this while loop. 
+
+So it keeps on printing the conversation history. 
+
+Now I will run this program again but before that you have to save it. 
+
+Remember to save otherwise you will not get the proper response. 
+
+So just go here and run python assistant.py. 
+
+So now suppose you ask some things for example you ask that I live in Delhi. 
+
+Now it will reply also and the entire conversation will be stored or will be printed for you 
+
+to see that what was the conversation history. 
+
+That means the messages list will be printed onto the screen. 
+
+Now what is this loop? 
+
+Messages means the entire list. 
+
+From the list you will get one item into the message and then that will be printed. 
+
+So you see here what happened. 
+
+First it responded that's a great starting point Delhi is a vibrant city. 
+
+So that's what it has responded and then this is the conversation history. 
+
+The role is user content is I live in Delhi. 
+
+So this is your question. 
+
+Then response was role is assistant and the content is the entire content which has given it. 
+
+So this is the conversation history. 
+
+Now this is the context. 
+
+Now when you will ask the next questions for example you ask where do I live? 
+
+Now what will happen is that this entire context along with this question will go. 
+
+So since this entire context go where you have already told that I live in Delhi it 
+
+will be able to tell where do I live right because it has a memory and this memory has 
+
+been created by you. 
+
+It is not the part of the Ullama LLM that means Ullama LLM did not provide you the memory. 
+
+It is you who has provided the memory through the messages list. 
+
+So now it will respond with that right. 
+
+So the response will come again it will take a little bit of time but you will get the response. 
+
+So this is just to show the conversation history normally in the final program. 
+
+This statement will not be there because you do not want to show the conversation history. 
+
+So you see here. 
+
+So first it may have responded to you so it may have responded to you. 
+
+So where do I live? 
+
+So that's a great question. 
+
+So that said since you said you live in Delhi you are probably looking for a way to figure 
+
+out your own specific neighborhood district in Delhi here I can find it out. 
+
+So that means it remembers that you live in Delhi first thing is but it is confusing with 
+
+the kind of question you asked because it thinks that you are asking inside Delhi where 
+
+I live but it remembers that you live in Delhi that said since you said you live in Delhi 
+
+that means it remembers that but it is trying to say that it does not know where in Delhi 
+
+right first thing. 
+
+Second is if you see the conversation history they are the user where you said I live in 
+
+Delhi then assistant responded with this now the user is asking where do I live and then 
+
+the response is this. 
+
+So this is the entire conversation history right again if you will ask something that 
+
+will be added into the conversation history. 
+
+So that's what the conversation history is right I hope this is clear to you thank you. 
+
+Let us improve the display, so rather than giving that conversation history message code, 
+
+we will modify this code. 
+
+So I am going to just modify this code, so control P. 
+
+So this I have modified this code, if you see the conversation history right now, it 
+
+is giving in the form of a dictionary where the key is given, then value is given, key 
+
+is given, then value is given, we are trying to do a little bit of beautification of that. 
+
+So now I will just save it and quickly then we will run it and suppose I ask it what is Python right. 
+
+So now it will go to the AI model and it will respond, meanwhile we will try to understand 
+
+the code a little bit right. 
+
+So what we have done is that from the messages list one by one we keep on taking one message 
+
+right, this is the first thing, so we keep on taking one message, so you can run the 
+
+loop on the messages list and it will get one item at one time, once it has got one 
+
+item, we print that item in this format. 
+
+What is the format? 
+
+First we print the message role, that means we will print the user or assistant, dot title 
+
+means print this in the title format, title format means the first letter will be capital, 
+
+so it will make the first letter of this string as a capital one. 
+
+So that means user or assistant will be printed, thereafter colon will be printed and thereafter 
+
+the content will be printed, the message inside the message whatever the content is 
+
+that will be printed. 
+
+So first you will get the value of this, then you will get the value of this separated by 
+
+this colon right. 
+
+So the response has already come, so see here it is telling what is Python, so it is giving 
+
+you the response, it is a very big response, what is Python, Python is a high level like 
+
+this, so this is giving the response and then you will get the conversation history. 
+
+Now whether something is wrong in the code because it did not give you the conversation 
+
+history, so I think in the code, the code is not the inside loop, only this line is 
+
+inside the loop, rest is not inside the loop. 
+
+So we have to make it inside the loop, so first I will quit here, then I will go to 
+
+the code and we will press tab here, then tab here and then tab here. 
+
+So now everything is inside the loop, I will save it again, you can press ctrl s also to 
+
+save it, thereafter you go here, I will do a little bit of clearing, clear, then I will 
+
+run this Python assistant.py, then I will ask what is Python, the same question and 
+
+it will take a little bit of time to get the response from the AI model. 
+
+As I have already told you that the purpose of this is just to understand what is getting 
+
+printed into the conversation history, this cannot be a permanent part of your assistant, 
+
+we call it a debugging step, for example, if your program gets wrong somewhere, you 
+
+use this kind of a statement to understand what is happening inside the program. 
+
+I have already explained you the code, but it did not run properly because everything 
+
+was not inside the while loop. 
+
+So you see this program is providing two memory to your AI assistant, so the response 
+
+has come, we will see here, so this is the response which you have got, but we are more 
+
+interested in the conversation history. 
+
+So now the conversation history you see how beautifully it is written, it is written that 
+
+user, then the question, the assistant, then the response, the entire response. 
+
+So this is the current conversation history. 
+
+Now suppose I write now explain it in just 100 words maximum. 
+
+So I am writing it, explain it in just 100 words maximum. 
+
+Now important thing is it, if it understands the memory part, it will know that I am talking 
+
+about the Python because the first question was what is Python. 
+
+So it has to understand explain it means it has to explain Python in just 100 words maximum. 
+
+So you see what it has done. 
+
+So I have said explain it in just 100 words maximum. 
+
+Now it has a memory. 
+
+Therefore it knows that it means Python and it explained it in 98 words. See here. 
+
+So this is now the conversation history. 
+
+You asked what is Python, then assistant reply has come. 
+
+Then the next question will come where you said explain it in just 100 words. 
+
+So this is the next question and then it replied in the 98 words. 
+
+So you see two things you have understood from this example today. 
+
+One is that our assistant, our Python program providing the memory, not the LLM. 
+
+And second thing is that for debugging purposes, you can print the conversation history to 
+
+just see what is going inside the memory. 
+
+I hope the concept is clear to you. Thank you. 
+
+So, now we will just review the day 2 of our course. 
+
+First thing is AI model don't remember conversations. 
+
+This is probably the biggest misconception among beginners. 
+
+Many people think that chat GPT or J mini or any other AI model automatically remembers everything. It does not. 
+
+Every request is independent unless you the developer sends the previous conversation 
+
+along with the new message. 
+
+So this is the first concept. 
+
+The next one is memory lives in the application not in the model. 
+
+So today's memory was not created inside the AI model. 
+
+It was created inside our Python program assistant.py. 
+
+This is the file where you have created the memory not in the AI model. 
+
+Our application is told the conversation in a list and send that list with every request. 
+
+The AI model simply used that information we provided. 
+
+So we provided to the AI model the complete conversation list. 
+
+Python lists are perfect for conversation history that we knew. 
+
+So we used one simple list. 
+
+Every time someone spoke we added another message nothing more. 
+
+Means the simplest solution is also the best one. 
+
+Each message has two parts. 
+
+One is the role another is the content. 
+
+The role tells the model who is speaking. 
+
+So this tells who is speaking and the contents tells the model what was said. 
+
+So the role means who is speaking. 
+
+Content means what has been spoken. 
+
+This simple structure is used by almost every modern conversational AI framework. 
+
+Next concept AI did not become suddenly smarter overnight. 
+
+It became more useful because it had more context. 
+
+Consider this question. Explain it. 
+
+Without the context the AI has no idea what it refers to. 
+
+Now consider this conversation. What is Python? 
+
+Then assistant replies. 
+
+Then you ask explain it. 
+
+Now the AI knows what it means. 
+
+Context transforms a confusing question into a meaningful one. 
+
+So once you ask this send this entire thing it becomes a meaningful. 
+
+If you send just this it will become confusing question. 
+
+So how our assistant has evolved so far? 
+
+In the day one very simple AI assistant. 
+
+You can ask questions. 
+
+You can get the answers. 
+
+And this was interactive conversation but without a memory. 
+
+And in day two memory enabled assistant. 
+
+That means now it remembers name, remember previous question, understand follow-up question, 
+
+maintains conversation context. 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
