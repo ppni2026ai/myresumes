@@ -1,0 +1,1334 @@
+
+Lecture thumbnail
+0:00 / 0:00
+Welcome back, now yesterday you taught your AI assistant which we have built, how to remember conversations.
+
+Today we are going to teach it something even more interesting.
+
+We are going to teach it how to behave, interesting?
+
+Think about humans, two people can receive exactly the same question yet their answer
+
+can be completely different.
+
+For example, suppose you ask what is artificial intelligence, a school teacher might answer
+
+like this, a lawyer might answer like this, a school teacher will say artificial intelligence
+
+is a technology that enables computer to perform task that usually require human intelligence
+
+but probably a liar may say artificial intelligence raises important legal questions regarding
+
+privacy, liability etc and if this question is given to a comedian it may answer AI is
+
+that friend who never sleeps and somehow always has an opinion, interesting?
+
+So the question is the same only the personality changes first to the school teacher then to
+
+the liar then to the comedian the question is still the same but the answer changes.
+
+So by the end of the today's course or chapter your assistant will be able to behave like
+
+different experts, for example if you choose the assistant as a teacher it will give some
+
+reply if as a python expert you can choose it as a travel guide, you can choose it as
+
+a motivational coach, you can choose it as a interviewer.
+
+So that means we will provide in our assistant a choice for the user.
+
+Suppose user takes the choice 1 and that means a teacher explain machine learning now the
+
+user ask the response will sound like a teacher restart the program.
+
+Now choose python expert the first you asked choose teacher now the choice is number 2
+
+that means the python expert.
+
+Now ask the same questions the explanation will now focus on programming again restart
+
+your assistant now choose the travel guide option then you can ask tell me about Paris
+
+the style completely changes same AI model same code but different behavior understood
+
+that means we can have different behavior of our AI assistant however the AI model behind
+
+it remains same we will see this in this session.
+
+Suppose I give you two assistant number one you are a mathematics teacher assistant A
+
+assistant B you are a stand-up comedian now ask both explain recursion.
+
+Do you expect the answers to be identical?
+
+Of course not the AI behaves according to the instructions we give it where do those
+
+instructions come from this is today's lesson.
+
+So the today's lesson is very important because today we are deciding the behavior of our
+
+AI assistant I hope it is clear to you thank you.
+
+Welcome back now until now our conversation looked like this so this
+
+was our the conversation or messages list when user was asked hello
+
+assistant replied something so this was your messages list today we are going to
+
+add a third type so till now we had user type as a role as a user or role as a
+
+assistant but today we are going to add role as a system where we are going to
+
+define the behavior so the content we have written is you are a friendly AI
+
+teacher this single message changes everything that means now when user will
+
+ask any question the AI assistant will think like AI teacher friendly AI
+
+teacher so it will reply like a friendly AI teacher because you have said to it
+
+that you are a friendly AI teacher and remember it the role is system you will
+
+get it clearly little later so imagine an actor you must have seen many movies
+
+sometimes he plays a doctor sometimes he plays a king next week we he plays a
+
+police officer did the actor change no only the role changed AI model exactly
+
+works in the same way the model is the actor remember the model is the actor
+
+and the system prompt is the role so whatever value you are giving to the
+
+system prompt that is the role you are assigning to the AI model so AI model
+
+will remain the same but your system prompt the value of the system if you
+
+provide something like AI teacher it will become AI teacher if you will
+
+provide like travel expert it will become travel expert if you provide the
+
+system value as a motivational coach it will become motivational coach now we
+
+will move ahead and see further so what is a system prompt a system prompt is a
+
+set of instructions that tells the AI a system prompt is a set of instructions
+
+that tells the AI who are you for example AI teacher travel expert
+
+motivational coach dietician a doctor how should you behave means what kind of
+
+behavior you should have what tone should you use means it should be simple
+
+it should be like a lecture or it should be like a interviewer what should you
+
+avoid means you should not use harsh language or anything you can provide who
+
+is your audience means who is listening to you so these are information you can
+
+provide in system prompt unlike user messages the system prompt is not part
+
+of the conversation so the system is not part of the conversation that means when
+
+user is start talking to the AI assistant this system prompt is not part
+
+of that conversation this you are setting inside your program instead it
+
+acts like a set of permanent instructions that guides every response
+
+so now you must be understanding how we are moving that means our AI assistant
+
+being a generic AI assistant can be a specialized AI assistant it can be like
+
+a travel guide it can be like a fitness coach so you can design a AI assistant
+
+which does a single purpose for which you have made that AI assistant using
+
+the system prompt that is the permanent inside the program itself think of it as
+
+the AI job description you have AI model but you are telling him what job he has
+
+to perform so he has not to do everything he has to do something which
+
+you will tell to him imagine you have just hired a new customer support
+
+executive suppose for example a company hires a customer support executive on
+
+the first day you don't simply say answer customer questions he is in the
+
+first day in the office so you don't say just answer computer customer question
+
+what you say is you say be polite don't argue with the customer use simple
+
+language if you don't know the answer admit it honestly so this is basically
+
+the system prompt which you give it on to the first day that how it should behave
+
+these instructions shape the employees behavior a system prompt plays the same
+
+role for an AI assistant so through system prompt you can design the
+
+behavior of your AI assistant so today what we will do is we will learn how to
+
+create system prompts give our assistant different personalities make it speak in
+
+different style keep using the memory we built yesterday so we will have the
+
+memory understand how system prompts influence every response so by the end
+
+of today you will realize that you are no longer just asking questions to an AI
+
+you are designing its behavior also this is one of the most powerful skills
+
+in the AI application development so I think this part is clear to you that we
+
+are today going to design system prompts thank you
+
+So, welcome back again.
+
+Let's perform a small experiment.
+
+We will ask the AI exactly the same question two times.
+
+The only thing we will change is one instruction. Ready for it?
+
+Suppose we tell our AI assistant, which we have built, you are a mathematics teacher.
+
+Now ask, explain percentage.
+
+So you are writing, you are a mathematics teacher, explain percentage.
+
+So it will response like this, basically explaining what is the percentage.
+
+So it will explain clearly what is percentage, percentage represents parts of a whole.
+
+For example, if you score 80 marks out of 100, your percentage is like this.
+
+This is basically simple, educational, easy to understand because you told you are a mathematics teacher.
+
+Now change only one sentence.
+
+Instead tell the AI, you are a stand-up comedian and ask same question, explain percentage
+
+and see the response.
+
+This may be the response.
+
+Percentage are life's way of judging us.
+
+Your battery is at 2%, your phone says good luck, your exam results say 35%, you say technically I passed.
+
+That is what percentage is.
+
+See the response.
+
+Response is different.
+
+The question never changed, only the personality changed, right?
+
+That instruction has a special name, the first line which you have written and it is called system prompt.
+
+I already told you.
+
+Think of it as the AI job description.
+
+For example, instead of saying you are an AI, you can say you are a friendly school teacher.
+
+You can also say always explain concept using simple language.
+
+You can say use real life example.
+
+You can say avoid technical jargons.
+
+You can say encourage students after every answer.
+
+So you are deciding the behavior of your AI assistant.
+
+These are the instructions or the prompt, we will call them system prompt, you are giving
+
+to your AI assistant so that it behave exactly like this what you have written.
+
+So now every response of your AI assistant will follow these instructions.
+
+So until yesterday, our conversation looked like this.
+
+That means you have just written, user has written hello, AI has responded with something.
+
+That means user has some question, AI has responded with some reply.
+
+This was the conversation.
+
+Today the conversation begins with one extra message.
+
+So before this, there is one more message, where the role is system and content is you
+
+are a friendly teacher.
+
+Remember, user is not writing this you are a friendly teacher.
+
+User can write, but we are designing our AI assistant to behave in a particular way.
+
+Therefore, within the program itself, we are defining its behavior.
+
+So we are writing, we will write the first message, we will write the system that is
+
+the role and the content you are a friendly teacher.
+
+Notice something important.
+
+The system message always comes first, naturally.
+
+Like that customer executive, you first tell him or her the instructions how to behave.
+
+Then he starts responding to the customer questions.
+
+So you will establish the behavior first of an AI assistant.
+
+So that means the system message, that means this message will always come the first message. Why?
+
+Because the AI should know its role before it reads the user's question.
+
+I told you, it's just like hiring a new employee.
+
+First you explain the job, only then you give the first task.
+
+A good system prompt is clear and specific like this.
+
+You are an experienced Python trainer, explain programming concept in simple language, always
+
+include one Python example, keep answers under 200 words, encourage beginners.
+
+So system prompt not necessarily to be just one line.
+
+It can be a large instructions where you are providing everything.
+
+For example, who you are, how to explain the concept, how to keep the tones, how many
+
+words it should have, any kind of instructions.
+
+If you design a good system prompt, your AI assistant will behave in a very good manner.
+
+This gives the AI enough guidance to respond consistently in a good manner.
+
+What is a poor system prompt?
+
+Now compare it with be good.
+
+Somebody gives a system prompt be good.
+
+It is not defined. What is good?
+
+What does that mean?
+
+Should the AI be funny, formal, technical, friendly?
+
+Nothing you told.
+
+You should just be good.
+
+Nobody that knows.
+
+The instruction is too vague.
+
+When writing system prompts, clarity is far more important than clever wording.
+
+So it should not be clever wording, rather it should be much clearer when you are writing
+
+the system prompt.
+
+I hope it is clear to you. Thank you.
+Welcome back, now today we are not trying to create the perfect prompt.
+
+We are learning a more important lesson.
+
+The behavior of an AI assistant something we design.
+
+The model provides the intelligence but the behavior we design.
+
+The symptom prompt gives it the direction.
+
+As an AI developer one of your key responsibilities is to write good instructions that match the
+
+needs of your users.
+
+So for the client for which you are developing some AI assistant whether it is for legal
+
+purpose, whether it is for doctor, whether it is for hospitals, whether it is for a school,
+
+whether it is for teaching purpose, depending upon for which kind of users you are designing
+
+AI assistant you have to provide the good instructions.
+
+Create the following system prompt.
+
+You are an English teacher.
+
+Correct grammar mistakes, explain every correction, always be encouraging.
+
+So this is the system prompt which has been given.
+
+Now think about this question. I has a pen.
+
+Now this is wrong grammar.
+
+So will it simply say the sentence is wrong or will it correct the grammar, explain the
+
+mistake, encourage the learner.
+
+Because you told him correct the grammar, explain correction, always be encouraging.
+
+So it will do like that.
+
+If you have understood the purpose of a system prompt you should already know the answer.
+
+So now you understand definitely because this is the prompt so reply will be like this.
+
+Today you discovered that changing a single instruction can dramatically change how an
+
+AI assistant behaves.
+
+You learn that same AI model can play many different roles.
+
+The system prompt defines those roles.
+
+The system prompt is sent before the user messages.
+
+Clear instructions produce more consistent results.
+
+Now we will modify our existing assistant by adding a system message to the message list.
+
+We will do it step by step so that it is clear to you just as we did with the conversation memory.
+
+So you can clearly see how a few lines of code transform your assistant into a teacher,
+
+a Python expert, a travel guide or any other role you choose. So exciting? Okay thank you.
+So, now start the programming part.
+
+So, open the assistant.py file that you created on day 2.
+
+Don't create a new project.
+
+One of the goal of this course is to continuously improve the same application.
+
+However, if at any point of time we have to create new project, then we will do that.
+
+Professional software is not rewritten every day, it evolves over the time.
+
+Yesterday, we created an empathy list, remember empathy list.
+
+The list is told every conversation between the user and the assistant.
+
+Today, instead of starting with an empathy list, we will start with one message already inside it.
+
+So replace this line, that means empathy list with this, where role is system and content
+
+is you are a friendly AI teacher, explain every concept in simple language with real life examples.
+
+You can write as many instructions as you want.
+
+It can be large content, that means large system prompt.
+
+This is called system prompt.
+
+So this content is basically system prompt.
+
+This is basically system prompt, which you are providing as the first message.
+
+Naturally, it will become the first message because list is not empathy, you are providing
+
+the first message like this. That's it. One change.
+
+Let's understand why this works.
+
+Our conversation now starts like this.
+
+This is equal to like this, correct?
+
+So the role is system and the content which you have written.
+
+Even before user ask the first question, the AI already knows who it is, how it should
+
+behave, what style it should use.
+
+Because this entire message plus the question plus the answer will go to the AI model and
+
+it will see this, it will immediately know how it should behave.
+
+Now run python assistant.py, that means you are running your program.
+
+This is the way you run your program.
+
+We already know it.
+
+Now ask explain Python.
+
+You may get a response like this.
+
+Python is a programming language that is easy to learn.
+
+Imagine you are teaching someone to cook instead of giving hundreds of complicated instruction.
+
+You start with simple recipes.
+
+Python is similar.
+
+It's simple syntax allows beginners to focus on solving problem instead of worrying about
+
+complicated programming rules dot dot dot.
+
+Notice something.
+
+The assistant is not just giving facts, it's teaching because your prompt was you are a
+
+friendly AI teacher, explain every concept in simple language.
+
+So therefore it is behaving like a teacher exactly what we instructed it to do.
+
+Now stop the program.
+
+Go back to your code and change only this.
+
+You are an experienced travel guide.
+
+So you are changing the system prompt.
+
+That means the first message change this from what earlier it was a friendly AI teacher. So change here.
+
+You are changing this message.
+
+And you are writing now that you are an experienced travel guide.
+
+Run the program again.
+
+Now if you ask tell me about Japan.
+
+Then you will get the possible response like this amazing same program.
+
+But now it is responding like a travel expert.
+
+Don't miss Tokyo, Kyoto, Mount Fiji because its behavior has changed.
+
+Same AI model, same program, but different personality.
+
+The personality is now of the travel expert rather than of AI teacher.
+
+Change the prompt once more.
+
+Do the experiments.
+
+So if you change it the content you are a motivational coach always encourage the user.
+
+Now if you ask I failed my exam.
+
+So suppose you are making a AI assistant which was basically the motivational AI assistant.
+
+So naturally you will ask that kind of questions.
+
+So you say I failed my exam I am worried and whatever.
+
+The tone of the reply of the AI will change completely instead of giving only the information
+
+the assistant focuses on encouragement and positive guidance.
+
+So if you have given this system prompt and you ask this see the reply of your program
+
+and you will find that it gives the encouragement.
+
+This is the power of the system prompt.
+
+So let's compare what actually changed.
+
+Yesterday your message was this today your message is this.
+
+Nothing else in your programs remains exactly the same.
+
+One additional message completely changes the assistant's behavior.
+
+So I think now this is clear to you.
+
+So we will meet in the next section. Thank you.
+So this is day 3, so what I have done already is created a folder day 3 and copied the same
+
+file which we have made on day 2 here.
+
+So this is the same code assistant.py which we created on day 2 which now has a memory.
+
+Now on day 3 what we will do is we will replace messages is equal to blank to this.
+
+So I will just copy it and go to the code and paste it.
+
+So I will replace this with this code right and thereafter only this.
+
+And we will save it, so I will just quickly go save it and then we will run it python
+
+but before that go to the folder cd day 03 and then we will go to the python assistant.py and you run it.
+
+So I think I typed wrong name of the file, so I will just correct it assistant.py.
+
+So now it is running and you got the AI assistant.
+
+Now what is the prompt you have given you say you are a friendly AI teacher explain
+
+every concept in simple language with real life example.
+
+Now suppose you ask what is loop in Python.
+
+So suppose this is the question you ask and since it has a system prompt where you told
+
+it that you are a friendly AI teacher that means it will respond like an AI teacher also
+
+you said explain every concept in simple language with real life example.
+
+So it will give some examples when it will explain the concept of the loop right.
+
+So that is the way you decide the behavior of your AI assistant.
+
+Now this kind of prompt is called system prompt.
+
+It will take a little bit of time to give you the response.
+
+Next time what we will do is maybe we will change our AI model to a little bit smaller
+
+model so that the responses will become a little bit faster.
+
+Otherwise it will take more time like this one.
+
+So this is this is the system prompt so rather than being the user or the assistant this
+
+is basically the role of the system where you are providing the system with the information
+
+that you are a friendly AI teacher.
+
+Now once this information goes to the AI model it will behave like this.
+
+You can write anything here for example you can write here you are an experienced travel
+
+guide you can write here you are a motivational coach always encourage the user and depending
+
+upon the prompt which you have given it you can ask the different question.
+
+For example if you are told that you are an experienced travel guide then you can ask
+
+tell me about Japan or give me three day itinerary of Japan those kind of question you can ask.
+
+See here now the response to see it is explaining everything like a teacher now right and it
+
+gives real life example right real life analogy real life example what is a loop super simple
+
+example like that.
+
+So it will do that correct.
+
+So now you understood that how can you decide the behavior of your AI assistant.
+
+So it has explained it like a teacher correct second thing which we will do right now before
+
+moving to the next practical is to remove this conversation history because it is not
+
+required it was just given to you for the understanding of memory that is not required
+
+so I removed it and then I will press control here I will go and just save it this.
+
+So now it does not have conversation history.
+
+So you do the practical by asking this kind of questions right you do it yourself.
+
+I think now you understood the concept so I will not write another question otherwise
+
+it will take a lot of time to give you the response.
+
+So I will just put the quit I hope the concept is clear to you thank you.
+Welcome back.
+
+You might wonder if you are already storing user and assistant messages, why don't we
+
+add the system prompt every time?
+
+So we are not adding the system prompt every time. Good question.
+
+The answer is simple.
+
+The system prompt is part of the conversation history from the very beginning.
+
+When we append new user and assistant message, they are added after the system message.
+
+So system message is right at the top and everything else is added thereafter.
+
+So it will remain, it will go with every question.
+
+So you need not to add it again.
+
+Try this system prompt.
+
+You are a strict interviewer.
+
+Ask only one question at a time.
+
+Do not reveal the correct answer immediately after the user answers, provide feedback and
+
+then ask the next question.
+
+Now start the program.
+
+That means run the program.
+
+Instead of asking any technical question, simply type hello.
+
+Now see how the assistant behaves.
+
+It will likely begin an interview instead of having a casual conversation.
+
+Generally it has a casual conversation.
+
+But since you are telling you are a strict interviewer, ask only one question at a time.
+
+So it will start interviewing.
+
+You did not write any interview logic.
+
+You did not write if else if like that kind of statements.
+
+You did not write it.
+
+But the behavior emerged from this prompt or from this instructions.
+
+Suppose a company, suppose you have a software company which wants to build three different
+
+AI assistant, a school tutor, a customer support assistant, a fitness coach.
+
+Do they need three different AI models?
+
+Not necessarily. In fact not.
+
+In many cases, they can use the same model with three different system prompts.
+
+So same model can be used, but that will work as a different kind of AI assistant.
+
+This is the one reason why prompt design is such an important skill.
+
+You are not changing the intelligence of the model.
+
+You are changing how that intelligence is applied.
+
+That means the behavior.
+
+So today you added the third type of message to your application.
+
+This was already there.
+
+Today you added system also.
+
+So the role was user, role was assistant.
+
+Now we added the role as system.
+
+You learned that the system message defines the assistant role, influence every response.
+
+It sent before all other messages, defines the assistant role, influences every response.
+
+It sent before all other messages, stays at the beginning of the conversation.
+
+So your assistant is no longer just conversational.
+
+It now has a consistent personality, the personality defined by you through the system prompt.
+
+So through the system prompt, you can define the personality of your AI assistant.
+
+Before moving, one thing should bother you now.
+
+Every time you want a different personality.
+
+So you have to open the source code, edit the system prompt, save the file and run the program again.
+
+That's what we have been doing till now.
+
+Generally what happens that you make AI assistant for 1 purpose, 2 purpose, 5 purpose, 10 purpose.
+
+Generally AI assistant is not general purpose.
+
+ChatGPT is or Gemini, they are general purpose AI assistant.
+
+But you can design AI assistant specifically for some purpose like motivational coach,
+
+like AI teacher, like math teacher, like English teacher.
+
+So that's not very user friendly, at least for our program, which we have made.
+
+Because we go inside the program, change the system prompt and then it behaves differently.
+
+Would not be better if the program asked, choose your assistant.
+
+So we can have multiple specialty assistant.
+
+Our assistant can have the multiple personality. How?
+
+When the program run, we ask, choose your assistant.
+
+If you choose a teacher, it behave like a teacher.
+
+If you choose a Python expert, if you choose a travel guide, if you choose a motivational coach.
+
+So you enter your choice.
+
+Suppose you choose 2, then it will become or behave or respond like a Python expert.
+
+So the user could simply choose a role and the assistant would configure itself automatically.
+
+That's exactly what we will build in the next section.
+
+It will also introduce an important software engineering concept, separating configuration
+
+from logic, making our application easier to extend without constantly editing the code.
+
+So see, we are also learning the software engineering.
+
+We are designing the code in such a way so that a small modification is required to change
+
+or edit the program rather than changing at every place.
+
+I hope it is clear to you. Thank you.
+Welcome back. So, in previous section,
+
+if you wanted to change the personality of your assistant, you had to edit the source code.
+
+That works while you are learning. That is fine. But imagine giving your program to a friend.
+
+Would you expect them to open Python files every time they wanted a different kind of assistant?
+
+Probably not. A better solution is to let the program ask the user.
+
+So, when the program starts, it should display something like this.
+
+Something like this. Choose your assistant teacher, Python expert, travel guide, motivational coach,
+
+interviewer. Then user chooses something, for example, two, that means Python experts.
+
+If the user selects two, the assistant should behave like a Python expert.
+
+If he selects three, the assistant will become a travel guide. That's how it should happen.
+
+So, step 1. Instead of writing many if statements, because for every kind of statement you will
+
+have to write if, if, if, rather than we will store all personalities in a Python dictionary.
+
+So, add the following code near the top of your program before creating the messages list.
+
+So, before it is written messages is equal to blank, before this, you write this.
+
+So, you defining the role. The first role is that means one number role is
+
+you are a friendly school teacher, explain every concept using simple language and real life
+
+example. Then second role is you are a senior Python developer, explain programming concepts
+
+clearly and always include Python examples. Then you can define the third role.
+
+You are an experienced travel guide, recommend places, food, transportation and travel tips.
+
+Then fourth role, you are a motivational coach, encourage the user and give practical advice with
+
+a positive attitude. Then you can define the role number 5. You are a professional interviewer,
+
+ask one interview question at a time and provide feedback after each answer.
+
+You can add 6, 7, 8, 9, whatever number you want, you can add the role for your AI assistant.
+
+So, why use a dictionary? Dictionary is like a lookup table in the Python,
+
+you define the dictionary with curly braces. So, it has, we have already used it, it has a key
+
+and it has a value, it has a key and it has a value and those are separated by this colon,
+
+key and value. So, the value of A is red, value of B is blue, value of C is green.
+
+Similarly, in our choices, the value of 3 will be this, value of 4 will be this,
+
+value of 5 will be this. That is why we are putting a dictionary kind of thing.
+
+Now, if I want this item, then how I will write? I will write the name of the dictionary,
+
+that is the variable colors and then within the square bracket, I will provide the
+
+key. So, I have provided the key. So, if I write like this, it will give the value as blue. So,
+
+it is basically the index of that. So, because this is the key. So, you will get the, you will
+
+get the answer of this. If you print this, you will get the value as blue. So, if you write
+
+print colors B, you will get the value as blue. So, instead of searching through many conditions
+
+for if else, if else, Python finds the value instantly. Here, you provide the key, you get
+
+the value. We will use the same idea for assistant roles. So, now we have defined the role
+
+in a dictionary and put it in our Python file. That job is done. Tomorrow or in the next section,
+
+we will learn about the step number 2. Thank you.
+So, now a step number two, display the menu.
+
+Now you have to display the available assistant so that you can choose.
+
+So first you have to display.
+
+So print statement you will write, choose your assistant, print option number one teacher,
+
+option number two Python expert, option number three travel guide, option number four motivational
+
+coach, after option number five interviewer.
+
+You see here you have given it in the short form, but the prompt is large one and you
+
+can make it even much larger to give the clear instructions.
+
+So the output becomes of those five lines.
+
+You will get something like this simple and easy to read.
+
+Now we have to read the user's choice.
+
+Now ask the user to choose a role.
+
+So you will write input statements, enter your choice.
+
+Whatever choice is given by the user, you will store this in a variable.
+
+Suppose the user enters two, the choice will become two, right?
+
+Now we will create the system message, replace the old message list with message is equal
+
+to role is the system, correct?
+
+And the content is you have to get the value of the choice.
+
+So this is the name of your dictionary.
+
+Do you remember?
+
+This is the name of your dictionary which you have created.
+
+See here, this is the name of the dictionary which you have created, right?
+
+So you are using roles.get and you provide it with this key value.
+
+So it gives this content.
+
+So this is the dictionary variable which you have created dot get and you provide it
+
+with the choice.
+
+For example, two or three, whatever you have provided the key or the choice, the content
+
+of that will come, that will be stored in the prompt, system prompt values.
+
+Now you must be wondering what is this, right?
+
+So let's understand, roles.getChoice, that means this particular line, it looks inside
+
+the dictionary which is defined by roles.
+
+If the user enters two, that means the value of the choice is two, you will get you are
+
+a senior Python developer, whatever defined in the dictionary for the number two, that
+
+entire information.
+
+So this will become this entire information.
+
+So the content will become the entire information.
+
+Now you must be wondering why this particular argument.
+
+I'll explain it.
+
+Now suppose the user enters something invalid such as 99.
+
+So you are having 1, 2, 3, 4, 5, only 5 roles, but user has written 99.
+
+The second argument to get is used when you don't get anything from the dictionary.
+
+So that is the second argument which you have got.
+
+So then it becomes a generic AI assistant, earlier one.
+
+So this is called a default value.
+
+So it prevents the program from crashing and gives the user a sensible fallback.
+
+So if user has not chosen 1, 2, 3, 4, 5 and given any other number, even then your program
+
+does not crash, rather it works as a generic AI assistant.
+
+Now you run this, you choose option 2.
+
+Now if you explain the loops, the assistant will behave like a Python trainer.
+
+Now run the program again and choose 3.
+
+Now if you ask tell me about Kerala, the assistant will now behave like a travel guide because
+
+option number 3 is like a travel guide.
+
+Notice that you never touch the code, only your choice changed.
+
+So everything remains the same, only you change the system prompt, taken the choice and system
+
+prompt was modified as per the choice.
+
+Everything else remain same. Interesting? Good. Thank you.
+Welcome back, now instead of entering directly into the chat mode, let's greet the user.
+
+After creating the messages list, add following, like this, print, Hello, I am ready to help
+
+you, print, type quit any time to exit.
+
+Now the programs feel much more welcoming.
+
+So what will be the output, choose your assistant, this will come on to the screen, these five
+
+options will come, you will enter your choice, whether it is 1, 2, 3, 4, 5 and after that
+
+AI says, Hello, I am ready to help you, type quit any time to exit.
+
+So this is the message which comes right at the beginning and the user enters the choice,
+
+whatever kind of assistant he wants, a small improvement like this makes software feel polished.
+
+Suppose your manager asks, can you add a legal advisor?
+
+So see what is already there, there is a teacher, there is a Python expert, there is a travel
+
+guide, there is a motivational coach, there is an interviewer, these five kind of assistant
+
+is already there.
+
+But now what we want, we want to add a legal advisor.
+
+Do you need to rewrite the program?
+
+No, that is very important, we don't need to rewrite the program, we will just add another
+
+role, simply add one more entry.
+
+Option number 6, you are an experienced legal advisor, explain legal concepts in simple
+
+language but never claim to provide formal legal advice, write this and update the menu,
+
+that means add this option at number 6, legal advisor, done.
+
+See how quickly we have added another special AI assistant in our AI assistant which was
+
+having five options, now it has six options.
+
+That's the advantage of separating data, that means the roles from logic, that means the
+
+conversation loop.
+
+So we have put roles at a different place and the conversational loop is at the different place.
+
+So we are just adding the role and nothing we have to do in the conversational loop.
+
+As your application grow, this design becomes increasingly valuable.
+
+Now I am giving you a small mini challenge, add three more assistants of your own.
+
+So you can add chef, fitness trainer, career counselor, maybe this at 7 number, this at
+
+8 number, this at choice number 9.
+
+Now you have to write a suitable system prompt for each one and update the menu.
+
+That means you have to go into the role, define the role and also you have to update the menu
+
+so that user sees those options.
+
+Then try asking the same question to different kind of assistant to see the response from the AI model.
+
+For example, how should I spend my Sunday?
+
+So you ask this question to a teacher, to a fitness trainer, to a chef, to a motivational
+
+coach and you will get different response for the same question.
+
+So notice how each assistant responds differently even though, even though the question is identical.
+
+So the question is same but because your assistant sometimes in the role of teacher, sometimes
+
+in the role of fitness trainer, sometimes in the role of chef, sometimes in the role
+
+of motivational coach will give different responses.
+
+I hope it is clear to you. Thank you.
+
+Now, open the assistant.py file.
+
+So the same file which is already open there, there we will add this entire message list
+
+roles is equal to and this entire information we will add there.
+
+Then we will print choose your assistant and this entire thing I will add there, right.
+
+So we will go there, on the top we will write this.
+
+So after you have printed this, my AI assistant, thereafter I will just paste this entire code.
+
+I will explain that little later.
+
+Later I will do this enter your choice and this entire information, I will just copy
+
+and paste it, this entire information.
+
+So basically, I will go there and I will replace now this message information with that particular code.
+
+So I will replace this message information with that code.
+
+I think now this is nicely done, right.
+
+So now I will just first run it, then explain it to you because running will take a little
+
+bit of time as you already know it.
+
+So therefore, first I will save it.
+
+So go to the file, save all, go here and run it.
+
+So now you see what it is doing.
+
+It is saying that choose your assistant.
+
+So you can choose any assistant like a teacher, like a Python expert, like a travel guide,
+
+like a motivational coach, like a interviewer.
+
+These are the options which you have got.
+
+So you can choose any kind of option in this.
+
+So suppose I choose option number 3, like a travel guide.
+
+So then you can ask the question like a travel guide, right.
+
+So suppose I say that I want to go to Japan, give me three days itinerary.
+
+As we know that a spelling need not to be correct because you type quickly.
+
+Then what will happen is it will work like a travel guide.
+
+Now meanwhile, we will go to our program just to make you understand what this program is doing.
+
+So you have defined five roles, 1, 2, 3, 4, 5.
+
+This is called dictionary in Python.
+
+When you write anything in the curly braces, this is dictionary where you provide the key
+
+as well as the value.
+
+So here you have written the key as 1 and the value is this.
+
+So that means the first role you have defined is you are a friendly school teacher.
+
+Then you are a senior Python developer and lots of instruction is there.
+
+You can write as many instructions as you want.
+
+Then you said you are an experienced travel guide, the option which right now I have chosen.
+
+And you said that recommend places, food, transportation and travel tips.
+
+Remember this because it will respond like this.
+
+It will recommend places, food, transportation and provide the travel tips.
+
+Then option number four you have given are a motivational coach, encourage the user and
+
+give practical advice with a positive attitude.
+
+Then option number five, you are a professional interviewer, ask one interview question at
+
+a time and provide feedback after each answer.
+
+So thereafter, what you have done, you print, choose your assistant.
+
+So you are asking user to choose your assistant.
+
+Now you are giving just the name of the option, not the detailed prompt.
+
+However, inside the program, you have stored the detailed prompt.
+
+So you are saying that choose your assistant.
+
+Number one is teacher where you explained what the teacher means, right like this.
+
+Then option two, option three, option four, option five, this will be printed on output.
+
+You have already seen that this is printed on the output.
+
+Choose your assistant, teacher, Python experts, travel guide, motivational coach, interviewer.
+
+After this, it asks enter your choice.
+
+See it is asking enter your choice and whatever you give that is stored in the choice variable.
+
+So this will be stored in the choice variable.
+
+Thereafter what will happen is that since you have given the option number three, that
+
+means it will take the role number three.
+
+So it will access this dictionary and find out this entire prompt.
+
+So it will find out this entire prompt.
+
+So it will take the roles dictionary dot get.
+
+Get means you will get the value of the key and the key is the choice.
+
+So that means the three.
+
+So it will get the value of the menu number three of the dictionary.
+
+Now that value will become the content.
+
+That means system will work as a travel guide.
+
+So now you got the response.
+
+So see here it is working like a travel guide because you told it to work like a travel
+
+guide and you told it how to behave with the prompt which you have provided.
+
+So see you said I want to go to Japan, give me three days itinerary and it has given you
+
+here is a realistic like why Tokyo, then day one, day two, day three, why this works for you.
+
+Then it has given the entire itinerary to you like this.
+
+Then it is giving you transportation because you have written provide the transportation
+
+help then food you have written provide the food information.
+
+Then trips because you said that provide the travel tips.
+
+So it is providing all those information which was written in the prompt clearly because
+
+in the prompt you have written provide food transportation and travel tips.
+
+So now I think you understood you run this program yourself choose different options
+
+do it yourself and you will find that your assistant is behaving what you have provided it to you. Thank you.
+
+Thank you very much.
+So, now we will review day 3, what we have done.
+
+First thing which we have learned is system prompt controls behavior.
+
+That means the system prompt tells the AI who it is, how it should respond, what tone
+
+it should use, what style it should follow.
+
+So everything, think of it as the AI's job description.
+
+So this is one thing we have learned.
+
+Same AI model can perform many roles.
+
+Today you did not download 5 different AI models.
+
+We used our same OLAMA model.
+
+By changing only the system prompt, you transformed it into a teacher, into a Python expert, travel
+
+guide, motivational coach, interviewer.
+
+This is one of the reasons large language models are so powerful.
+
+You can convert them into any kind of AI assistant.
+
+Good prompts are specific.
+
+That means compare these two prompts.
+
+This is bad prompt. Be helpful.
+
+What is the meaning of be helpful?
+
+It is not a good prompt.
+
+What is a good prompt?
+
+You are a friendly Python trainer, explain concepts using simple language, always provide
+
+one Python example, keep answers under 200 words.
+
+This is good prompt.
+
+So you are telling the AI model that how you should behave with the user.
+
+This gives more consistent responses, almost always the second one is the good prompt.
+
+The clearer your instructions, the better the results.
+
+So if you will write clear instructions, not like this, then your results will be much better.
+
+Now configurations should not be hard coded.
+
+What that means is, instead of writing if choice is equal to 1, and if choice is equal
+
+to 2, and if choice is equal to 3, if choice is equal to 4, that is not good programming practice.
+
+Rather, we should store all the personalities inside a dictionary, like we did roles that
+
+made the code cleaner, easier to maintain, and easier to extend.
+
+So when we have to add another option, option number 6 or option number 7, just you have
+
+to do two things.
+
+One is you have to define the role and the second thing you have to update the menu. Nothing else.
+
+All software developers think this way, that's the way they organize the code.
+
+So let's see how far our assistant has come.
+
+So on day 1, just interactive conversation, day 2 conversation memory, now it has memory,
+
+day 3 multiple personalities configurable behavior.
+
+Notice something, we are not building new projects every day, we are continuously improving
+
+the same assistant.
+
+That's exactly how real software evolves.
+
+Now what is coming tomorrow?
+
+I promised it to come on day 3, but actually it is coming on day 4.
+
+Tomorrow marks a major milestone in your journey.
+
+For the first time, your assistant will interact with the outside world.
+
+You will build your first AI tools such as calculator, current data and time, random
+
+password generator, dice roller, unit converter, and you will also learn an important engineering principle.
+
+AI models are good at reasoning, but software tools are better at performing precise tasks.
+
+So now we will add some tools into our AI assistant as I promised to you.
+
+By combining the reasoning ability of an AI model with the reliability of software tools,
+
+that means these two will combine together, you will begin transforming your assistant
+
+into something much more powerful.
+
+This is first real step towards an AI agent.
+
+A system that does not just answer questions, but can also perform useful action on behalf of the user.
+
+That shift from knowing to doing is one of the defining ideas of modern AI engineering
+
+and it begins tomorrow.
+
+
+
+Okay, we will meet tomorrow. Good. Thank you.
